@@ -57,8 +57,6 @@ jobs:
               )
               return get_json(url)
 
-          now = datetime.now(timezone.utc)
-          now_text = now.isoformat()
 
           columns = [
               "created_utc",
@@ -82,135 +80,117 @@ jobs:
               with open(FILE, newline="") as f:
                   rows = list(csv.DictReader(f))
 
-          pending = next(
-              (row for row in reversed(rows)
-               if row["status"] == "pending"),
-              None
-          )
+          # One live prediction per five-minute UTC bucket. Never backfill a
+          # missed run or wait for older forecasts to settle.
+          def slot_at(when):
+              return int(when.timestamp()) // 300
 
-          price = get_price()
+          def has_prediction_in_slot(when):
+              slot = slot_at(when)
+              return any(
+                  slot_at(datetime.fromisoformat(row["created_utc"])) == slot
+                  for row in rows
+              )
 
-          completed_prediction = False
+          if not has_prediction_in_slot(datetime.now(timezone.utc)):
+              try:
+                  candles = get_json(
+                      "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60"
+                  )
+                  candles = sorted(candles, key=lambda candle: candle[0])
+                  closes = [float(candle[4]) for candle in candles]
+                  if len(closes) < 16:
+                      raise RuntimeError("Not enough candle data")
 
-          if pending:
+                  price = get_price()
+                  created = datetime.now(timezone.utc)
+                  momentum = math.log(closes[-1] / closes[-6]) / 5
+                  projected = price
+                  for minute in range(1, 16):
+                      projected *= math.exp(momentum * (0.90 ** minute))
+
+                  # Network calls can cross a slot boundary; check again.
+                  if not has_prediction_in_slot(created):
+                      rows.append({
+                          "created_utc": created.isoformat(),
+                          "target_utc": (created + timedelta(minutes=15)).isoformat(),
+                          "starting_price": str(round(price, 2)),
+                          "predicted_price": str(round(projected, 2)),
+                          "actual_price": "",
+                          "checked_utc": "",
+                          "elapsed_minutes": "",
+                          "model_error": "",
+                          "baseline_error": "",
+                          "predicted_direction": "",
+                          "actual_direction": "",
+                          "direction_correct": "",
+                          "status": "pending"
+                      })
+                      print("Created a new prediction.")
+              except (OSError, ValueError, RuntimeError, KeyError, IndexError, TypeError) as error:
+                  print(f"::warning::Could not create forecast: {error}")
+
+          # Settle each eligible prediction independently. A missing candle
+          # remains pending for a future run without blocking other forecasts.
+          for pending in rows:
+              if pending["status"] != "pending":
+                  continue
+
               target = datetime.fromisoformat(pending["target_utc"])
-
-              # Wait until the target minute candle has closed.
               candle_start = (
                   target.replace(second=0, microsecond=0)
                   if target.second > 0 or target.microsecond > 0
                   else target - timedelta(minutes=1)
-              )
+              ).replace(second=0, microsecond=0)
 
-              candle_start = candle_start.replace(second=0, microsecond=0)
+              if datetime.now(timezone.utc) < candle_start + timedelta(minutes=2):
+                  continue
 
-              if now >= candle_start + timedelta(minutes=2):
-
+              try:
                   candles = get_candles(
                       candle_start - timedelta(minutes=1),
                       candle_start + timedelta(minutes=2)
                   )
-
                   matching = [
                       candle for candle in candles
                       if int(candle[0]) == int(candle_start.timestamp())
                   ]
+                  if not matching:
+                      print(f"Target candle not available for {target.isoformat()}; will retry.")
+                      continue
 
-                  if matching:
-                      actual = float(matching[0][4])
-                      start_price = float(pending["starting_price"])
-                      prediction = float(pending["predicted_price"])
-
-                      actual_direction = (
-                          "UP" if actual > start_price
-                          else "DOWN" if actual < start_price
-                          else "FLAT"
-                      )
-
-                      predicted_direction = (
-                          "UP" if prediction > start_price
-                          else "DOWN" if prediction < start_price
-                          else "FLAT"
-                      )
-
-                      pending["actual_price"] = str(round(actual, 2))
-                      pending["checked_utc"] = now_text
-                      pending["elapsed_minutes"] = str(
-                          round(
-                              (now - datetime.fromisoformat(
-                                  pending["created_utc"]
-                              )).total_seconds() / 60,
-                              2
-                          )
-                      )
-                      pending["model_error"] = str(
-                          round(abs(prediction - actual), 2)
-                      )
-                      pending["baseline_error"] = str(
-                          round(abs(start_price - actual), 2)
-                      )
-                      pending["predicted_direction"] = predicted_direction
-                      pending["actual_direction"] = actual_direction
-                      pending["direction_correct"] = str(
-                          predicted_direction == actual_direction
-                      )
-                      pending["status"] = "completed"
-
-                      completed_prediction = True
-                      print("Completed prediction using target candle.")
-                      print("Target candle price:", actual)
-                  else:
-                      print("Target candle not available yet. Will retry.")
-              else:
-                  print("Waiting for target candle to close.")
-
-          if not pending or completed_prediction:
-
-              candles = get_json(
-                  "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60"
-              )
-
-              candles = sorted(candles, key=lambda candle: candle[0])
-              closes = [float(candle[4]) for candle in candles]
-
-              if len(closes) < 16:
-                  raise RuntimeError("Not enough candle data")
-
-              momentum = math.log(closes[-1] / closes[-6]) / 5
-
-              projected = price
-
-              for minute in range(1, 16):
-                  projected *= math.exp(momentum * (0.90 ** minute))
-
-              predicted_price = round(projected, 2)
-
-              target = now + timedelta(minutes=15)
-
-              rows.append({
-                  "created_utc": now_text,
-                  "target_utc": target.isoformat(),
-                  "starting_price": str(round(price, 2)),
-                  "predicted_price": str(predicted_price),
-                  "actual_price": "",
-                  "checked_utc": "",
-                  "elapsed_minutes": "",
-                  "model_error": "",
-                  "baseline_error": "",
-                  "predicted_direction": "",
-                  "actual_direction": "",
-                  "direction_correct": "",
-                  "status": "pending"
-              })
-
-              print("Created a new prediction.")
+                  actual = float(matching[0][4])
+                  start_price = float(pending["starting_price"])
+                  prediction = float(pending["predicted_price"])
+                  checked = datetime.now(timezone.utc)
+                  actual_direction = (
+                      "UP" if actual > start_price else "DOWN" if actual < start_price else "FLAT"
+                  )
+                  predicted_direction = (
+                      "UP" if prediction > start_price else "DOWN" if prediction < start_price else "FLAT"
+                  )
+                  pending.update({
+                      "actual_price": str(round(actual, 2)),
+                      "checked_utc": checked.isoformat(),
+                      "elapsed_minutes": str(round(
+                          (checked - datetime.fromisoformat(pending["created_utc"])).total_seconds() / 60, 2
+                      )),
+                      "model_error": str(round(abs(prediction - actual), 2)),
+                      "baseline_error": str(round(abs(start_price - actual), 2)),
+                      "predicted_direction": predicted_direction,
+                      "actual_direction": actual_direction,
+                      "direction_correct": str(predicted_direction == actual_direction),
+                      "status": "completed",
+                  })
+                  print(f"Completed prediction for {target.isoformat()} using target candle.")
+              except (OSError, ValueError, RuntimeError, KeyError, IndexError, TypeError) as error:
+                  print(f"::warning::Could not settle {target.isoformat()}: {error}")
 
           with open(FILE, "w", newline="") as f:
               writer = csv.DictWriter(f, fieldnames=columns)
               writer.writeheader()
               writer.writerows(rows)
 
-          print("BTC spot:", price)
           print("Total records:", len(rows))
 
           PY
