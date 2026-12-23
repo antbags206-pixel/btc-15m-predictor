@@ -207,6 +207,12 @@ jobs:
           python -m unittest -v test_quarter_hour_collector
           python quarter_hour_collector.py
 
+      - name: Collect actual platform settlement research
+        continue-on-error: true
+        run: |
+          python -m unittest -v test_platform_settlement
+          python platform_settlement_collector.py
+
       - name: Save prediction history
         run: |
           git config user.name "github-actions[bot]"
@@ -214,6 +220,7 @@ jobs:
           git add predictions.csv
           if [ -f exchange_snapshots.csv ]; then git add exchange_snapshots.csv; fi
           if [ -f quarter_hour_research.csv ]; then git add quarter_hour_research.csv; fi
+          if [ -f platform_settlement_research.csv ]; then git add platform_settlement_research.csv; fi
           git diff --cached --quiet || (
             git commit -m "Update BTC prediction history"
             git push
