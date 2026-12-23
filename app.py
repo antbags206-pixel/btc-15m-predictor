@@ -179,7 +179,7 @@ def main():
 
         st.divider()
 
-        st.subheader("Minute-by-Minute Price Projection")
+        st.subheader("BTC Price Movement")
 
         history_prices = closes[-30:]
 
@@ -192,8 +192,13 @@ def main():
             ]
         )
 
+        chart_changes = [
+            round(value - price, 2)
+            for value in chart_prices
+        ]
+
         chart_df = pd.DataFrame({
-            "BTC Price": chart_prices
+            "Dollars from Current Price": chart_changes
         })
 
         st.line_chart(
@@ -202,8 +207,10 @@ def main():
         )
 
         st.caption(
-            "Historical one-minute closes are followed by "
-            "the current spot price and the next 15 projected prices."
+            "Zero represents the current BTC spot price. "
+            "Positive values mean BTC is above current price; "
+            "negative values mean it is below. "
+            "The final 15 points are projected prices."
         )
 
         st.divider()
@@ -253,4 +260,3 @@ def main():
 
 
 main()
-
