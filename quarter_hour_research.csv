@@ -1,0 +1,2 @@
+window_start_utc,target_utc,observed_utc,minutes_left,window_start_price,observed_price,forecast_price,forecast_direction,leader_direction,actual_price,actual_direction,forecast_correct,leader_correct,checked_utc,status
+2026-12-23T23:45:00+00:00,2026-12-24T00:00:00+00:00,2026-12-23T23:53:53.683410+00:00,6.105,46971.6,46982.36,46995.8,UP,UP,,,,,,pending
