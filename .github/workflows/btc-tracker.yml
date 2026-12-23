@@ -3,7 +3,7 @@ name: BTC Prediction Tracker
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -34,38 +34,28 @@ jobs:
           FILE = "predictions.csv"
 
           def get_json(url):
-              request = urllib.request.Request(
+              req = urllib.request.Request(
                   url,
                   headers={"User-Agent": "BTC-Research-Tracker"}
               )
-              with urllib.request.urlopen(request, timeout=20) as response:
+              with urllib.request.urlopen(req, timeout=20) as response:
                   return json.loads(response.read().decode("utf-8"))
 
-          spot = get_json(
-              "https://api.coinbase.com/v2/prices/BTC-USD/spot"
-          )
+          def get_price():
+              data = get_json(
+                  "https://api.coinbase.com/v2/prices/BTC-USD/spot"
+              )
+              return float(data["data"]["amount"])
 
-          price = float(spot["data"]["amount"])
+          def get_candles(start, end):
+              start_text = start.strftime("%Y-%m-%dT%H:%M:%SZ")
+              end_text = end.strftime("%Y-%m-%dT%H:%M:%SZ")
 
-          candles = get_json(
-              "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60"
-          )
-
-          candles = sorted(candles, key=lambda candle: candle[0])
-
-          closes = [float(candle[4]) for candle in candles]
-
-          if len(closes) < 16:
-              raise RuntimeError("Not enough candle data")
-
-          momentum = math.log(closes[-1] / closes[-6]) / 5
-
-          projected = price
-
-          for minute in range(1, 16):
-              projected *= math.exp(momentum * (0.90 ** minute))
-
-          predicted_price = round(projected, 2)
+              url = (
+                  "https://api.exchange.coinbase.com/products/BTC-USD/candles"
+                  f"?granularity=60&start={start_text}&end={end_text}"
+              )
+              return get_json(url)
 
           now = datetime.now(timezone.utc)
           now_text = now.isoformat()
@@ -98,51 +88,103 @@ jobs:
               None
           )
 
+          price = get_price()
+
+          completed_prediction = False
+
           if pending:
               target = datetime.fromisoformat(pending["target_utc"])
 
-              if now >= target:
-                  start = float(pending["starting_price"])
-                  prediction = float(pending["predicted_price"])
+              # Wait until the target minute candle has closed.
+              candle_start = (
+                  target.replace(second=0, microsecond=0)
+                  if target.second > 0 or target.microsecond > 0
+                  else target - timedelta(minutes=1)
+              )
 
-                  actual_direction = (
-                      "UP" if price > start
-                      else "DOWN" if price < start
-                      else "FLAT"
+              candle_start = candle_start.replace(second=0, microsecond=0)
+
+              if now >= candle_start + timedelta(minutes=2):
+
+                  candles = get_candles(
+                      candle_start - timedelta(minutes=1),
+                      candle_start + timedelta(minutes=2)
                   )
 
-                  predicted_direction = (
-                      "UP" if prediction > start
-                      else "DOWN" if prediction < start
-                      else "FLAT"
-                  )
+                  matching = [
+                      candle for candle in candles
+                      if int(candle[0]) == int(candle_start.timestamp())
+                  ]
 
-                  pending["actual_price"] = str(round(price, 2))
-                  pending["checked_utc"] = now_text
-                  pending["elapsed_minutes"] = str(
-                      round(
-                          (now - datetime.fromisoformat(
-                              pending["created_utc"]
-                          )).total_seconds() / 60,
-                          2
+                  if matching:
+                      actual = float(matching[0][4])
+                      start_price = float(pending["starting_price"])
+                      prediction = float(pending["predicted_price"])
+
+                      actual_direction = (
+                          "UP" if actual > start_price
+                          else "DOWN" if actual < start_price
+                          else "FLAT"
                       )
-                  )
-                  pending["model_error"] = str(
-                      round(abs(prediction - price), 2)
-                  )
-                  pending["baseline_error"] = str(
-                      round(abs(start - price), 2)
-                  )
-                  pending["predicted_direction"] = predicted_direction
-                  pending["actual_direction"] = actual_direction
-                  pending["direction_correct"] = str(
-                      predicted_direction == actual_direction
-                  )
-                  pending["status"] = "completed"
 
-                  print("Completed previous prediction.")
+                      predicted_direction = (
+                          "UP" if prediction > start_price
+                          else "DOWN" if prediction < start_price
+                          else "FLAT"
+                      )
 
-          if not pending or pending["status"] == "completed":
+                      pending["actual_price"] = str(round(actual, 2))
+                      pending["checked_utc"] = now_text
+                      pending["elapsed_minutes"] = str(
+                          round(
+                              (now - datetime.fromisoformat(
+                                  pending["created_utc"]
+                              )).total_seconds() / 60,
+                              2
+                          )
+                      )
+                      pending["model_error"] = str(
+                          round(abs(prediction - actual), 2)
+                      )
+                      pending["baseline_error"] = str(
+                          round(abs(start_price - actual), 2)
+                      )
+                      pending["predicted_direction"] = predicted_direction
+                      pending["actual_direction"] = actual_direction
+                      pending["direction_correct"] = str(
+                          predicted_direction == actual_direction
+                      )
+                      pending["status"] = "completed"
+
+                      completed_prediction = True
+                      print("Completed prediction using target candle.")
+                      print("Target candle price:", actual)
+                  else:
+                      print("Target candle not available yet. Will retry.")
+              else:
+                  print("Waiting for target candle to close.")
+
+          if not pending or completed_prediction:
+
+              candles = get_json(
+                  "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60"
+              )
+
+              candles = sorted(candles, key=lambda candle: candle[0])
+              closes = [float(candle[4]) for candle in candles]
+
+              if len(closes) < 16:
+                  raise RuntimeError("Not enough candle data")
+
+              momentum = math.log(closes[-1] / closes[-6]) / 5
+
+              projected = price
+
+              for minute in range(1, 16):
+                  projected *= math.exp(momentum * (0.90 ** minute))
+
+              predicted_price = round(projected, 2)
+
               target = now + timedelta(minutes=15)
 
               rows.append({
@@ -168,8 +210,7 @@ jobs:
               writer.writeheader()
               writer.writerows(rows)
 
-          print("BTC price:", price)
-          print("Predicted price:", predicted_price)
+          print("BTC spot:", price)
           print("Total records:", len(rows))
 
           PY
