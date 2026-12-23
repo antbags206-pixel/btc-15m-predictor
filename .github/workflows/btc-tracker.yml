@@ -1,0 +1,190 @@
+
+name: BTC Prediction Tracker
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: btc-prediction-tracker
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run BTC prediction tracker
+        run: |
+          python - <<'PY'
+          import requests
+          import csv
+          import math
+          import os
+          from datetime import datetime, timezone, timedelta
+
+          FILE = "predictions.csv"
+
+          spot_url = "https://api.coinbase.com/v2/prices/BTC-USD/spot"
+          candle_url = "https://api.exchange.coinbase.com/products/BTC-USD/candles"
+
+          headers = {"User-Agent": "BTC-Research-Tracker"}
+
+          spot_response = requests.get(
+              spot_url, headers=headers, timeout=20
+          )
+          spot_response.raise_for_status()
+          price = float(spot_response.json()["data"]["amount"])
+
+          candle_response = requests.get(
+              candle_url,
+              params={"granularity": 60, "limit": 100},
+              headers=headers,
+              timeout=20
+          )
+          candle_response.raise_for_status()
+
+          candles = sorted(
+              candle_response.json(),
+              key=lambda candle: candle[0]
+          )
+
+          closes = [float(candle[4]) for candle in candles]
+
+          if len(closes) < 16:
+              raise RuntimeError("Not enough candle data")
+
+          momentum = math.log(closes[-1] / closes[-6]) / 5
+
+          projected = price
+          for minute in range(1, 16):
+              projected *= math.exp(momentum * (0.90 ** minute))
+
+          predicted_price = round(projected, 2)
+
+          now = datetime.now(timezone.utc)
+          now_text = now.isoformat()
+
+          columns = [
+              "created_utc",
+              "target_utc",
+              "starting_price",
+              "predicted_price",
+              "actual_price",
+              "checked_utc",
+              "elapsed_minutes",
+              "model_error",
+              "baseline_error",
+              "predicted_direction",
+              "actual_direction",
+              "direction_correct",
+              "status"
+          ]
+
+          rows = []
+
+          if os.path.exists(FILE):
+              with open(FILE, newline="") as f:
+                  rows = list(csv.DictReader(f))
+
+          pending = next(
+              (row for row in reversed(rows)
+               if row["status"] == "pending"),
+              None
+          )
+
+          if pending:
+              target = datetime.fromisoformat(
+                  pending["target_utc"]
+              )
+
+              if now >= target:
+                  start = float(pending["starting_price"])
+                  prediction = float(pending["predicted_price"])
+
+                  actual_direction = (
+                      "UP" if price > start
+                      else "DOWN" if price < start
+                      else "FLAT"
+                  )
+
+                  predicted_direction = (
+                      "UP" if prediction > start
+                      else "DOWN" if prediction < start
+                      else "FLAT"
+                  )
+
+                  pending["actual_price"] = str(round(price, 2))
+                  pending["checked_utc"] = now_text
+                  pending["elapsed_minutes"] = str(
+                      round((now - datetime.fromisoformat(
+                          pending["created_utc"]
+                      )).total_seconds() / 60, 2)
+                  )
+                  pending["model_error"] = str(
+                      round(abs(prediction - price), 2)
+                  )
+                  pending["baseline_error"] = str(
+                      round(abs(start - price), 2)
+                  )
+                  pending["predicted_direction"] = predicted_direction
+                  pending["actual_direction"] = actual_direction
+                  pending["direction_correct"] = str(
+                      predicted_direction == actual_direction
+                  )
+                  pending["status"] = "completed"
+
+                  print("Completed previous prediction.")
+
+          if not pending or pending["status"] == "completed":
+              target = now + timedelta(minutes=15)
+
+              rows.append({
+                  "created_utc": now_text,
+                  "target_utc": target.isoformat(),
+                  "starting_price": str(round(price, 2)),
+                  "predicted_price": str(predicted_price),
+                  "actual_price": "",
+                  "checked_utc": "",
+                  "elapsed_minutes": "",
+                  "model_error": "",
+                  "baseline_error": "",
+                  "predicted_direction": "",
+                  "actual_direction": "",
+                  "direction_correct": "",
+                  "status": "pending"
+              })
+
+              print("Created a new 15-minute prediction.")
+
+          with open(FILE, "w", newline="") as f:
+              writer = csv.DictWriter(f, fieldnames=columns)
+              writer.writeheader()
+              writer.writerows(rows)
+
+          print("Current BTC price:", price)
+          print("New forecast:", predicted_price)
+          print("Saved records:", len(rows))
+          PY
+
+      - name: Save prediction history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predictions.csv
+          git diff --cached --quiet || (
+            git commit -m "Update BTC prediction history"
+            git push
+          )
