@@ -3,7 +3,9 @@ import streamlit as st
 import requests
 import pandas as pd
 import math
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from research_signal import (floor_window, market_snapshot, features, probability,
+                             evaluate_signal, transition, load_model)
 
 st.set_page_config(
     page_title="BTC 15-Minute Predictor",
@@ -42,11 +44,14 @@ def get_market_data():
         spot_response.json()["data"]["amount"]
     )
 
+    spot_time = datetime.now(timezone.utc)
+
     candle_response = requests.get(
         COINBASE_CANDLES,
         params={
             "granularity": 60,
-            "limit": 100
+            "start": (spot_time - timedelta(minutes=100)).isoformat(),
+            "end": spot_time.isoformat()
         },
         headers=headers,
         timeout=15
@@ -60,7 +65,7 @@ def get_market_data():
 
     candles = sorted(candles, key=lambda candle: candle[0])
 
-    return price, candles
+    return price, candles, spot_time
 
 
 @st.cache_data(ttl=30)
@@ -137,11 +142,72 @@ def show_tracker(history, now):
     return done
 
 
+@st.cache_data(ttl=10, show_spinner=False)
+def read_contract(platform, window):
+    return market_snapshot(platform, window)
+
+
+@st.cache_data(show_spinner=False)
+def read_signal_model(platform):
+    return load_model(platform)
+
+
+def render_research_signal(price, candles, spot_time):
+    st.markdown("#### Research signal")
+    platform = st.radio("Platform", ("Kalshi", "Polymarket"), horizontal=True,
+                        label_visibility="collapsed", key="signal_platform")
+    with st.expander("Paper signal settings"):
+        min_prob = st.slider("Minimum estimated probability", 50, 95, 70, 5, key="signal_prob") / 100
+        min_gap = st.slider("Minimum probability minus ask (percentage points)", 0, 25, 5, 1, key="signal_gap") / 100
+        st.caption("Illustrative adjustable filter; not validated against historical contract prices or fees.")
+    try:
+        started = datetime.now(timezone.utc)
+        window = floor_window(started)
+        snap = read_contract(platform, window)
+        now = datetime.now(timezone.utc)
+        quote_at = datetime.fromisoformat(snap["quote_at"])
+        if (floor_window(now) != window or snap["window"] != window.isoformat()
+            or not 0 <= (now-quote_at).total_seconds() <= 30
+            or not 0 <= (now-spot_time).total_seconds() <= 40):
+            raise ValueError("Snapshot is stale; waiting for fresh data.")
+        f = features(candles, snap["reference"], window, now)
+        model = read_signal_model(platform)
+        p_up = probability(model, f)
+        signal = evaluate_signal(p_up, snap["asks"], min_prob, min_gap, price, snap["reference"])
+        target = pd.Timestamp(window + pd.Timedelta(minutes=15)).tz_convert("America/Los_Angeles")
+        left = max(0, int((target.to_pydatetime()-now).total_seconds()))
+        st.caption(f"Official starting reference USD {snap['reference']:,.2f} · {left//60}:{left%60:02d} remaining")
+        col1,col2=st.columns(2)
+        for side,col in (("UP",col1),("DOWN",col2)):
+            ask=snap["asks"].get(side)
+            col.metric(f"{side} estimate",f"{signal['probabilities'][side]:.0%}",
+                       f"Ask {ask*100:.1f}¢" if ask is not None else "Ask unavailable",delta_color="off")
+        state_key="signal_state_"+platform
+        filter_window = f"{snap['market_id']}|{min_prob:.2f}|{min_gap:.2f}"
+        state,event=transition(st.session_state.get(state_key),filter_window,signal,now)
+        st.session_state[state_key]=state
+        if signal["watch"]:
+            side=signal["watch"];gap=signal["gaps"][side]
+            st.success(f"PAPER WATCH: {side} · model minus ask {gap*100:+.1f} pt")
+        else:
+            st.info("No paper signal")
+        if event:
+            st.toast(event,icon="⚠️")
+        if state.get("last_event"):
+            event_time=pd.Timestamp(state["event_at"]).tz_convert("America/Los_Angeles").strftime("%I:%M:%S %p")
+            st.warning(f"{state['last_event']} ({event_time})")
+        st.caption("Historical model estimate from last closed minute. Not a proven edge; fees excluded, no orders. "
+                   "Reversal warnings work while this page is active.")
+    except Exception as error:
+        st.info(f"Research signal unavailable: {error}")
+        st.caption("No signal on stale or missing prices.")
+
+
 @st.fragment(run_every="15s")
 def main():
     st.subheader("₿ BTC / USD · 15 min")
     try:
-        price, candles = get_market_data()
+        price, candles, spot_time = get_market_data()
         forecast, closes = build_forecast(price, candles)
         final_target = forecast[-1]["Predicted Price"]
         delta = final_target - price
@@ -152,6 +218,9 @@ def main():
     except Exception as error:
         forecast = None
         st.warning(f"Live prices unavailable. {error}")
+
+    if forecast:
+        render_research_signal(price, candles, spot_time)
 
     try:
         history_df = get_prediction_history()
@@ -284,3 +353,4 @@ def main():
 
 
 main()
+
