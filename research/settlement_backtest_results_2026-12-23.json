@@ -1,0 +1,369 @@
+{
+  "dataset": {
+    "start": "2026-11-23T00:00:00+00:00",
+    "end": "2026-12-23T00:00:00+00:00",
+    "coinbase_5m_expected": 8664,
+    "coinbase_5m_present": 8639,
+    "kalshi_raw": 2849,
+    "poly_raw": 2880,
+    "validated_labels": {
+      "Kalshi": 2848,
+      "Polymarket": 1755
+    },
+    "paired_windows": 1739,
+    "paired_direction_agreement": 0.9948246118458884,
+    "examples": 9154,
+    "model_input_notice": "Coinbase closed 5m candles, platform opening/final threshold from public resolved market metadata. Historical publication time of opening threshold not verified; never use outcome or post-cutoff data as feature. No market prices or P&L.",
+    "examples_sha256": "2e7b9f37010579d9c048a4f6cec2c6a6ac76ffc6c2557996db9da40ff57cde5c"
+  },
+  "results": {
+    "Kalshi": {
+      "5": {
+        "split": {
+          "train": 1424,
+          "validation": 712,
+          "holdout": 699
+        },
+        "selected_validation_brier": "lead_and_volatility",
+        "validation": {
+          "training_prior": {
+            "n": 712,
+            "accuracy": 0.5098314606741573,
+            "brier": 0.24991123279888902,
+            "log_loss": 0.6929696423784109
+          },
+          "hard_leader": {
+            "n": 712,
+            "accuracy": 0.8174157303370787,
+            "brier": 0.182583904495382,
+            "log_loss": 2.522495722659477
+          },
+          "lead_only": {
+            "n": 712,
+            "accuracy": 0.8160112359550562,
+            "brier": 0.14059846570716045,
+            "log_loss": 0.43979432978632027
+          },
+          "coinbase_proxy_lead": {
+            "n": 712,
+            "accuracy": 0.8075842696629213,
+            "brier": 0.1442351192825302,
+            "log_loss": 0.4482030715843981
+          },
+          "lead_normalized_by_volatility": {
+            "n": 712,
+            "accuracy": 0.8089887640449438,
+            "brier": 0.138842166965778,
+            "log_loss": 0.4438915425099146
+          },
+          "lead_and_volatility": {
+            "n": 712,
+            "accuracy": 0.8075842696629213,
+            "brier": 0.1369259595718386,
+            "log_loss": 0.43338578644318315
+          }
+        },
+        "holdout": {
+          "training_prior": {
+            "n": 699,
+            "accuracy": 0.5064377682403434,
+            "brier": 0.2499970283941259,
+            "log_loss": 0.6931412701389166
+          },
+          "hard_leader": {
+            "n": 699,
+            "accuracy": 0.8168812589413448,
+            "brier": 0.1831183748221731,
+            "log_loss": 2.5298797173357648
+          },
+          "lead_only": {
+            "n": 699,
+            "accuracy": 0.8068669527896996,
+            "brier": 0.13467471124676658,
+            "log_loss": 0.42303439189780057
+          },
+          "coinbase_proxy_lead": {
+            "n": 699,
+            "accuracy": 0.8125894134477826,
+            "brier": 0.13655476557284213,
+            "log_loss": 0.4289137691931247
+          },
+          "lead_normalized_by_volatility": {
+            "n": 699,
+            "accuracy": 0.8082975679542204,
+            "brier": 0.13105011823985252,
+            "log_loss": 0.41502897879350753
+          },
+          "lead_and_volatility": {
+            "n": 699,
+            "accuracy": 0.8097281831187411,
+            "brier": 0.13009254079018365,
+            "log_loss": 0.40929136531005283
+          }
+        },
+        "coinbase_outcome_agreement": 0.9456366237482118,
+        "note": "Hard leader is an accuracy baseline; extreme probability scores are not calibrated. No market quotes/fees or payout test."
+      },
+      "10": {
+        "split": {
+          "train": 1424,
+          "validation": 712,
+          "holdout": 699
+        },
+        "selected_validation_brier": "lead_normalized_by_volatility",
+        "validation": {
+          "training_prior": {
+            "n": 712,
+            "accuracy": 0.5098314606741573,
+            "brier": 0.24991123279888902,
+            "log_loss": 0.6929696423784109
+          },
+          "hard_leader": {
+            "n": 712,
+            "accuracy": 0.7191011235955056,
+            "brier": 0.28089831460774156,
+            "log_loss": 3.880762111783876
+          },
+          "lead_only": {
+            "n": 712,
+            "accuracy": 0.7205056179775281,
+            "brier": 0.20233756128114713,
+            "log_loss": 0.592393482805856
+          },
+          "coinbase_proxy_lead": {
+            "n": 712,
+            "accuracy": 0.723314606741573,
+            "brier": 0.20447255341533038,
+            "log_loss": 0.5969780946322433
+          },
+          "lead_normalized_by_volatility": {
+            "n": 712,
+            "accuracy": 0.7205056179775281,
+            "brier": 0.1951978414152306,
+            "log_loss": 0.5773376823327853
+          },
+          "lead_and_volatility": {
+            "n": 712,
+            "accuracy": 0.723314606741573,
+            "brier": 0.19533278537799476,
+            "log_loss": 0.576292589611974
+          }
+        },
+        "holdout": {
+          "training_prior": {
+            "n": 699,
+            "accuracy": 0.5064377682403434,
+            "brier": 0.2499970283941259,
+            "log_loss": 0.6931412701389166
+          },
+          "hard_leader": {
+            "n": 699,
+            "accuracy": 0.7181688125894135,
+            "brier": 0.2818306237492117,
+            "log_loss": 3.8936424633995013
+          },
+          "lead_only": {
+            "n": 699,
+            "accuracy": 0.7195994277539342,
+            "brier": 0.19752822295959074,
+            "log_loss": 0.5806505030172631
+          },
+          "coinbase_proxy_lead": {
+            "n": 699,
+            "accuracy": 0.709585121602289,
+            "brier": 0.19797550024475646,
+            "log_loss": 0.5793302773536492
+          },
+          "lead_normalized_by_volatility": {
+            "n": 699,
+            "accuracy": 0.7195994277539342,
+            "brier": 0.19110520910613052,
+            "log_loss": 0.5665438456466252
+          },
+          "lead_and_volatility": {
+            "n": 699,
+            "accuracy": 0.7195994277539342,
+            "brier": 0.19162946189334382,
+            "log_loss": 0.5664959833193819
+          }
+        },
+        "coinbase_outcome_agreement": 0.9456366237482118,
+        "note": "Hard leader is an accuracy baseline; extreme probability scores are not calibrated. No market quotes/fees or payout test."
+      }
+    },
+    "Polymarket": {
+      "5": {
+        "split": {
+          "train": 317,
+          "validation": 720,
+          "holdout": 705
+        },
+        "selected_validation_brier": "lead_and_volatility",
+        "validation": {
+          "training_prior": {
+            "n": 720,
+            "accuracy": 0.4888888888888889,
+            "brier": 0.25068658703384894,
+            "log_loss": 0.6945210271182055
+          },
+          "hard_leader": {
+            "n": 720,
+            "accuracy": 0.8138888888888889,
+            "brier": 0.18611073888988885,
+            "log_loss": 2.571220834396358
+          },
+          "lead_only": {
+            "n": 720,
+            "accuracy": 0.7805555555555556,
+            "brier": 0.16187719336049142,
+            "log_loss": 0.49403055699972576
+          },
+          "coinbase_proxy_lead": {
+            "n": 720,
+            "accuracy": 0.7736111111111111,
+            "brier": 0.16394703129787683,
+            "log_loss": 0.49853123943779565
+          },
+          "lead_normalized_by_volatility": {
+            "n": 720,
+            "accuracy": 0.8013888888888889,
+            "brier": 0.14229406863992322,
+            "log_loss": 0.45674044372679545
+          },
+          "lead_and_volatility": {
+            "n": 720,
+            "accuracy": 0.8069444444444445,
+            "brier": 0.1401627134665008,
+            "log_loss": 0.43966666741094945
+          }
+        },
+        "holdout": {
+          "training_prior": {
+            "n": 705,
+            "accuracy": 0.4907801418439716,
+            "brier": 0.25062095995969774,
+            "log_loss": 0.6943897202502495
+          },
+          "hard_leader": {
+            "n": 705,
+            "accuracy": 0.8170212765957446,
+            "brier": 0.18297835744780852,
+            "log_loss": 2.527945302093144
+          },
+          "lead_only": {
+            "n": 705,
+            "accuracy": 0.7787234042553192,
+            "brier": 0.15723424631364158,
+            "log_loss": 0.4808606839833905
+          },
+          "coinbase_proxy_lead": {
+            "n": 705,
+            "accuracy": 0.774468085106383,
+            "brier": 0.1589516567746533,
+            "log_loss": 0.485532757132966
+          },
+          "lead_normalized_by_volatility": {
+            "n": 705,
+            "accuracy": 0.8028368794326242,
+            "brier": 0.1331838519572213,
+            "log_loss": 0.41955054639927536
+          },
+          "lead_and_volatility": {
+            "n": 705,
+            "accuracy": 0.8127659574468085,
+            "brier": 0.13202179850037354,
+            "log_loss": 0.4164513547926237
+          }
+        },
+        "coinbase_outcome_agreement": 0.9418439716312057,
+        "note": "Hard leader is an accuracy baseline; extreme probability scores are not calibrated. No market quotes/fees or payout test."
+      },
+      "10": {
+        "split": {
+          "train": 317,
+          "validation": 720,
+          "holdout": 705
+        },
+        "selected_validation_brier": "lead_normalized_by_volatility",
+        "validation": {
+          "training_prior": {
+            "n": 720,
+            "accuracy": 0.4888888888888889,
+            "brier": 0.25068658703384894,
+            "log_loss": 0.6945210271182055
+          },
+          "hard_leader": {
+            "n": 720,
+            "accuracy": 0.7208333333333333,
+            "brier": 0.2791661083343333,
+            "log_loss": 3.8568307515946465
+          },
+          "lead_only": {
+            "n": 720,
+            "accuracy": 0.7013888888888888,
+            "brier": 0.2128741884761404,
+            "log_loss": 0.6148669605338176
+          },
+          "coinbase_proxy_lead": {
+            "n": 720,
+            "accuracy": 0.6805555555555556,
+            "brier": 0.21345345220493586,
+            "log_loss": 0.6158638735600539
+          },
+          "lead_normalized_by_volatility": {
+            "n": 720,
+            "accuracy": 0.7180555555555556,
+            "brier": 0.19676479032861824,
+            "log_loss": 0.5816495173261591
+          },
+          "lead_and_volatility": {
+            "n": 720,
+            "accuracy": 0.7097222222222223,
+            "brier": 0.19951306938670754,
+            "log_loss": 0.5853183130686845
+          }
+        },
+        "holdout": {
+          "training_prior": {
+            "n": 705,
+            "accuracy": 0.4907801418439716,
+            "brier": 0.25062095995969774,
+            "log_loss": 0.6943897202502495
+          },
+          "hard_leader": {
+            "n": 705,
+            "accuracy": 0.7205673758865249,
+            "brier": 0.2794320652492269,
+            "log_loss": 3.8605050892429547
+          },
+          "lead_only": {
+            "n": 705,
+            "accuracy": 0.7035460992907802,
+            "brier": 0.20742639094023826,
+            "log_loss": 0.6033901271617073
+          },
+          "coinbase_proxy_lead": {
+            "n": 705,
+            "accuracy": 0.6851063829787234,
+            "brier": 0.20711492571427995,
+            "log_loss": 0.6014182728053287
+          },
+          "lead_normalized_by_volatility": {
+            "n": 705,
+            "accuracy": 0.7205673758865249,
+            "brier": 0.18925905361657716,
+            "log_loss": 0.5626971402805093
+          },
+          "lead_and_volatility": {
+            "n": 705,
+            "accuracy": 0.7219858156028369,
+            "brier": 0.19382552715976456,
+            "log_loss": 0.5725572670717926
+          }
+        },
+        "coinbase_outcome_agreement": 0.9418439716312057,
+        "note": "Hard leader is an accuracy baseline; extreme probability scores are not calibrated. No market quotes/fees or payout test."
+      }
+    }
+  }
+}
