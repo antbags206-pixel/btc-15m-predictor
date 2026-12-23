@@ -1,0 +1,2 @@
+created_utc,target_utc,starting_price,predicted_price,actual_price,checked_utc,elapsed_minutes,model_error,baseline_error,predicted_direction,actual_direction,direction_correct,status
+2026-12-23T12:41:27.190399+00:00,2026-12-23T12:56:27.190399+00:00,47283.43,47303.22,,,,,,,,,pending
