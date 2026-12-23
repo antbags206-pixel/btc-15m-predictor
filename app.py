@@ -196,49 +196,45 @@ def live_dashboard():
             "Not a validated prediction."
         )
 
+
         st.subheader("Minute-by-Minute Price Projection")
 
-        now = datetime.now(timezone.utc).replace(
-            second=0, microsecond=0
-        )
+        chart_times = ["Now"]
+        actual_prices = [price]
+        forecast_prices = [price]
 
-        chart_data = []
-
-        # Show the last 30 available historical candles
         for candle in candles[-30:]:
-            timestamp = datetime.fromtimestamp(
-                candle[0], timezone.utc
+            chart_times.append(
+                datetime.fromtimestamp(
+                    candle[0], timezone.utc
+                ).strftime("%H:%M")
             )
-
-            chart_data.append({
-                "Time": timestamp,
-                "Actual BTC": float(candle[4]),
-                "Forecast": None
-            })
-
-        # Show projected prices for the next 15 minutes
-        chart_data.append({
-            "Time": now,
-            "Actual BTC": price,
-            "Forecast": price
-        })
+            actual_prices.append(float(candle[4]))
+            forecast_prices.append(None)
 
         for point in forecast:
-            chart_data.append({
-                "Time": now + timedelta(
-                    minutes=point["Minute"]
-                ),
-                "Actual BTC": None,
-                "Forecast": point["Predicted Price"]
-            })
+            chart_times.append(
+                f"+{point['Minute']} min"
+            )
+            actual_prices.append(None)
+            forecast_prices.append(
+                point["Predicted Price"]
+            )
 
-        chart_df = pd.DataFrame(chart_data)
+        chart_df = pd.DataFrame({
+            "Time": chart_times,
+            "Actual BTC": actual_prices,
+            "Forecast": forecast_prices
+        })
+
         chart_df = chart_df.set_index("Time")
 
         st.line_chart(
             chart_df,
-            height=350
+            height=350,
+            connectgaps=False
         )
+
 
         st.subheader("15-Minute Price Targets")
 
