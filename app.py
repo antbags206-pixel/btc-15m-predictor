@@ -1,5 +1,3 @@
-app.py
-
 import streamlit as st
 import requests
 from datetime import datetime, timezone
