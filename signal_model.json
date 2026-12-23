@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "start": "2026-12-02T00:00:00+00:00",
+  "end": "2026-12-23T00:00:00+00:00",
+  "source": "Coinbase 1m closed candles + official resolved Kalshi and Chainlink TWAP Polymarket market records",
+  "markets": {
+    "Kalshi": 1992,
+    "Polymarket": 1755
+  },
+  "observations": 52162,
+  "minutes_expected": 30360,
+  "minutes_present": 30232,
+  "caveat": "Opening threshold from historical resolved metadata; historical publication time unverified. No quote or fee backtest. Multiple observations per window are not independent.",
+  "models": {
+    "Kalshi": {
+      "model": "normalized_time",
+      "features": [
+        "normalized_lead",
+        "minutes_left"
+      ],
+      "center": [
+        -0.03500451924144485,
+        7.5
+      ],
+      "scale": [
+        1.5248446619042548,
+        4.031128874149275
+      ],
+      "weights": [
+        2.666896721035174,
+        -0.046507080401677815
+      ],
+      "intercept": -0.09329023168055547,
+      "feature_ranges": {
+        "normalized_lead": [
+          -7.351182193792264,
+          8.282671524550574
+        ],
+        "minutes_left": [
+          1.0,
+          14.0
+        ]
+      },
+      "train_windows": 992,
+      "validation_windows": 496,
+      "validation_brier": 0.14585912196771697,
+      "holdout": {
+        "n": 6908,
+        "accuracy": 0.7685292414591778,
+        "brier": 0.15287115486212788,
+        "log_loss": 0.4597504364624092,
+        "high_probability_coverage": 0.5684713375796179,
+        "high_probability_accuracy": 0.8894830659536542,
+        "windows": 495,
+        "calibration_bins": [
+          {
+            "probability_mean": 0.03857136357224981,
+            "observed_up_rate": 0.029832935560859187,
+            "n": 838
+          },
+          {
+            "probability_mean": 0.15141717226336035,
+            "observed_up_rate": 0.11191335740072202,
+            "n": 554
+          },
+          {
+            "probability_mean": 0.25201621426127424,
+            "observed_up_rate": 0.21015761821366025,
+            "n": 571
+          },
+          {
+            "probability_mean": 0.35158904798424195,
+            "observed_up_rate": 0.33236574746008707,
+            "n": 689
+          },
+          {
+            "probability_mean": 0.4514307951215404,
+            "observed_up_rate": 0.41379310344827586,
+            "n": 812
+          },
+          {
+            "probability_mean": 0.5492862543433441,
+            "observed_up_rate": 0.5358024691358024,
+            "n": 810
+          },
+          {
+            "probability_mean": 0.6488534132802318,
+            "observed_up_rate": 0.6656716417910448,
+            "n": 670
+          },
+          {
+            "probability_mean": 0.7484809258932485,
+            "observed_up_rate": 0.7544802867383512,
+            "n": 558
+          },
+          {
+            "probability_mean": 0.8501375049495914,
+            "observed_up_rate": 0.8856624319419237,
+            "n": 551
+          },
+          {
+            "probability_mean": 0.9629276594221561,
+            "observed_up_rate": 0.968421052631579,
+            "n": 855
+          }
+        ],
+        "leader_accuracy": 0.7691082802547771
+      },
+      "holdout_by_minutes_left": {
+        "13": {
+          "n": 494,
+          "accuracy": 0.6376518218623481,
+          "brier": 0.22204902331891535,
+          "log_loss": 0.6347831460379353,
+          "high_probability_coverage": 0.25101214574898784,
+          "high_probability_accuracy": 0.7983870967741935,
+          "windows": 494,
+          "calibration_bins": [
+            {
+              "probability_mean": 0.07338465812331309,
+              "observed_up_rate": 0.0,
+              "n": 3
+            },
+            {
+              "probability_mean": 0.1529111495965536,
+              "observed_up_rate": 0.09523809523809523,
+              "n": 21
+            },
+            {
+              "probability_mean": 0.25132275787409364,
+              "observed_up_rate": 0.20512820512820512,
+              "n": 39
+            },
+            {
+              "probability_mean": 0.35751118929354164,
+              "observed_up_rate": 0.3950617283950617,
+              "n": 81
+            },
+            {
+              "probability_mean": 0.4508368202587738,
+              "observed_up_rate": 0.4434782608695652,
+              "n": 115
+            },
+            {
+              "probability_mean": 0.5476496553515802,
+              "observed_up_rate": 0.57,
+              "n": 100
+            },
+            {
+              "probability_mean": 0.6471627331722333,
+              "observed_up_rate": 0.6216216216216216,
+              "n": 74
+            },
+            {
+              "probability_mean": 0.7529499218772008,
+              "observed_up_rate": 0.7567567567567568,
+              "n": 37
+            },
+            {
+              "probability_mean": 0.8382976378232108,
+              "observed_up_rate": 0.8,
+              "n": 20
+            },
+            {
+              "probability_mean": 0.9247339621481936,
+              "observed_up_rate": 0.5,
+              "n": 4
+            }
+          ],
+          "leader_accuracy": 0.6558704453441295
+        },
+        "10": {
+          "n": 494,
+          "accuracy": 0.7226720647773279,
+          "brier": 0.18116523202974444,
+          "log_loss": 0.5394011147115143,
+          "high_probability_coverage": 0.45951417004048584,
+          "high_probability_accuracy": 0.8502202643171806,
+          "windows": 494,
+          "calibration_bins": [
+            {
+              "probability_mean": 0.06607472114523251,
+              "observed_up_rate": 0.04,
+              "n": 25
+            },
+            {
+              "probability_mean": 0.15173980351687272,
+              "observed_up_rate": 0.125,
+              "n": 40
+            },
+            {
+              "probability_mean": 0.2542666434431475,
+              "observed_up_rate": 0.20454545454545456,
+              "n": 44
+            },
+            {
+              "probability_mean": 0.34563516786113757,
+              "observed_up_rate": 0.2786885245901639,
+              "n": 61
+            },
+            {
+              "probability_mean": 0.4483173097993244,
+              "observed_up_rate": 0.44155844155844154,
+              "n": 77
+            },
+            {
+              "probability_mean": 0.5449983363651589,
+              "observed_up_rate": 0.5333333333333333,
+              "n": 75
+            },
+            {
+              "probability_mean": 0.6485909602434473,
+              "observed_up_rate": 0.6851851851851852,
+              "n": 54
+            },
+            {
+              "probability_mean": 0.7414693808999521,
+              "observed_up_rate": 0.7735849056603774,
+              "n": 53
+            },
+            {
+              "probability_mean": 0.8548620845580516,
+              "observed_up_rate": 0.8695652173913043,
+              "n": 46
+            },
+            {
+              "probability_mean": 0.9365880631148009,
+              "observed_up_rate": 0.9473684210526315,
+              "n": 19
+            }
+          ],
+          "leader_accuracy": 0.7246963562753036
+        },
+        "5": {
+          "n": 493,
+          "accuracy": 0.8154158215010142,
+          "brier": 0.1304001611917638,
+          "log_loss": 0.4068226830148828,
+          "high_probability_coverage": 0.7241379310344828,
+          "high_probability_accuracy": 0.8851540616246498,
+          "windows": 493,
+          "calibration_bins": [
+            {
+              "probability_mean": 0.04481991653260347,
+              "observed_up_rate": 0.04819277108433735,
+              "n": 83
+            },
+            {
+              "probability_mean": 0.14952073881356423,
+              "observed_up_rate": 0.15555555555555556,
+              "n": 45
+            },
+            {
+              "probability_mean": 0.25501905711128675,
+              "observed_up_rate": 0.17647058823529413,
+              "n": 51
+            },
+            {
+              "probability_mean": 0.34410075590627515,
+              "observed_up_rate": 0.3142857142857143,
+              "n": 35
+            },
+            {
+              "probability_mean": 0.4492532396121719,
+              "observed_up_rate": 0.375,
+              "n": 32
+            },
+            {
+              "probability_mean": 0.5500525322865508,
+              "observed_up_rate": 0.5625,
+              "n": 32
+            },
+            {
+              "probability_mean": 0.6487060744268857,
+              "observed_up_rate": 0.6486486486486487,
+              "n": 37
+            },
+            {
+              "probability_mean": 0.7542185509724625,
+              "observed_up_rate": 0.6595744680851063,
+              "n": 47
+            },
+            {
+              "probability_mean": 0.846800020944614,
+              "observed_up_rate": 0.9347826086956522,
+              "n": 46
+            },
+            {
+              "probability_mean": 0.9578261110726011,
+              "observed_up_rate": 0.9764705882352941,
+              "n": 85
+            }
+          ],
+          "leader_accuracy": 0.8154158215010142
+        },
+        "2": {
+          "n": 493,
+          "accuracy": 0.8864097363083164,
+          "brier": 0.07788593245027155,
+          "log_loss": 0.25119199175578455,
+          "high_probability_coverage": 0.8235294117647058,
+          "high_probability_accuracy": 0.9433497536945813,
+          "windows": 493,
+          "calibration_bins": [
+            {
+              "probability_mean": 0.026815081898521654,
+              "observed_up_rate": 0.007246376811594203,
+              "n": 138
+            },
+            {
+              "probability_mean": 0.14420205530710298,
+              "observed_up_rate": 0.07894736842105263,
+              "n": 38
+            },
+            {
+              "probability_mean": 0.2525495574061114,
+              "observed_up_rate": 0.34615384615384615,
+              "n": 26
+            },
+            {
+              "probability_mean": 0.3489149886243811,
+              "observed_up_rate": 0.2692307692307692,
+              "n": 26
+            },
+            {
+              "probability_mean": 0.4505865579375762,
+              "observed_up_rate": 0.37037037037037035,
+              "n": 27
+            },
+            {
+              "probability_mean": 0.5542561933073746,
+              "observed_up_rate": 0.4166666666666667,
+              "n": 12
+            },
+            {
+              "probability_mean": 0.6536136176982515,
+              "observed_up_rate": 0.5909090909090909,
+              "n": 22
+            },
+            {
+              "probability_mean": 0.7541359339992453,
+              "observed_up_rate": 0.7307692307692307,
+              "n": 26
+            },
+            {
+              "probability_mean": 0.851185271290318,
+              "observed_up_rate": 0.9285714285714286,
+              "n": 42
+            },
+            {
+              "probability_mean": 0.9744739669705554,
+              "observed_up_rate": 1.0,
+              "n": 136
+            }
+          ],
+          "leader_accuracy": 0.8864097363083164
+        }
+      }
+    },
+    "Polymarket": {
+      "model": "normalized_time",
+      "features": [
+        "normalized_lead",
+        "minutes_left"
+      ],
+      "center": [
+        0.0035891640560667287,
+        7.5
+      ],
+      "scale": [
+        1.4840463637799686,
+        4.031128874149275
+      ],
+      "weights": [
+        2.584138466717534,
+        -0.0312037335368074
+      ],
+      "intercept": 0.02912746846499544,
+      "feature_ranges": {
+        "normalized_lead": [
+          -6.961964635495292,
+          8.34403316924806
+        ],
+        "minutes_left": [
+          1.0,
+          14.0
+        ]
+      },
+      "train_windows": 749,
+      "validation_windows": 504,
+      "validation_brier": 0.14705433404564933,
+      "holdout": {
+        "n": 6880,
+        "accuracy": 0.7715116279069767,
+        "brier": 0.1518220443640176,
+        "log_loss": 0.4574908435621111,
+        "high_probability_coverage": 0.5646802325581395,
+        "high_probability_accuracy": 0.8957528957528957,
+        "windows": 493,
+        "calibration_bins": [
+          {
+            "probability_mean": 0.038309478008426955,
+            "observed_up_rate": 0.025454545454545455,
+            "n": 825
+          },
+          {
+            "probability_mean": 0.15110008494872015,
+            "observed_up_rate": 0.10242085661080075,
+            "n": 537
+          },
+          {
+            "probability_mean": 0.25025389462802333,
+            "observed_up_rate": 0.17714285714285713,
+            "n": 525
+          },
+          {
+            "probability_mean": 0.3495960664371797,
+            "observed_up_rate": 0.31547619047619047,
+            "n": 672
+          },
+          {
+            "probability_mean": 0.4504327820103166,
+            "observed_up_rate": 0.39724310776942356,
+            "n": 798
+          },
+          {
+            "probability_mean": 0.5498560868493199,
+            "observed_up_rate": 0.5287081339712919,
+            "n": 836
+          },
+          {
+            "probability_mean": 0.6493608811273505,
+            "observed_up_rate": 0.6458635703918723,
+            "n": 689
+          },
+          {
+            "probability_mean": 0.7489512595882785,
+            "observed_up_rate": 0.7606112054329371,
+            "n": 589
+          },
+          {
+            "probability_mean": 0.8507155396439875,
+            "observed_up_rate": 0.8775137111517367,
+            "n": 547
+          },
+          {
+            "probability_mean": 0.9621898372240998,
+            "observed_up_rate": 0.9675174013921114,
+            "n": 862
+          }
+        ],
+        "leader_accuracy": 0.7722383720930233
+      },
+      "holdout_by_minutes_left": {
+        "13": {
+          "n": 492,
+          "accuracy": 0.6504065040650406,
+          "brier": 0.22039482130524177,
+          "log_loss": 0.6319027867905456,
+          "high_probability_coverage": 0.266260162601626,
+          "high_probability_accuracy": 0.7862595419847328,
+          "windows": 492,
+          "calibration_bins": [
+            {
+              "probability_mean": 0.07741739601431136,
+              "observed_up_rate": 0.0,
+              "n": 3
+            },
+            {
+              "probability_mean": 0.15659359735087905,
+              "observed_up_rate": 0.10526315789473684,
+              "n": 19
+            },
+            {
+              "probability_mean": 0.2556871686105245,
+              "observed_up_rate": 0.18421052631578946,
+              "n": 38
+            },
+            {
+              "probability_mean": 0.35890941227931866,
+              "observed_up_rate": 0.3939393939393939,
+              "n": 66
+            },
+            {
+              "probability_mean": 0.4510470971443657,
+              "observed_up_rate": 0.39316239316239315,
+              "n": 117
+            },
+            {
+              "probability_mean": 0.5479461490205813,
+              "observed_up_rate": 0.5825242718446602,
+              "n": 103
+            },
+            {
+              "probability_mean": 0.6478520988217829,
+              "observed_up_rate": 0.6133333333333333,
+              "n": 75
+            },
+            {
+              "probability_mean": 0.7400537805328239,
+              "observed_up_rate": 0.717948717948718,
+              "n": 39
+            },
+            {
+              "probability_mean": 0.8353770072309118,
+              "observed_up_rate": 0.7857142857142857,
+              "n": 28
+            },
+            {
+              "probability_mean": 0.9305381791546217,
+              "observed_up_rate": 0.5,
+              "n": 4
+            }
+          ],
+          "leader_accuracy": 0.6524390243902439
+        },
+        "10": {
+          "n": 492,
+          "accuracy": 0.725609756097561,
+          "brier": 0.1795271643008305,
+          "log_loss": 0.5361129462181513,
+          "high_probability_coverage": 0.4410569105691057,
+          "high_probability_accuracy": 0.880184331797235,
+          "windows": 492,
+          "calibration_bins": [
+            {
+              "probability_mean": 0.06880700146036288,
+              "observed_up_rate": 0.04,
+              "n": 25
+            },
+            {
+              "probability_mean": 0.15609281050334944,
+              "observed_up_rate": 0.10526315789473684,
+              "n": 38
+            },
+            {
+              "probability_mean": 0.24793027857763167,
+              "observed_up_rate": 0.11428571428571428,
+              "n": 35
+            },
+            {
+              "probability_mean": 0.346254760827706,
+              "observed_up_rate": 0.29411764705882354,
+              "n": 68
+            },
+            {
+              "probability_mean": 0.44998002357381345,
+              "observed_up_rate": 0.4305555555555556,
+              "n": 72
+            },
+            {
+              "probability_mean": 0.5523546526139117,
+              "observed_up_rate": 0.5061728395061729,
+              "n": 81
+            },
+            {
+              "probability_mean": 0.652913069596068,
+              "observed_up_rate": 0.6666666666666666,
+              "n": 54
+            },
+            {
+              "probability_mean": 0.7461834098777211,
+              "observed_up_rate": 0.8301886792452831,
+              "n": 53
+            },
+            {
+              "probability_mean": 0.8555231234141107,
+              "observed_up_rate": 0.8444444444444444,
+              "n": 45
+            },
+            {
+              "probability_mean": 0.9358532491673396,
+              "observed_up_rate": 0.9523809523809523,
+              "n": 21
+            }
+          ],
+          "leader_accuracy": 0.725609756097561
+        },
+        "5": {
+          "n": 491,
+          "accuracy": 0.8167006109979633,
+          "brier": 0.1303582272898477,
+          "log_loss": 0.4062986545520328,
+          "high_probability_coverage": 0.714867617107943,
+          "high_probability_accuracy": 0.886039886039886,
+          "windows": 491,
+          "calibration_bins": [
+            {
+              "probability_mean": 0.045144924707077656,
+              "observed_up_rate": 0.04878048780487805,
+              "n": 82
+            },
+            {
+              "probability_mean": 0.14812139095531754,
+              "observed_up_rate": 0.09090909090909091,
+              "n": 44
+            },
+            {
+              "probability_mean": 0.2528705520729613,
+              "observed_up_rate": 0.2,
+              "n": 45
+            },
+            {
+              "probability_mean": 0.3364885179151477,
+              "observed_up_rate": 0.2972972972972973,
+              "n": 37
+            },
+            {
+              "probability_mean": 0.44148102060314687,
+              "observed_up_rate": 0.35294117647058826,
+              "n": 34
+            },
+            {
+              "probability_mean": 0.5456004528398791,
+              "observed_up_rate": 0.5625,
+              "n": 32
+            },
+            {
+              "probability_mean": 0.6449696940005117,
+              "observed_up_rate": 0.6486486486486487,
+              "n": 37
+            },
+            {
+              "probability_mean": 0.753427169789471,
+              "observed_up_rate": 0.66,
+              "n": 50
+            },
+            {
+              "probability_mean": 0.8458101338334804,
+              "observed_up_rate": 0.9090909090909091,
+              "n": 44
+            },
+            {
+              "probability_mean": 0.9564380349170126,
+              "observed_up_rate": 0.9767441860465116,
+              "n": 86
+            }
+          ],
+          "leader_accuracy": 0.8187372708757638
+        },
+        "2": {
+          "n": 491,
+          "accuracy": 0.8920570264765784,
+          "brier": 0.07653638598400533,
+          "log_loss": 0.24803695602543305,
+          "high_probability_coverage": 0.8289205702647657,
+          "high_probability_accuracy": 0.9484029484029484,
+          "windows": 491,
+          "calibration_bins": [
+            {
+              "probability_mean": 0.026158734877410987,
+              "observed_up_rate": 0.0072992700729927005,
+              "n": 137
+            },
+            {
+              "probability_mean": 0.1411839426245818,
+              "observed_up_rate": 0.02631578947368421,
+              "n": 38
+            },
+            {
+              "probability_mean": 0.25218027968837897,
+              "observed_up_rate": 0.3103448275862069,
+              "n": 29
+            },
+            {
+              "probability_mean": 0.35399642065374964,
+              "observed_up_rate": 0.2916666666666667,
+              "n": 24
+            },
+            {
+              "probability_mean": 0.4452067856368131,
+              "observed_up_rate": 0.36,
+              "n": 25
+            },
+            {
+              "probability_mean": 0.544697730368921,
+              "observed_up_rate": 0.5714285714285714,
+              "n": 14
+            },
+            {
+              "probability_mean": 0.654049540944382,
+              "observed_up_rate": 0.5238095238095238,
+              "n": 21
+            },
+            {
+              "probability_mean": 0.7523139230990097,
+              "observed_up_rate": 0.7777777777777778,
+              "n": 27
+            },
+            {
+              "probability_mean": 0.8480934709477163,
+              "observed_up_rate": 0.8974358974358975,
+              "n": 39
+            },
+            {
+              "probability_mean": 0.9730891143887934,
+              "observed_up_rate": 1.0,
+              "n": 137
+            }
+          ],
+          "leader_accuracy": 0.8920570264765784
+        }
+      }
+    }
+  }
+}
