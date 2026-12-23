@@ -3,281 +3,254 @@ import streamlit as st
 import requests
 import pandas as pd
 import math
-
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 
 st.set_page_config(
-    page_title="BTC 15M Predictor",
+    page_title="BTC 15-Minute Predictor",
     page_icon="₿",
     layout="wide"
 )
 
-st.title("₿ BTC 15-Minute Predictor")
-st.caption("Live market intelligence | Experimental forecasting")
+st.title("₿ Bitcoin 15-Minute Predictor")
+st.caption("Experimental research dashboard — no automated trading.")
+
+COINBASE_SPOT = "https://api.coinbase.com/v2/prices/BTC-USD/spot"
+COINBASE_CANDLES = (
+    "https://api.exchange.coinbase.com/products/"
+    "BTC-USD/candles"
+)
+
 
 @st.cache_data(ttl=10)
 def get_market_data():
-    headers = {"User-Agent": "BTC-15M-Research/1.0"}
+    headers = {
+        "User-Agent": "BTC-15m-Research-Dashboard"
+    }
 
-    price_response = requests.get(
-        "https://api.coinbase.com/v2/prices/BTC-USD/spot",
+    spot_response = requests.get(
+        COINBASE_SPOT,
         headers=headers,
-        timeout=10
+        timeout=15
     )
-    price_response.raise_for_status()
+    spot_response.raise_for_status()
 
     price = float(
-        price_response.json()["data"]["amount"]
+        spot_response.json()["data"]["amount"]
     )
 
     candle_response = requests.get(
-        "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-        params={"granularity": 60},
+        COINBASE_CANDLES,
+        params={
+            "granularity": 60,
+            "limit": 100
+        },
         headers=headers,
-        timeout=10
+        timeout=15
     )
     candle_response.raise_for_status()
 
-    candles = sorted(
-        candle_response.json(),
-        key=lambda x: x[0]
-    )
+    candles = candle_response.json()
 
-    if len(candles) < 20:
-        raise ValueError("Insufficient candle history.")
+    if not isinstance(candles, list) or len(candles) < 20:
+        raise ValueError("Not enough candle data received.")
+
+    candles = sorted(candles, key=lambda candle: candle[0])
 
     return price, candles
 
 
-def percent_change(new, old):
-    if old == 0:
-        return 0.0
-    return (new / old - 1) * 100
-
-
 def build_forecast(price, candles):
-    closes = [float(c[4]) for c in candles]
+    closes = [
+        float(candle[4])
+        for candle in candles
+    ]
 
-    # Five-minute momentum baseline
-    momentum = math.log(
+    if len(closes) < 16:
+        raise ValueError("Not enough price history for forecast.")
+
+    momentum_5m = math.log(
         closes[-1] / closes[-6]
     ) / 5
 
-    # Dampen momentum as forecast horizon increases
     decay = 0.90
-
     forecast = []
+    projected_price = price
 
     for minute in range(1, 16):
-        cumulative_return = (
-            momentum *
-            (1 - decay ** minute) /
-            (1 - decay)
-        )
-
-        predicted_price = price * math.exp(
-            cumulative_return
+        projected_price *= math.exp(
+            momentum_5m * (decay ** minute)
         )
 
         forecast.append({
             "Minute": minute,
-            "Predicted Price": predicted_price
+            "Predicted Price": round(projected_price, 2)
         })
 
-    return forecast
+    return forecast, closes
 
 
-@st.fragment(run_every="15s")
-def live_dashboard():
-
+def main():
     try:
         price, candles = get_market_data()
 
-        closes = [float(c[4]) for c in candles]
-
-        change_1m = percent_change(
-            closes[-1], closes[-2]
+        forecast, closes = build_forecast(
+            price,
+            candles
         )
 
-        change_5m = percent_change(
-            closes[-1], closes[-6]
-        )
+        momentum_1m = (
+            (closes[-1] / closes[-2]) - 1
+        ) * 100
 
-        change_15m = percent_change(
-            closes[-1], closes[-16]
-        )
+        momentum_5m = (
+            (closes[-1] / closes[-6]) - 1
+        ) * 100
 
-        recent = candles[-15:]
+        momentum_15m = (
+            (closes[-1] / closes[-16]) - 1
+        ) * 100
 
-        volume_15m = sum(
-            float(c[5]) for c in recent
-        )
-
-        high_15m = max(
-            float(c[2]) for c in recent
-        )
-
-        low_15m = min(
-            float(c[1]) for c in recent
-        )
-
-        returns = [
-            abs(percent_change(closes[i], closes[i-1]))
-            for i in range(len(closes)-15, len(closes))
+        recent_changes = [
+            (closes[i] / closes[i - 1]) - 1
+            for i in range(1, len(closes))
         ]
 
-        volatility = sum(returns) / len(returns)
+        volatility = (
+            pd.Series(recent_changes).std() * 100
+        )
 
-        st.subheader("Live Bitcoin Price")
+        high_15m = max(closes[-15:])
+        low_15m = min(closes[-15:])
 
-        st.metric(
-            "BTC / USD",
+        final_target = forecast[-1]["Predicted Price"]
+
+        st.caption(
+            "Last updated: "
+            + datetime.now(timezone.utc).strftime(
+                "%Y-%m-%d %H:%M:%S UTC"
+            )
+        )
+
+        st.subheader("Live Bitcoin Market")
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric(
+            "BTC Spot Price",
             f"${price:,.2f}"
         )
 
-        st.caption(
-            "Coinbase | " +
-            datetime.now(timezone.utc).strftime(
-                "%H:%M:%S UTC"
-            )
+        col2.metric(
+            "15-Minute Forecast",
+            f"${final_target:,.2f}",
+            f"{final_target - price:+,.2f}"
+        )
+
+        col3.metric(
+            "15-Minute Range",
+            f"${low_15m:,.2f} – ${high_15m:,.2f}"
         )
 
         st.divider()
 
-        st.subheader("Price Momentum")
+        st.subheader("Market Indicators")
 
-        c1, c2, c3 = st.columns(3)
+        col1, col2, col3, col4 = st.columns(4)
 
-        c1.metric("1 Minute", f"{change_1m:+.3f}%")
-        c2.metric("5 Minutes", f"{change_5m:+.3f}%")
-        c3.metric("15 Minutes", f"{change_15m:+.3f}%")
+        col1.metric(
+            "1-Minute Change",
+            f"{momentum_1m:+.3f}%"
+        )
+
+        col2.metric(
+            "5-Minute Change",
+            f"{momentum_5m:+.3f}%"
+        )
+
+        col3.metric(
+            "15-Minute Change",
+            f"{momentum_15m:+.3f}%"
+        )
+
+        col4.metric(
+            "1-Minute Volatility",
+            f"{volatility:.4f}%"
+        )
 
         st.divider()
-
-        st.subheader("Market Conditions")
-
-        c1, c2 = st.columns(2)
-
-        c1.metric("15-Min Volume", f"{volume_15m:.4f} BTC")
-        c2.metric("Avg. Volatility", f"{volatility:.4f}%")
-
-        c1, c2 = st.columns(2)
-
-        c1.metric("15-Min High", f"${high_15m:,.2f}")
-        c2.metric("15-Min Low", f"${low_15m:,.2f}")
-
-        st.divider()
-
-        st.subheader("15-Minute Forecast")
-
-        forecast = build_forecast(price, candles)
-
-        target = forecast[-1]["Predicted Price"]
-
-        target_change = percent_change(
-            target, price
-        )
-
-        c1, c2 = st.columns(2)
-
-        c1.metric(
-            "Predicted Settlement",
-            f"${target:,.2f}",
-            f"{target_change:+.3f}%"
-        )
-
-        c2.metric(
-            "Projected Dollar Change",
-            f"${target-price:+,.2f}"
-        )
-
-        st.caption(
-            "Experimental damped-momentum baseline. "
-            "Not a validated prediction."
-        )
-
 
         st.subheader("Minute-by-Minute Price Projection")
 
-        chart_times = ["Now"]
-        actual_prices = [price]
-        forecast_prices = [price]
+        history_prices = closes[-30:]
 
-        for candle in candles[-30:]:
-            chart_times.append(
-                datetime.fromtimestamp(
-                    candle[0], timezone.utc
-                ).strftime("%H:%M")
-            )
-            actual_prices.append(float(candle[4]))
-            forecast_prices.append(None)
-
-        for point in forecast:
-            chart_times.append(
-                f"+{point['Minute']} min"
-            )
-            actual_prices.append(None)
-            forecast_prices.append(
-                point["Predicted Price"]
-            )
+        chart_prices = (
+            history_prices
+            + [float(price)]
+            + [
+                float(point["Predicted Price"])
+                for point in forecast
+            ]
+        )
 
         chart_df = pd.DataFrame({
-            "Time": chart_times,
-            "Actual BTC": actual_prices,
-            "Forecast": forecast_prices
+            "BTC Price": chart_prices
         })
-
-        chart_df = chart_df.set_index("Time")
 
         st.line_chart(
             chart_df,
-            height=350,
-            connectgaps=False
+            height=350
         )
 
-
-        st.subheader("15-Minute Price Targets")
-
-        forecast_table = pd.DataFrame(forecast)
-
-        forecast_table["Predicted Price"] = (
-            forecast_table["Predicted Price"].map(
-                lambda x: f"${x:,.2f}"
-            )
+        st.caption(
+            "Historical one-minute closes are followed by "
+            "the current spot price and the next 15 projected prices."
         )
 
-        forecast_table["Minute"] = (
-            forecast_table["Minute"].map(
-                lambda x: f"+{x} min"
+        st.divider()
+
+        st.subheader("15-Minute Forecast Table")
+
+        forecast_df = pd.DataFrame(forecast)
+
+        forecast_df["Predicted Price"] = (
+            forecast_df["Predicted Price"].map(
+                lambda value: f"${value:,.2f}"
             )
         )
 
         st.dataframe(
-            forecast_table,
+            forecast_df,
             hide_index=True,
             use_container_width=True
         )
 
         st.divider()
 
-        st.subheader("Model Performance")
-
-        st.info(
-            "Prediction accuracy is not yet calibrated. "
-            "Historical forecast tracking is our next step."
+        direction = (
+            "UP"
+            if final_target > price
+            else "DOWN"
+            if final_target < price
+            else "FLAT"
         )
+
+        st.subheader("Projected Settlement Direction")
 
         st.metric(
-            "Directional Probability",
-            "Not calibrated"
+            "Experimental Direction",
+            direction
         )
 
-        st.caption(
-            "Research only. No automated trading."
+        st.warning(
+            "This is an experimental damped-momentum baseline, "
+            "not a validated AI prediction. Forecast accuracy "
+            "has not yet been established. No calibrated "
+            "directional probabilities are provided."
         )
 
     except Exception as error:
         st.error(f"Market data error: {error}")
 
 
-live_dashboard()
+main()
+
