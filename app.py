@@ -4,6 +4,8 @@ import requests
 import pandas as pd
 import math
 from datetime import datetime, timezone
+from pathlib import Path
+from technical_features import calculate_features
 
 st.set_page_config(
     page_title="BTC 15-Minute Predictor",
@@ -137,18 +139,38 @@ def show_tracker(history, now):
     return done
 
 
+def show_live_price():
+    st.subheader("₿ BTC / USD")
+    html = Path(__file__).with_name("live_price.html").read_text(encoding="utf-8")
+    if hasattr(st, "iframe"):
+        st.iframe(html, height=170, alt="Live Coinbase price and recent chart")
+    else:
+        from streamlit.components.v1 import html as embed_html
+        embed_html(html, height=170)
+
+
 @st.fragment(run_every="15s")
 def main():
-    st.subheader("₿ BTC / USD · 15 min")
     try:
         price, candles = get_market_data()
         forecast, closes = build_forecast(price, candles)
         final_target = forecast[-1]["Predicted Price"]
         delta = final_target - price
         direction = "↑ UP" if delta > 0 else "↓ DOWN" if delta < 0 else "FLAT"
-        st.metric("Coinbase spot", f"${price:,.2f}")
-        st.metric("Live 15-minute forecast", f"${final_target:,.2f}",
+        # Experimental paper direction, not an executable contract quote.
+        move = delta / price
+        if move >= 0.0005:
+            call, color = "↑ PAPER BUY UP", "green"
+        elif move <= -0.0005:
+            call, color = "↓ PAPER BUY DOWN", "red"
+        else:
+            call, color = "— WAIT", "gray"
+        st.markdown(f"## :{color}[{call}]")
+        st.caption("Research only · 15-minute BTC move · provisional 0.05% filter")
+        st.metric("15-minute forecast", f"${final_target:,.2f}",
                   f"{delta:+,.2f} USD · {direction}")
+        st.caption(f"Forecast reference: ${price:,.2f} · refreshes every 15 seconds")
+        st.caption("Scalp signal: not available until contract-price data and paper exits are tested.")
     except Exception as error:
         forecast = None
         st.warning(f"Live prices unavailable. {error}")
@@ -198,6 +220,18 @@ def main():
             low_15m = min(closes[-15:])
 
             st.subheader("Market Indicators")
+            try:
+                features = calculate_features(candles, datetime.now(timezone.utc).timestamp())
+                st.caption("Candidate features · closed candles only · not yet used in forecasts")
+                st.write(f"RSI (14, simple): {features['rsi_14']:.1f} · EMA 9/21 gap: {features['ema_9_21_gap_pct']:+.3f}%")
+                v, r = features["volume_vs_20m"], features["range_position_pct"]
+                if v is not None:
+                    st.write(f"Volume versus prior 20 minutes: {v:.2f}×")
+                if r is not None:
+                    st.write(f"Prior 20-minute range position: {r:.1f}%")
+            except ValueError as error:
+                st.caption(f"Technical features unavailable: {error}")
+
 
             col1, col2, col3, col4 = st.columns(4)
 
@@ -283,4 +317,5 @@ def main():
             )
 
 
+show_live_price()
 main()
