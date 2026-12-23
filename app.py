@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 st.set_page_config(
     page_title="BTC 15-Minute Predictor",
     page_icon="₿",
-    layout="wide"
+    layout="centered"
 )
 
 COINBASE_SPOT = "https://api.coinbase.com/v2/prices/BTC-USD/spot"
@@ -107,420 +107,180 @@ def build_forecast(price, candles):
     return forecast, closes
 
 
+def show_tracker(history, now):
+    pending = history[history.status == "pending"]
+    if not pending.empty:
+        row = pending.iloc[-1]
+        target = pd.to_datetime(row.target_utc, utc=True)
+        local = target.tz_convert("America/Los_Angeles").strftime("%I:%M:%S %p %Z")
+        left = math.ceil((target - now).total_seconds())
+        if left > 0:
+            status = f"{left // 60}:{left % 60:02d} left"
+        else:
+            status = "Waiting for result"
+        st.write(f"**Locked forecast ${row.predicted_price:,.2f}** · {status}")
+        st.caption(f"Started at ${row.starting_price:,.2f} · Target {local}")
+        if left < -1800:
+            st.warning("Result over 30 minutes late. Check GitHub Actions.")
+    else:
+        st.caption("No active prediction.")
+
+    done = history[history.status == "completed"].dropna(
+        subset=["model_error", "baseline_error", "actual_price"]
+    )
+    if done.empty:
+        st.caption("Waiting for the first completed forecast.")
+    else:
+        hits = done.direction_correct.astype(str).str.lower().map({"true": 1, "false": 0}).dropna()
+        score = f"{int(hits.sum())} of {len(hits)} correct ({hits.mean():.0%})" if len(hits) else "Direction unavailable"
+        st.caption(f"{len(done)} completed · Direction: {score}")
+    return done
+
+
 @st.fragment(run_every="15s")
 def main():
-
-    st.title("₿ Bitcoin 15-Minute Predictor")
-
-    st.caption(
-        "Live research dashboard | Experimental model | No automated trading"
-    )
-
+    st.subheader("₿ BTC / USD · 15 min")
     try:
         price, candles = get_market_data()
-
-        forecast, closes = build_forecast(
-            price,
-            candles
-        )
-
-        now = datetime.now(timezone.utc)
-
+        forecast, closes = build_forecast(price, candles)
         final_target = forecast[-1]["Predicted Price"]
-
-        st.caption(
-            "Last updated: "
-            + now.strftime("%Y-%m-%d %H:%M:%S UTC")
-        )
-
-        # LIVE MARKET
-
-        st.subheader("Live Bitcoin Market")
-
-        col1, col2 = st.columns(2)
-
-        col1.metric(
-            "BTC Spot Price",
-            f"${price:,.2f}"
-        )
-
-        col2.metric(
-            "Live 15-Minute Forecast",
-            f"${final_target:,.2f}",
-            f"{final_target - price:+,.2f}"
-        )
-
-        st.divider()
-
-        # MARKET INDICATORS
-
-        momentum_1m = (
-            (closes[-1] / closes[-2]) - 1
-        ) * 100
-
-        momentum_5m = (
-            (closes[-1] / closes[-6]) - 1
-        ) * 100
-
-        momentum_15m = (
-            (closes[-1] / closes[-16]) - 1
-        ) * 100
-
-        recent_changes = [
-            (closes[i] / closes[i - 1]) - 1
-            for i in range(1, len(closes))
-        ]
-
-        volatility = (
-            pd.Series(recent_changes).std() * 100
-        )
-
-        high_15m = max(closes[-15:])
-        low_15m = min(closes[-15:])
-
-        st.subheader("Market Indicators")
-
-        col1, col2, col3, col4 = st.columns(4)
-
-        col1.metric(
-            "1-Minute Change",
-            f"{momentum_1m:+.3f}%"
-        )
-
-        col2.metric(
-            "5-Minute Change",
-            f"{momentum_5m:+.3f}%"
-        )
-
-        col3.metric(
-            "15-Minute Change",
-            f"{momentum_15m:+.3f}%"
-        )
-
-        col4.metric(
-            "Volatility",
-            f"{volatility:.4f}%"
-        )
-
-        st.caption(
-            f"Recent 15-minute high: ${high_15m:,.2f} | "
-            f"Low: ${low_15m:,.2f}"
-        )
-
-        st.divider()
-
-        # PRICE CHART
-
-        st.subheader("BTC Price Movement")
-
-        chart_prices = (
-            closes[-30:]
-            + [price]
-            + [
-                point["Predicted Price"]
-                for point in forecast
-            ]
-        )
-
-        chart_changes = [
-            round(value - price, 2)
-            for value in chart_prices
-        ]
-
-        chart_df = pd.DataFrame({
-            "Dollars from Current Price": chart_changes
-        })
-
-        st.line_chart(
-            chart_df,
-            height=300
-        )
-
-        st.caption(
-            "Zero is the current price. Positive means higher; "
-            "negative means lower. The final 15 points are forecasts."
-        )
-
-        st.divider()
-
-        # FORECAST TABLE
-
-        st.subheader("Minute-by-Minute Forecast")
-
-        forecast_df = pd.DataFrame(forecast)
-
-        forecast_df["Predicted Price"] = (
-            forecast_df["Predicted Price"].map(
-                lambda value: f"${value:,.2f}"
-            )
-        )
-
-        st.dataframe(
-            forecast_df,
-            hide_index=True,
-            use_container_width=True
-        )
-
-        st.divider()
-
-        # GITHUB PREDICTION HISTORY
-
-        st.subheader("15-Minute Prediction Tracking")
-
-        try:
-            history_df = get_prediction_history()
-
-            if history_df.empty:
-                st.info("No predictions have been recorded yet.")
-
-            else:
-                pending_rows = history_df[
-                    history_df["status"] == "pending"
-                ]
-
-                completed = history_df[
-                    history_df["status"] == "completed"
-                ].copy()
-
-                if not pending_rows.empty:
-
-                    pending = pending_rows.iloc[-1]
-
-                    target_time = pd.to_datetime(
-                        pending["target_utc"],
-                        utc=True
-                    )
-
-                    remaining = max(
-                        0,
-                        int(
-                            (
-                                target_time -
-                                pd.Timestamp.now(tz="UTC")
-                            ).total_seconds()
-                        )
-                    )
-
-                    minutes_left = remaining // 60
-                    seconds_left = remaining % 60
-
-                    col1, col2, col3 = st.columns(3)
-
-                    col1.metric(
-                        "Time Until Measurement",
-                        f"{minutes_left}m {seconds_left}s"
-                    )
-
-                    col2.metric(
-                        "Starting Price",
-                        f"${float(pending['starting_price']):,.2f}"
-                    )
-
-                    col3.metric(
-                        "Locked Prediction",
-                        f"${float(pending['predicted_price']):,.2f}"
-                    )
-
-                    st.caption(
-                        "Target time: "
-                        + target_time.strftime(
-                            "%Y-%m-%d %H:%M:%S UTC"
-                        )
-                    )
-
-                    st.info(
-                        "This prediction is stored by GitHub Actions. "
-                        "The result will be measured using Coinbase's "
-                        "historical one-minute candle."
-                    )
-
-                else:
-                    st.info(
-                        "No prediction is currently pending."
-                    )
-
-                st.divider()
-
-                # PERFORMANCE
-
-                st.subheader("Model Performance")
-
-                if not completed.empty:
-
-                    completed["model_error"] = pd.to_numeric(
-                        completed["model_error"],
-                        errors="coerce"
-                    )
-
-                    completed["baseline_error"] = pd.to_numeric(
-                        completed["baseline_error"],
-                        errors="coerce"
-                    )
-
-                    completed["direction_correct"] = (
-                        completed["direction_correct"]
-                        .astype(str)
-                        .str.lower()
-                        .map({
-                            "true": True,
-                            "false": False
-                        })
-                    )
-
-                    valid = completed.dropna(
-                        subset=[
-                            "model_error",
-                            "baseline_error"
-                        ]
-                    )
-
-                    if not valid.empty:
-
-                        model_mae = valid["model_error"].mean()
-
-                        baseline_mae = valid[
-                            "baseline_error"
-                        ].mean()
-
-                        direction_accuracy = (
-                            valid["direction_correct"].mean() * 100
-                        )
-
-                        col1, col2, col3 = st.columns(3)
-
-                        col1.metric(
-                            "Completed Predictions",
-                            len(valid)
-                        )
-
-                        col2.metric(
-                            "Model Average Error",
-                            f"${model_mae:,.2f}"
-                        )
-
-                        col3.metric(
-                            "Baseline Average Error",
-                            f"${baseline_mae:,.2f}"
-                        )
-
-                        st.metric(
-                            "Direction Accuracy",
-                            f"{direction_accuracy:.1f}%"
-                        )
-
-                        difference = model_mae - baseline_mae
-
-                        st.metric(
-                            "Model vs. Baseline",
-                            f"${abs(difference):,.2f}",
-                            (
-                                "Better than baseline"
-                                if difference < 0
-                                else "Worse than baseline"
-                                if difference > 0
-                                else "Equal to baseline"
-                            ),
-                            delta_color=(
-                                "normal"
-                                if difference < 0
-                                else "inverse"
-                            )
-                        )
-
-                        if model_mae < baseline_mae:
-                            st.success(
-                                "The model currently has lower average "
-                                "error than the no-movement baseline."
-                            )
-
-                        elif model_mae > baseline_mae:
-                            st.warning(
-                                "The no-movement baseline currently "
-                                "has lower average error."
-                            )
-
-                        else:
-                            st.info(
-                                "The model and baseline currently "
-                                "have equal average error."
-                            )
-
-                        st.caption(
-                            "Results are historical measurements, "
-                            "not proof of future predictive accuracy."
-                        )
-
-                    else:
-                        st.info(
-                            "Completed records are waiting for valid "
-                            "error measurements."
-                        )
-
-                else:
-                    st.info(
-                        "No completed predictions yet. "
-                        "Results will appear after the first "
-                        "15-minute measurement."
-                    )
-
-                st.divider()
-
-                # HISTORY TABLE
-
-                st.subheader("Prediction History")
-
-                display_columns = [
-                    "created_utc",
-                    "starting_price",
-                    "predicted_price",
-                    "actual_price",
-                    "model_error",
-                    "baseline_error",
-                    "predicted_direction",
-                    "actual_direction",
-                    "status"
-                ]
-
-                available_columns = [
-                    column for column in display_columns
-                    if column in history_df.columns
-                ]
-
-                st.dataframe(
-                    history_df[available_columns].sort_values(
-                        "created_utc",
-                        ascending=False
-                    ),
-                    hide_index=True,
-                    use_container_width=True
-                )
-
-                csv_data = history_df.to_csv(index=False)
-
-                st.download_button(
-                    "Download Prediction History CSV",
-                    data=csv_data,
-                    file_name="btc_prediction_history.csv",
-                    mime="text/csv"
-                )
-
-        except Exception as history_error:
-            st.warning(
-                "Could not load GitHub prediction history: "
-                + str(history_error)
-            )
-
-        st.divider()
-
-        st.caption(
-            "Research only. Predictions are experimental and "
-            "have not been proven profitable or accurate. "
-            "Historical performance comes from GitHub Actions "
-            "and is independent of the browser session."
-        )
-
+        delta = final_target - price
+        direction = "↑ UP" if delta > 0 else "↓ DOWN" if delta < 0 else "FLAT"
+        st.metric("Coinbase spot", f"${price:,.2f}")
+        st.metric("Live 15-minute forecast", f"${final_target:,.2f}",
+                  f"{delta:+,.2f} USD · {direction}")
     except Exception as error:
-        st.error(f"Market data error: {error}")
+        forecast = None
+        st.warning(f"Live prices unavailable. {error}")
+
+    try:
+        history_df = get_prediction_history()
+        done = show_tracker(history_df, datetime.now(timezone.utc))
+    except Exception as error:
+        history_df = None
+        st.warning(f"Tracker unavailable. {error}")
+
+    if forecast:
+        past = [round(value - price, 2) for value in closes[-30:]]
+        future = [round(point["Predicted Price"] - price, 2) for point in forecast]
+        chart = pd.DataFrame({
+            "Recent": past + [0] + [None] * len(future),
+            "Forecast": [None] * len(past) + [0] + future,
+        }, index=pd.RangeIndex(-len(past), len(future) + 1, name="Minutes"))
+        st.line_chart(chart, height=230, color=["#39A3ED", "#F59E0B"])
+        st.caption("USD from spot · 0 min is now · Experimental Coinbase forecast")
+
+        with st.expander("Market indicators and minute-by-minute forecast"):
+            # MARKET INDICATORS
+
+            momentum_1m = (
+                (closes[-1] / closes[-2]) - 1
+            ) * 100
+
+            momentum_5m = (
+                (closes[-1] / closes[-6]) - 1
+            ) * 100
+
+            momentum_15m = (
+                (closes[-1] / closes[-16]) - 1
+            ) * 100
+
+            recent_changes = [
+                (closes[i] / closes[i - 1]) - 1
+                for i in range(1, len(closes))
+            ]
+
+            volatility = (
+                pd.Series(recent_changes).std() * 100
+            )
+
+            high_15m = max(closes[-15:])
+            low_15m = min(closes[-15:])
+
+            st.subheader("Market Indicators")
+
+            col1, col2, col3, col4 = st.columns(4)
+
+            col1.metric(
+                "1-Minute Change",
+                f"{momentum_1m:+.3f}%"
+            )
+
+            col2.metric(
+                "5-Minute Change",
+                f"{momentum_5m:+.3f}%"
+            )
+
+            col3.metric(
+                "15-Minute Change",
+                f"{momentum_15m:+.3f}%"
+            )
+
+            col4.metric(
+                "Volatility",
+                f"{volatility:.4f}%"
+            )
+
+            st.caption(
+                f"Recent 15-minute high: ${high_15m:,.2f} | "
+                f"Low: ${low_15m:,.2f}"
+            )
+
+            st.divider()
+
+            # FORECAST TABLE
+
+            st.subheader("Minute-by-Minute Forecast")
+
+            forecast_df = pd.DataFrame(forecast)
+
+            forecast_df["Predicted Price"] = (
+                forecast_df["Predicted Price"].map(
+                    lambda value: f"${value:,.2f}"
+                )
+            )
+
+            st.dataframe(
+                forecast_df,
+                hide_index=True,
+                width="stretch"
+            )
+
+            st.divider()
+
+    if history_df is not None and not history_df.empty:
+        with st.expander("Performance and prediction history"):
+            if not done.empty:
+                model = done.model_error.mean()
+                baseline = done.baseline_error.mean()
+                st.write(f"Average error · Model \\${model:,.2f} · No change \\${baseline:,.2f}")
+                st.caption("Lower is better. Results use Coinbase minute closes. "
+                           "They do not measure Kalshi or Polymarket settlements.")
+
+            ledger = history_df.iloc[::-1].copy()
+            ledger["Target (Pacific)"] = pd.to_datetime(
+                ledger.target_utc, utc=True, format="mixed"
+            ).dt.tz_convert("America/Los_Angeles").dt.strftime("%b %d · %I:%M %p")
+            ledger["Direction"] = ledger.direction_correct.astype(str).str.lower().map(
+                {"true": "Correct", "false": "Incorrect"}
+            ).fillna("Pending")
+            ledger["Call"] = [
+                "UP" if end > start else "DOWN" if end < start else "FLAT"
+                for start, end in zip(ledger.starting_price, ledger.predicted_price)
+            ]
+            ledger = ledger.rename(columns={
+                "starting_price": "Start ($)", "predicted_price": "Forecast ($)",
+                "actual_price": "Actual ($)"
+            })
+            st.dataframe(
+                ledger[["Target (Pacific)", "Call", "Direction", "Start ($)",
+                        "Forecast ($)", "Actual ($)"]],
+                hide_index=True
+            )
+            st.download_button(
+                "Download full history", data=history_df.to_csv(index=False),
+                file_name="btc_prediction_history.csv", mime="text/csv"
+            )
 
 
 main()
