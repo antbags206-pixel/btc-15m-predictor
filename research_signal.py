@@ -98,7 +98,7 @@ def probability(model,f):
 def evaluate_signal(p_up,asks,min_probability,min_gap,spot,ref):
     probs={"UP":p_up,"DOWN":1-p_up}
     if not (0<=p_up<=1 and math.isfinite(spot) and spot>0 and ref>0):raise ValueError("Invalid forecast")
-    leader="UP" if spot>=ref else "DOWN"
+    leader="UP" if spot>ref else "DOWN" if spot<ref else "TIED"
     candidates=[]
     gaps={}
     for side,p in probs.items():
@@ -113,9 +113,12 @@ def transition(previous,window_id,current,now):
         return {"window_id":window_id,"watch":current["watch"],"last_event":None,"event_at":None,"last_condition":None},None
     state=previous.copy();anchor=state.get("watch");event=None
     if anchor:
-        if current["leader"]!=anchor or (current["watch"] and current["watch"]!=anchor):
+        if current["leader"] == "TIED":
+            condition="TIED"
+            message="Coinbase is at the opening reference. Neither side leads."
+        elif current["leader"]!=anchor:
             condition="REVERSAL"
-            message=f"Possible reversal: {anchor} lead flipped in the same window."
+            message=f"Possible reversal: {anchor} → {current['leader']}. Coinbase crossed the opening reference."
         elif current["watch"]!=anchor:
             condition="WEAKENING"
             message=f"Signal weakened: {anchor} no longer meets the paper filter."
@@ -123,6 +126,8 @@ def transition(previous,window_id,current,now):
             condition=None;message=None
         if condition and condition!=state.get("last_condition"):
             event=message;state["last_event"]=message;state["event_at"]=now.isoformat()
+        if condition is None:
+            state["last_event"]=state["event_at"]=None
         state["last_condition"]=condition
     if current["watch"] and current["watch"]!=anchor:
         state["watch"]=current["watch"];state["last_condition"]=None

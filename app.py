@@ -125,8 +125,9 @@ def show_tracker(history, now):
             status = "Waiting for result"
         st.write(f"**Locked forecast ${row.predicted_price:,.2f}** · {status}")
         st.caption(f"Started at ${row.starting_price:,.2f} · Target {local}")
-        if left < -1800:
-            st.warning("Result over 30 minutes late. Check GitHub Actions.")
+        oldest = pd.to_datetime(pending.target_utc, utc=True).min()
+        if (now - oldest).total_seconds() > 1800:
+            st.warning("A pending result is over 30 minutes late. Check GitHub Actions.")
     else:
         st.caption("No active prediction.")
 
@@ -176,7 +177,7 @@ def render_research_signal(price, candles, spot_time):
         signal = evaluate_signal(p_up, snap["asks"], min_prob, min_gap, price, snap["reference"])
         target = pd.Timestamp(window + pd.Timedelta(minutes=15)).tz_convert("America/Los_Angeles")
         left = max(0, int((target.to_pydatetime()-now).total_seconds()))
-        st.caption(f"Official starting reference USD {snap['reference']:,.2f} · {left//60}:{left%60:02d} remaining")
+        st.caption(f"Coinbase lead · {signal['leader']} · Opening reference USD {snap['reference']:,.2f} · {left//60}:{left%60:02d} remaining")
         col1,col2=st.columns(2)
         for side,col in (("UP",col1),("DOWN",col2)):
             ask=snap["asks"].get(side)
@@ -195,7 +196,7 @@ def render_research_signal(price, candles, spot_time):
             st.toast(event,icon="⚠️")
         if state.get("last_event"):
             event_time=pd.Timestamp(state["event_at"]).tz_convert("America/Los_Angeles").strftime("%I:%M:%S %p")
-            st.warning(f"{state['last_event']} ({event_time})")
+            st.warning(f"Last alert at {event_time} PT · {state['last_event']}")
         st.caption("Historical model estimate from last closed minute. Not a proven edge; fees excluded, no orders. "
                    "Reversal warnings work while this page is active.")
     except Exception as error:
@@ -353,4 +354,3 @@ def main():
 
 
 main()
-
