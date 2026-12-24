@@ -262,3 +262,17 @@ jobs:
             sleep "$(( slot * 300 + 5 - now ))"
             slot=$(( $(date +%s) / 300 ))
           done
+
+      - name: Compare original and three-exchange forecasts
+        continue-on-error: true
+        run: |
+          python -m unittest test_exchange_comparison
+          python exchange_comparison.py > "$RUNNER_TEMP/comparison.txt"
+          {
+            echo '### BTC forecast research · USD'
+            echo 'Only forecasts with three valid prior quotes qualify. The non-overlapping sample spaces forecasts at least 15 minutes apart.'
+            echo
+            echo '~~~'
+            cat "$RUNNER_TEMP/comparison.txt"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
