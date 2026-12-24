@@ -353,4 +353,11 @@ def main():
             )
 
 
-main()
+bitcoin, weather = st.tabs(["₿ Bitcoin", "Weather"], key="dashboard", on_change="rerun")
+if bitcoin.open:
+    with bitcoin:
+        main()
+if weather.open:
+    with weather:
+        from weather_tab import render_weather
+        render_weather()
