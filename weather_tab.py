@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 import weather_scan as wx
+import weather_results
 
 PACIFIC = ZoneInfo("America/Los_Angeles")
 
@@ -80,6 +81,7 @@ def inspect_market(picks):
 @st.fragment(run_every="5m")
 def render_weather():
     st.subheader("Weather markets")
+    weather_results.render()
     st.caption("Polymarket · Research only · Refreshes every 5 minutes while open")
     try:
         with st.spinner("Reading active weather markets…"):
@@ -183,7 +185,7 @@ def render_weather():
         st.write(
             "Paper test one pick per event at the available price and size. "
             "Compare net results after fees against final settlements on new days "
-            "before drawing conclusions. This tab does not place or save trades."
+            "before drawing conclusions. The separate paper ledger simulates fills only."
         )
         st.markdown(
             "[Polymarket](https://polymarket.com/weather) · "
