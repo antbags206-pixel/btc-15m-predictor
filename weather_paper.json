@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-24T22:15:55.065578+00:00",
-  "issues": 0,
+  "updated": "2026-12-24T23:19:36.865220+00:00",
+  "issues": 1,
   "trades": [
     {
       "event": "https://polymarket.com/event/highest-temperature-in-beijing-on-december-26-2026",
@@ -1007,6 +1007,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.2,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/lowest-temperature-in-miami-on-december-26-2026",
+      "city": "Miami",
+      "station": "KMIA",
+      "day": "2026-12-26",
+      "kind": "Low",
+      "outcome": "58°F to 59°F",
+      "side": "No",
+      "market": "8021226",
+      "condition": "0x02321349e4ffc3ac4e1fbdcecc2cbcf599000b00000000000000000000000400",
+      "token": "993101175778565566390468569037763155626546366127349573827643881396012844033",
+      "entered": "2026-12-24T23:19:36.859758+00:00",
+      "quote": "2026-12-24T23:19:31.028000+00:00",
+      "shares": 10,
+      "available": 71.2,
+      "price": 0.82,
+      "fee": 0.01476,
+      "cost": 8.21476,
+      "gfs": 93.5,
+      "ecmwf": 88.2,
+      "stress": 6.1,
       "status": "Open",
       "pnl": null
     }
