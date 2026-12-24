@@ -16,17 +16,19 @@ concurrency:
 jobs:
   track:
     if: github.ref == 'refs/heads/main'
+    timeout-minutes: 58
     runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
-      - name: Run BTC prediction tracker
+      - name: Prepare prediction tracker
         run: |
-          python - <<'PY'
+          cat > "$RUNNER_TEMP/tracker.py" <<'PY'
           import urllib.request
           import json
           import csv
@@ -198,49 +200,65 @@ jobs:
 
           PY
 
-      - name: Collect independent exchange snapshots
-        continue-on-error: true
+      - name: Collect and save live observations
+        shell: bash
+        env:
+          # Keep manual runs and private-repository runs to a single pass.
+          PASSES: ${{ github.event_name == 'schedule' && github.event.repository.private == false && '11' || '1' }}
         run: |
-          python -m unittest -v test_exchange_collector
-          python exchange_collector.py
-
-      - name: Collect exact quarter-hour research forecasts
-        continue-on-error: true
-        run: |
-          python -m unittest -v test_quarter_hour_collector
-          python quarter_hour_collector.py
-
-      - name: Collect actual platform settlement research
-        continue-on-error: true
-        run: |
-          python -m unittest -v test_platform_settlement
-          python platform_settlement_collector.py
-
-      - name: Save prediction history
-        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add predictions.csv
-          if [ -f exchange_snapshots.csv ]; then git add exchange_snapshots.csv; fi
-          if [ -f quarter_hour_research.csv ]; then git add quarter_hour_research.csv; fi
-          if [ -f platform_settlement_research.csv ]; then git add platform_settlement_research.csv; fi
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git commit -m "Update BTC prediction history"
-          # A code merge can advance main while the tracker is collecting.
-          # Rebase only this data commit; never force-push or discard newer work.
-          for attempt in 1 2 3; do
-            git fetch origin main
-            if ! git rebase origin/main; then
-              git rebase --abort || true
-              echo "::error::Concurrent ledger edit requires review; refusing to overwrite history."
-              exit 1
-            fi
-            if git push origin HEAD:main; then
+
+          save_history() (
+            git add predictions.csv
+            if [ -f exchange_snapshots.csv ]; then git add exchange_snapshots.csv; fi
+            if [ -f quarter_hour_research.csv ]; then git add quarter_hour_research.csv; fi
+            if [ -f platform_settlement_research.csv ]; then git add platform_settlement_research.csv; fi
+            if git diff --cached --quiet; then
               exit 0
             fi
-            sleep "$attempt"
+            git commit -m "Update BTC prediction history"
+            # A code merge can advance main while the tracker is collecting.
+            # Rebase only this data commit; never force-push or discard newer work.
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "::error::Concurrent ledger edit requires review; refusing to overwrite history."
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              sleep "$attempt"
+            done
+            echo "::error::Could not save tracker results after three safe retries."
+            exit 1
+          )
+
+          research() {
+            local module="$1"
+            if ! (python -m unittest -v "test_${2:-$module}" && python "$module.py"); then
+              echo "::warning::$module failed. Continuing with the other records."
+            fi
+          }
+
+          # GitHub can delay cron starts. Cover up to 50 minutes per start.
+          # Save immediately on every pass and skip missed slots, never backfill.
+          first_slot=$(( $(date +%s) / 300 ))
+          slot=$first_slot
+          while (( slot < first_slot + PASSES )); do
+            git pull --ff-only origin main
+            python "$RUNNER_TEMP/tracker.py"
+            research exchange_collector
+            research quarter_hour_collector
+            research platform_settlement_collector platform_settlement
+            save_history
+
+            now=$(date +%s)
+            slot=$(( now / 300 + 1 ))
+            if (( slot >= first_slot + PASSES )); then break; fi
+            sleep "$(( slot * 300 + 5 - now ))"
+            slot=$(( $(date +%s) / 300 ))
           done
-          echo "::error::Could not save tracker results after three safe retries."
-          exit 1
