@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T18:12:44.934329+00:00",
+  "updated": "2026-12-25T19:24:19.253733+00:00",
   "issues": 0,
   "trades": [
     {
@@ -431,8 +431,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 7.9,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.79264,
+      "payout": 10.0,
+      "checked": "2026-12-25T19:24:12.665565+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-ankara-on-december-26-2026",
@@ -1919,6 +1921,30 @@
       "gfs": 67.7,
       "ecmwf": 90.2,
       "stress": 12.81,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-buenos-aires-on-december-26-2026",
+      "city": "Buenos Aires",
+      "station": "SAEZ",
+      "day": "2026-12-26",
+      "kind": "High",
+      "outcome": "30°C",
+      "side": "No",
+      "market": "8021910",
+      "condition": "0x022f8f53e42e93edcf79e16c5d33a9cfa9000b00000000000000000000000800",
+      "token": "988656720644644779854918294933984990053483833057349989533865954033652467713",
+      "entered": "2026-12-25T19:24:19.253093+00:00",
+      "quote": "2026-12-25T19:24:14.874000+00:00",
+      "shares": 10,
+      "available": 327.0,
+      "price": 0.59,
+      "fee": 0.02419,
+      "cost": 5.92419,
+      "gfs": 67.7,
+      "ecmwf": 96.1,
+      "stress": 5.3,
       "status": "Open",
       "pnl": null
     }
