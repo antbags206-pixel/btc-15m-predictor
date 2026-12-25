@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-25T09:23:40.430959+00:00",
-  "issues": 0,
+  "updated": "2026-12-25T10:25:21.045510+00:00",
+  "issues": 1,
   "trades": [
     {
       "event": "https://polymarket.com/event/highest-temperature-in-beijing-on-december-26-2026",
@@ -1463,6 +1463,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 7.9,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-milan-on-december-27-2026",
+      "city": "Milan",
+      "station": "LIMC",
+      "day": "2026-12-27",
+      "kind": "High",
+      "outcome": "5°C or below",
+      "side": "No",
+      "market": "8031702",
+      "condition": "0x02aa36a3f20452a380a234148a7d9c1d6c000b00000000000000000000000000",
+      "token": "1205366812440244432364076265791647507382961601242593222703084471289773031425",
+      "entered": "2026-12-25T10:25:21.044840+00:00",
+      "quote": "2026-12-25T10:25:20.830000+00:00",
+      "shares": 10,
+      "available": 74.51,
+      "price": 0.78,
+      "fee": 0.01716,
+      "cost": 7.81716,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 21.794,
       "status": "Open",
       "pnl": null
     }
