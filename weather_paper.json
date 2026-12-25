@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T04:33:02.250377+00:00",
+  "updated": "2026-12-25T05:31:34.725735+00:00",
   "issues": 0,
   "trades": [
     {
@@ -1127,6 +1127,30 @@
       "gfs": 90.3,
       "ecmwf": 90.2,
       "stress": 5.699,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/lowest-temperature-in-tokyo-on-december-27-2026",
+      "city": "Tokyo",
+      "station": "RJTT",
+      "day": "2026-12-27",
+      "kind": "Low",
+      "outcome": "2°C",
+      "side": "No",
+      "market": "8031983",
+      "condition": "0x0267f3530b3a4f2863811f187574856c91000b00000000000000000000000500",
+      "token": "1088290308058972069261870299234406917206568721857011761676016365124076963073",
+      "entered": "2026-12-25T05:31:34.725075+00:00",
+      "quote": "2026-12-25T05:31:16.587000+00:00",
+      "shares": 10,
+      "available": 40.0,
+      "price": 0.56,
+      "fee": 0.02464,
+      "cost": 5.62464,
+      "gfs": 71.0,
+      "ecmwf": 100.0,
+      "stress": 14.699,
       "status": "Open",
       "pnl": null
     }
