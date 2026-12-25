@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T12:16:24.827729+00:00",
+  "updated": "2026-12-25T13:33:08.139196+00:00",
   "issues": 0,
   "trades": [
     {
@@ -1703,6 +1703,30 @@
       "gfs": 100.0,
       "ecmwf": 96.1,
       "stress": 6.4,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-seattle-on-december-26-2026",
+      "city": "Seattle",
+      "station": "KSEA",
+      "day": "2026-12-26",
+      "kind": "High",
+      "outcome": "50°F to 51°F",
+      "side": "No",
+      "market": "8021931",
+      "condition": "0x02c18eebfa9b397a1c5905e9ea2b35dcf3000b00000000000000000000000700",
+      "token": "1246613590629400573519904829681346858960977012020230394804508864804143761153",
+      "entered": "2026-12-25T13:33:08.138625+00:00",
+      "quote": "2026-12-25T13:33:08.057000+00:00",
+      "shares": 10,
+      "available": 12.75,
+      "price": 0.82,
+      "fee": 0.01476,
+      "cost": 8.21476,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 6.1,
       "status": "Open",
       "pnl": null
     }
