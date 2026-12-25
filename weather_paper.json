@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T21:14:29.030803+00:00",
+  "updated": "2026-12-25T22:14:59.625831+00:00",
   "issues": 0,
   "trades": [
     {
@@ -335,8 +335,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 15.6,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -8.44324,
+      "payout": 0.0,
+      "checked": "2026-12-25T22:14:53.466942+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-seattle-on-december-25-2026",
