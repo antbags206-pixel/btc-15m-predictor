@@ -200,6 +200,10 @@ jobs:
 
           PY
 
+      - name: Prepare optional paper lab
+        continue-on-error: true
+        run: timeout 60 python -m pip install 'pandas>=2.2,<4' numpy
+
       - name: Collect and save live observations
         shell: bash
         env:
@@ -212,6 +216,7 @@ jobs:
 
           save_history() (
             git add predictions.csv
+            if [ -f lab_paper.json ]; then git add lab_paper.json; fi
             if [ -f exchange_snapshots.csv ]; then git add exchange_snapshots.csv; fi
             if [ -f quarter_hour_research.csv ]; then git add quarter_hour_research.csv; fi
             if [ -f platform_settlement_research.csv ]; then git add platform_settlement_research.csv; fi
@@ -254,6 +259,7 @@ jobs:
             research exchange_collector
             research quarter_hour_collector
             research platform_settlement_collector platform_settlement
+            timeout 40 python lab_paper.py || echo "::warning::Paper lab skipped"
             save_history
 
             now=$(date +%s)
