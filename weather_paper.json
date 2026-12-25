@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T16:20:21.899311+00:00",
+  "updated": "2026-12-25T17:18:16.974704+00:00",
   "issues": 0,
   "trades": [
     {
@@ -1895,6 +1895,30 @@
       "gfs": 22.6,
       "ecmwf": 58.8,
       "stress": 13.202,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-dallas-on-december-27-2026",
+      "city": "Dallas",
+      "station": "KDAL",
+      "day": "2026-12-27",
+      "kind": "High",
+      "outcome": "58°F to 59°F",
+      "side": "No",
+      "market": "8032593",
+      "condition": "0x02b6649374ac2aad7c0dc9dd40fd3637d2000b00000000000000000000000400",
+      "token": "1226886012990088962149298205507542336246955970229686788400514173090985411585",
+      "entered": "2026-12-25T17:18:16.974150+00:00",
+      "quote": "2026-12-25T17:18:13.531000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.36,
+      "fee": 0.02304,
+      "cost": 3.62304,
+      "gfs": 67.7,
+      "ecmwf": 90.2,
+      "stress": 12.81,
       "status": "Open",
       "pnl": null
     }
