@@ -1,0 +1,166 @@
+{
+  "start": 1796342400,
+  "end": 1798156800,
+  "windows": 1999,
+  "skipped": 17,
+  "splits": [
+    1199,
+    400,
+    400
+  ],
+  "tried": 5320,
+  "rules": [
+    {
+      "minute": 5,
+      "sign": 1,
+      "filters": [
+        "MACD agrees",
+        "Volatility rising",
+        "Very large lead"
+      ],
+      "train": [
+        125,
+        116,
+        116
+      ],
+      "validation": [
+        41,
+        40,
+        40
+      ],
+      "id": "M5-1",
+      "test": [
+        51,
+        43,
+        43
+      ],
+      "all_leader": 290
+    },
+    {
+      "minute": 5,
+      "sign": 1,
+      "filters": [
+        "Band trend",
+        "Volatility rising",
+        "Very large lead"
+      ],
+      "train": [
+        128,
+        119,
+        119
+      ],
+      "validation": [
+        41,
+        40,
+        40
+      ],
+      "id": "M5-2",
+      "test": [
+        51,
+        43,
+        43
+      ],
+      "all_leader": 290
+    },
+    {
+      "minute": 5,
+      "sign": 1,
+      "filters": [
+        "Volatility rising",
+        "Very large lead"
+      ],
+      "train": [
+        129,
+        120,
+        120
+      ],
+      "validation": [
+        44,
+        42,
+        42
+      ],
+      "id": "M5-3",
+      "test": [
+        51,
+        43,
+        43
+      ],
+      "all_leader": 290
+    },
+    {
+      "minute": 10,
+      "sign": 1,
+      "filters": [
+        "Band trend",
+        "Large lead"
+      ],
+      "train": [
+        601,
+        556,
+        556
+      ],
+      "validation": [
+        188,
+        177,
+        177
+      ],
+      "id": "M10-1",
+      "test": [
+        203,
+        188,
+        188
+      ],
+      "all_leader": 320
+    },
+    {
+      "minute": 10,
+      "sign": 1,
+      "filters": [
+        "RSI agrees",
+        "Large lead"
+      ],
+      "train": [
+        581,
+        538,
+        538
+      ],
+      "validation": [
+        177,
+        167,
+        167
+      ],
+      "id": "M10-2",
+      "test": [
+        198,
+        183,
+        183
+      ],
+      "all_leader": 320
+    },
+    {
+      "minute": 10,
+      "sign": 1,
+      "filters": [
+        "15m agrees",
+        "Large lead"
+      ],
+      "train": [
+        577,
+        533,
+        533
+      ],
+      "validation": [
+        177,
+        167,
+        167
+      ],
+      "id": "M10-3",
+      "test": [
+        192,
+        178,
+        178
+      ],
+      "all_leader": 320
+    }
+  ]
+}
