@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T20:14:50.951330+00:00",
+  "updated": "2026-12-25T21:14:29.030803+00:00",
   "issues": 0,
   "trades": [
     {
@@ -1945,6 +1945,30 @@
       "gfs": 67.7,
       "ecmwf": 96.1,
       "stress": 5.3,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-sao-paulo-on-december-27-2026",
+      "city": "Sao Paulo",
+      "station": "SBGR",
+      "day": "2026-12-27",
+      "kind": "High",
+      "outcome": "32°C",
+      "side": "No",
+      "market": "8033343",
+      "condition": "0x02a9cb0051566fa9df5daefa0f908f3da6000b00000000000000000000000800",
+      "token": "1204623914188331622460636120887271744271133351446990680952636998701228754945",
+      "entered": "2026-12-25T21:14:29.029989+00:00",
+      "quote": "2026-12-25T21:14:22.346000+00:00",
+      "shares": 10,
+      "available": 4100.0,
+      "price": 0.72,
+      "fee": 0.02016,
+      "cost": 7.22016,
+      "gfs": 80.6,
+      "ecmwf": 88.2,
+      "stress": 8.2,
       "status": "Open",
       "pnl": null
     }
