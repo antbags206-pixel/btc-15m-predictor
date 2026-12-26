@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T07:37:06.425808+00:00",
+  "updated": "2026-12-26T08:24:53.588901+00:00",
   "issues": 0,
   "trades": [
     {
@@ -269,8 +269,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 21.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -6.92139,
+      "payout": 0.0,
+      "checked": "2026-12-26T08:24:48.437641+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-helsinki-on-december-25-2026",
