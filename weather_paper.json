@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T03:20:13.282157+00:00",
+  "updated": "2026-12-26T04:24:07.516727+00:00",
   "issues": 0,
   "trades": [
     {
@@ -611,8 +611,10 @@
       "gfs": 67.7,
       "ecmwf": 86.3,
       "stress": 6.697,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.52275,
+      "payout": 0.0,
+      "checked": "2026-12-26T04:24:01.125368+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-atlanta-on-december-26-2026",
