@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T23:12:35.893990+00:00",
+  "updated": "2026-12-26T00:08:39.955372+00:00",
   "issues": 0,
   "trades": [
     {
@@ -535,8 +535,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.09021,
+      "payout": 10.0,
+      "checked": "2026-12-26T00:08:34.102760+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-munich-on-december-25-2026",
@@ -559,8 +561,10 @@
       "gfs": 51.6,
       "ecmwf": 47.1,
       "stress": 14.8,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.22176,
+      "payout": 0.0,
+      "checked": "2026-12-26T00:08:34.071844+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-wuhan-on-december-26-2026",
@@ -655,8 +659,10 @@
       "gfs": 64.5,
       "ecmwf": 56.9,
       "stress": 5.5,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 6.67789,
+      "payout": 10.0,
+      "checked": "2026-12-26T00:08:34.215286+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-tokyo-on-december-26-2026",
@@ -2023,6 +2029,30 @@
       "gfs": 61.3,
       "ecmwf": 54.9,
       "stress": 6.7,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-cape-town-on-december-27-2026",
+      "city": "Cape Town",
+      "station": "FACT",
+      "day": "2026-12-27",
+      "kind": "High",
+      "outcome": "27°C",
+      "side": "No",
+      "market": "8031949",
+      "condition": "0x02a64cd48ae11f7b6cba0d50391600179a000b00000000000000000000000500",
+      "token": "1198452572776500565680024838202915872620762419428258449921140615873950647553",
+      "entered": "2026-12-26T00:08:39.954843+00:00",
+      "quote": "2026-12-26T00:08:39.123000+00:00",
+      "shares": 10,
+      "available": 236.0,
+      "price": 0.64,
+      "fee": 0.02304,
+      "cost": 6.42304,
+      "gfs": 80.6,
+      "ecmwf": 72.5,
+      "stress": 6.4,
       "status": "Open",
       "pnl": null
     }
