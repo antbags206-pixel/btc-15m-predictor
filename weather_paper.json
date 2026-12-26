@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T09:15:44.668556+00:00",
+  "updated": "2026-12-26T10:12:30.997330+00:00",
   "issues": 0,
   "trades": [
     {
@@ -371,8 +371,10 @@
       "gfs": 100.0,
       "ecmwf": 49.0,
       "stress": 11.2,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.72331,
+      "payout": 0.0,
+      "checked": "2026-12-26T10:12:23.952094+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-kuala-lumpur-on-december-26-2026",
@@ -1037,8 +1039,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.2,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -7.51875,
+      "payout": 0.0,
+      "checked": "2026-12-26T10:12:24.695003+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-miami-on-december-26-2026",
@@ -2215,6 +2219,54 @@
       "gfs": 19.4,
       "ecmwf": 54.9,
       "stress": 5.1,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-beijing-on-december-28-2026",
+      "city": "Beijing",
+      "station": "ZBAA",
+      "day": "2026-12-28",
+      "kind": "High",
+      "outcome": "5°C",
+      "side": "No",
+      "market": "8047106",
+      "condition": "0x02c6f75e9fd13f2848ba690f461a47ea60000b00000000000000000000000600",
+      "token": "1256168698406030333804551172677847365405195372377999278143547514948228744705",
+      "entered": "2026-12-26T10:12:30.996808+00:00",
+      "quote": "2026-12-26T10:12:30.228000+00:00",
+      "shares": 10,
+      "available": 415.09,
+      "price": 0.56,
+      "fee": 0.02464,
+      "cost": 5.62464,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 43.8,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/lowest-temperature-in-nyc-on-december-27-2026",
+      "city": "NYC",
+      "station": "KLGA",
+      "day": "2026-12-27",
+      "kind": "Low",
+      "outcome": "36°F to 37°F",
+      "side": "No",
+      "market": "8032659",
+      "condition": "0x02f8a62a1eee1ce31461e65d00544dfa3c000b00000000000000000000000400",
+      "token": "1343950594700222035283327707433922032222845588198323876288427446085938578433",
+      "entered": "2026-12-26T10:12:30.992329+00:00",
+      "quote": "2026-12-26T10:12:12.660000+00:00",
+      "shares": 10,
+      "available": 165.0,
+      "price": 0.86,
+      "fee": 0.01204,
+      "cost": 8.61204,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 6.0,
       "status": "Open",
       "pnl": null
     }
