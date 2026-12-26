@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T00:08:39.955372+00:00",
+  "updated": "2026-12-26T01:40:13.451220+00:00",
   "issues": 0,
   "trades": [
     {
@@ -781,8 +781,10 @@
       "gfs": 48.4,
       "ecmwf": 45.1,
       "stress": 5.9,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.92379,
+      "payout": 0.0,
+      "checked": "2026-12-26T01:40:07.253193+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-munich-on-december-26-2026",
