@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T01:40:13.451220+00:00",
+  "updated": "2026-12-26T03:20:13.282157+00:00",
   "issues": 0,
   "trades": [
     {
@@ -2055,6 +2055,30 @@
       "gfs": 80.6,
       "ecmwf": 72.5,
       "stress": 6.4,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/lowest-temperature-in-seoul-on-december-27-2026",
+      "city": "Seoul (Incheon)",
+      "station": "RKSI",
+      "day": "2026-12-27",
+      "kind": "Low",
+      "outcome": "-12°C",
+      "side": "No",
+      "market": "8031893",
+      "condition": "0x023ea1ad7135d1efafd4b936074811e719000b00000000000000000000000300",
+      "token": "1015286072337828551532669577842617567138505207260672322242092739836149498625",
+      "entered": "2026-12-26T03:20:13.281414+00:00",
+      "quote": "2026-12-26T03:20:11.497000+00:00",
+      "shares": 10,
+      "available": 25.0,
+      "price": 0.913,
+      "fee": 0.00794,
+      "cost": 9.13794,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 6.687,
       "status": "Open",
       "pnl": null
     }
