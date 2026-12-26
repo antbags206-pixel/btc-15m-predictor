@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T12:09:19.733852+00:00",
+  "updated": "2026-12-26T13:26:08.191114+00:00",
   "issues": 0,
   "trades": [
     {
@@ -2411,6 +2411,30 @@
       "gfs": 83.9,
       "ecmwf": 100.0,
       "stress": 11.0,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-ankara-on-december-28-2026",
+      "city": "Ankara",
+      "station": "LTAC",
+      "day": "2026-12-28",
+      "kind": "High",
+      "outcome": "6°C",
+      "side": "Yes",
+      "market": "8046883",
+      "condition": "0x02ed6b4688f32b4d0dc833f5a58d05e87e000b00000000000000000000000500",
+      "token": "1324108839996888804519643100098133992538717578644017288914727522053950276864",
+      "entered": "2026-12-26T13:26:08.190380+00:00",
+      "quote": "2026-12-26T13:26:01.553000+00:00",
+      "shares": 10,
+      "available": 40.0,
+      "price": 0.09,
+      "fee": 0.00819,
+      "cost": 0.90819,
+      "gfs": 22.6,
+      "ecmwf": 17.6,
+      "stress": 8.608,
       "status": "Open",
       "pnl": null
     }
