@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T21:09:30.767758+00:00",
+  "updated": "2026-12-26T22:09:22.364693+00:00",
   "issues": 0,
   "trades": [
     {
@@ -483,8 +483,10 @@
       "gfs": 32.3,
       "ecmwf": 29.4,
       "stress": 6.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -1.009,
+      "payout": 0.0,
+      "checked": "2026-12-26T22:09:16.263656+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-toronto-on-december-26-2026",
@@ -861,8 +863,10 @@
       "gfs": 80.6,
       "ecmwf": 76.5,
       "stress": 7.5,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -6.024,
+      "payout": 0.0,
+      "checked": "2026-12-26T22:09:16.636108+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-helsinki-on-december-26-2026",
@@ -1617,8 +1621,10 @@
       "gfs": 41.9,
       "ecmwf": 39.2,
       "stress": 7.992,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.12139,
+      "payout": 0.0,
+      "checked": "2026-12-26T22:09:17.031715+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-atlanta-on-december-27-2026",
@@ -2843,6 +2849,54 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 6.1,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-buenos-aires-on-december-28-2026",
+      "city": "Buenos Aires",
+      "station": "SAEZ",
+      "day": "2026-12-28",
+      "kind": "High",
+      "outcome": "31°C",
+      "side": "No",
+      "market": "8050129",
+      "condition": "0x022514f963fc10ea5cb6815135f46ddc5e000b00000000000000000000000800",
+      "token": "970143797046599773148513539440888869455823848193230430481188886902099412993",
+      "entered": "2026-12-26T22:09:22.364153+00:00",
+      "quote": "2026-12-26T22:09:22.238000+00:00",
+      "shares": 10,
+      "available": 170.0,
+      "price": 0.66,
+      "fee": 0.02244,
+      "cost": 6.62244,
+      "gfs": 77.4,
+      "ecmwf": 98.0,
+      "stress": 6.3,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-los-angeles-on-december-28-2026",
+      "city": "Los Angeles",
+      "station": "KLAX",
+      "day": "2026-12-28",
+      "kind": "High",
+      "outcome": "72°F to 73°F",
+      "side": "No",
+      "market": "8050170",
+      "condition": "0x025932e861361164c327b352afcfcefea5000b00000000000000000000000500",
+      "token": "1062226438194309843033363869337314259586192941184205179226287450056340538625",
+      "entered": "2026-12-26T22:09:22.352593+00:00",
+      "quote": "2026-12-26T22:09:16.242000+00:00",
+      "shares": 10,
+      "available": 231.170015,
+      "price": 0.93,
+      "fee": 0.00651,
+      "cost": 9.30651,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 5.0,
       "status": "Open",
       "pnl": null
     }
