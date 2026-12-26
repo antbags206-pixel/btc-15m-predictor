@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:05:24.719369+00:00",
+  "updated": "2026-12-26T19:17:21.322558+00:00",
   "issues": 0,
   "trades": [
     {
@@ -783,8 +783,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 6.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.79264,
+      "payout": 10.0,
+      "checked": "2026-12-26T19:17:14.484245+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-london-on-december-25-2026",
@@ -2743,6 +2745,54 @@
       "gfs": 74.2,
       "ecmwf": 94.1,
       "stress": 7.498,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-seattle-on-december-28-2026",
+      "city": "Seattle",
+      "station": "KSEA",
+      "day": "2026-12-28",
+      "kind": "High",
+      "outcome": "52°F to 53°F",
+      "side": "No",
+      "market": "8050150",
+      "condition": "0x02fabbd654d5c6b7ea20b77e6d9f21c287000b00000000000000000000000700",
+      "token": "1347633868290740410826974763147942258514431945626673785365358156888431134465",
+      "entered": "2026-12-26T19:17:21.322077+00:00",
+      "quote": "2026-12-26T19:17:18.107000+00:00",
+      "shares": 10,
+      "available": 230.0,
+      "price": 0.69,
+      "fee": 0.02139,
+      "cost": 6.92139,
+      "gfs": 100.0,
+      "ecmwf": 88.2,
+      "stress": 11.211,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-london-on-december-28-2026",
+      "city": "London",
+      "station": "EGLC",
+      "day": "2026-12-28",
+      "kind": "High",
+      "outcome": "12°C",
+      "side": "No",
+      "market": "8046831",
+      "condition": "0x022f5c5637eab68a68ee2fd802f614caad000b00000000000000000000000600",
+      "token": "988304794319166336971446434921748648647163865397564922275368423345430201857",
+      "entered": "2026-12-26T19:17:21.316653+00:00",
+      "quote": "2026-12-26T19:17:16.845000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.2,
+      "fee": 0.016,
+      "cost": 2.016,
+      "gfs": 96.8,
+      "ecmwf": 94.1,
+      "stress": 5.6,
       "status": "Open",
       "pnl": null
     }
