@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T19:17:21.322558+00:00",
+  "updated": "2026-12-26T20:07:15.527007+00:00",
   "issues": 0,
   "trades": [
     {
@@ -431,8 +431,10 @@
       "gfs": 64.5,
       "ecmwf": 100.0,
       "stress": 9.4,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 5.77564,
+      "payout": 10.0,
+      "checked": "2026-12-26T20:07:08.757912+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-lucknow-on-december-25-2026",
