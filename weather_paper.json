@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T06:14:53.521247+00:00",
+  "updated": "2026-12-26T07:37:06.425808+00:00",
   "issues": 0,
   "trades": [
     {
@@ -169,8 +169,10 @@
       "gfs": 54.8,
       "ecmwf": 96.1,
       "stress": 22.6,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.22176,
+      "payout": 0.0,
+      "checked": "2026-12-26T07:37:00.635673+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-busan-on-december-26-2026",
@@ -241,8 +243,10 @@
       "gfs": 67.7,
       "ecmwf": 100.0,
       "stress": 21.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -2.41824,
+      "payout": 0.0,
+      "checked": "2026-12-26T07:37:00.654753+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-denver-on-december-25-2026",
@@ -881,8 +885,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.89181,
+      "payout": 10.0,
+      "checked": "2026-12-26T07:37:01.202144+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-dallas-on-december-26-2026",
@@ -953,8 +959,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 6.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.991,
+      "payout": 10.0,
+      "checked": "2026-12-26T07:37:01.237165+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-panama-city-on-december-25-2026",
@@ -1147,8 +1155,10 @@
       "gfs": 90.3,
       "ecmwf": 90.2,
       "stress": 5.699,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 3.47725,
+      "payout": 10.0,
+      "checked": "2026-12-26T07:37:01.508594+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-tokyo-on-december-27-2026",
@@ -2107,6 +2117,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 15.3,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-munich-on-december-28-2026",
+      "city": "Munich",
+      "station": "EDDM",
+      "day": "2026-12-28",
+      "kind": "High",
+      "outcome": "9°C",
+      "side": "No",
+      "market": "8046930",
+      "condition": "0x02ec363789b986147584f8104130167584000b00000000000000000000000700",
+      "token": "1321975796058128864747990035838292192204430623888824032391749411864571807489",
+      "entered": "2026-12-26T07:37:06.419939+00:00",
+      "quote": "2026-12-26T07:37:05.987000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.56,
+      "fee": 0.02464,
+      "cost": 5.62464,
+      "gfs": 96.8,
+      "ecmwf": 98.0,
+      "stress": 22.2,
       "status": "Open",
       "pnl": null
     }
