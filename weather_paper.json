@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T04:24:07.516727+00:00",
+  "updated": "2026-12-26T05:20:30.130396+00:00",
   "issues": 0,
   "trades": [
     {
@@ -2081,6 +2081,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 6.687,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-wellington-on-december-28-2026",
+      "city": "Wellington",
+      "station": "NZWN",
+      "day": "2026-12-28",
+      "kind": "High",
+      "outcome": "21°C",
+      "side": "No",
+      "market": "8046899",
+      "condition": "0x02d6f245504649703620dfe77b7765d448000b00000000000000000000000600",
+      "token": "1284403060335248047185725250558663620663407463927856797767552904373668414977",
+      "entered": "2026-12-26T05:20:30.129784+00:00",
+      "quote": "2026-12-26T05:19:50.334000+00:00",
+      "shares": 10,
+      "available": 227.0,
+      "price": 0.59,
+      "fee": 0.02419,
+      "cost": 5.92419,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 15.3,
       "status": "Open",
       "pnl": null
     }
