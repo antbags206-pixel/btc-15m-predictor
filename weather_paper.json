@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T15:10:07.727454+00:00",
+  "updated": "2026-12-26T16:09:59.283436+00:00",
   "issues": 0,
   "trades": [
     {
@@ -195,8 +195,10 @@
       "gfs": 58.1,
       "ecmwf": 98.0,
       "stress": 21.8,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.62304,
+      "payout": 0.0,
+      "checked": "2026-12-26T16:09:53.334389+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-chengdu-on-december-26-2026",
@@ -695,8 +697,10 @@
       "gfs": 77.4,
       "ecmwf": 100.0,
       "stress": 12.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 4.17564,
+      "payout": 10.0,
+      "checked": "2026-12-26T16:09:53.631481+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-milan-on-december-26-2026",
@@ -2579,6 +2583,30 @@
       "gfs": 51.6,
       "ecmwf": 56.9,
       "stress": 5.4,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-miami-on-december-27-2026",
+      "city": "Miami",
+      "station": "KMIA",
+      "day": "2026-12-27",
+      "kind": "High",
+      "outcome": "76°F to 77°F",
+      "side": "Yes",
+      "market": "8032615",
+      "condition": "0x02717222dfb4ebb9c0e87bc06c1f15576b000b00000000000000000000000400",
+      "token": "1105067154767278556985104121466224859129944429812523156326513264123046790144",
+      "entered": "2026-12-26T16:09:59.282523+00:00",
+      "quote": "2026-12-26T16:09:58.803000+00:00",
+      "shares": 10,
+      "available": 29.7,
+      "price": 0.14,
+      "fee": 0.01204,
+      "cost": 1.41204,
+      "gfs": 29.0,
+      "ecmwf": 47.1,
+      "stress": 5.2,
       "status": "Open",
       "pnl": null
     }
