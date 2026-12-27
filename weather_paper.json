@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T23:07:38.455159+00:00",
+  "updated": "2026-12-27T00:03:59.113438+00:00",
   "issues": 0,
   "trades": [
     {
@@ -739,8 +739,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 7.4,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.74306,
+      "payout": 10.0,
+      "checked": "2026-12-27T00:03:52.726219+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-mexico-city-on-december-26-2026",
@@ -839,8 +841,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.09021,
+      "payout": 10.0,
+      "checked": "2026-12-27T00:03:52.727832+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-moscow-on-december-26-2026",
@@ -1141,8 +1145,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.8,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.58445,
+      "payout": 10.0,
+      "checked": "2026-12-27T00:03:52.866385+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-austin-on-december-26-2026",
@@ -1263,8 +1269,10 @@
       "gfs": 61.3,
       "ecmwf": 29.4,
       "stress": 6.2,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 7.68229,
+      "payout": 10.0,
+      "checked": "2026-12-27T00:03:53.017386+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-paris-on-december-27-2026",
@@ -2949,6 +2957,30 @@
       "gfs": 100.0,
       "ecmwf": 78.4,
       "stress": 7.5,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-karachi-on-december-28-2026",
+      "city": "Karachi",
+      "station": "OPKC",
+      "day": "2026-12-28",
+      "kind": "High",
+      "outcome": "23°C",
+      "side": "No",
+      "market": "8047387",
+      "condition": "0x025271656e1cd700bbcad37da7cb763f78000b00000000000000000000000700",
+      "token": "1050289788366377119421786308789820896901615271508057156406893310780016428801",
+      "entered": "2026-12-27T00:03:59.112556+00:00",
+      "quote": "2026-12-27T00:03:47.366000+00:00",
+      "shares": 10,
+      "available": 345.6,
+      "price": 0.49,
+      "fee": 0.02499,
+      "cost": 4.92499,
+      "gfs": 64.5,
+      "ecmwf": 100.0,
+      "stress": 12.0,
       "status": "Open",
       "pnl": null
     }
