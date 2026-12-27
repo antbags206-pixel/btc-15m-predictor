@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T00:03:59.113438+00:00",
+  "updated": "2026-12-27T01:40:05.602377+00:00",
   "issues": 0,
   "trades": [
     {
@@ -969,8 +969,10 @@
       "gfs": 48.4,
       "ecmwf": 41.2,
       "stress": 18.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -2.31771,
+      "payout": 0.0,
+      "checked": "2026-12-27T01:39:59.524072+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-dallas-on-december-25-2026",
@@ -2981,6 +2983,54 @@
       "gfs": 64.5,
       "ecmwf": 100.0,
       "stress": 12.0,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/lowest-temperature-in-austin-on-december-28-2026",
+      "city": "Austin",
+      "station": "KAUS",
+      "day": "2026-12-28",
+      "kind": "Low",
+      "outcome": "27°F or below",
+      "side": "No",
+      "market": "8048533",
+      "condition": "0x02c944767bc19faf3fd9c1ff51b49cfc84000b00000000000000000000000000",
+      "token": "1260234470245340582436668038625035932731881111726933550221821350968844877825",
+      "entered": "2026-12-27T01:40:05.601775+00:00",
+      "quote": "2026-12-27T01:39:09.853000+00:00",
+      "shares": 10,
+      "available": 16.0,
+      "price": 0.65,
+      "fee": 0.02275,
+      "cost": 6.52275,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 34.8,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-chongqing-on-december-28-2026",
+      "city": "Chongqing",
+      "station": "ZUCK",
+      "day": "2026-12-28",
+      "kind": "High",
+      "outcome": "9°C",
+      "side": "No",
+      "market": "8047086",
+      "condition": "0x02438b7a8627a4cafe22e7402b787444db000b00000000000000000000000200",
+      "token": "1023967096490537372638996384565991924021136028169174709114372967565365346817",
+      "entered": "2026-12-27T01:40:05.592920+00:00",
+      "quote": "2026-12-27T01:40:03.151000+00:00",
+      "shares": 10,
+      "available": 2060.0,
+      "price": 0.85,
+      "fee": 0.01275,
+      "cost": 8.51275,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 8.4,
       "status": "Open",
       "pnl": null
     }
