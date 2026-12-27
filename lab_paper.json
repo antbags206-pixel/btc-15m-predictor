@@ -1,3 +1,4 @@
 [
-
+{"platform": "Kalshi", "market_id": "KXBTC15M-26DEC271300-00", "minute": 10, "window_start_utc": "2026-12-27T17:45:00+00:00", "target_utc": "2026-12-27T18:00:00+00:00", "observed_utc": "2026-12-27T17:55:33.030801+00:00", "official_open": 49934.5, "leader_direction": "UP", "status": "pending", "calls": {"M10-1": {"side": "UP", "ask": 0.73, "action": "filters", "cap": 0.86, "cost": 0.03}, "M10-2": {"side": "UP", "ask": 0.73, "action": "filters", "cap": 0.86, "cost": 0.03}, "M10-3": {"side": "UP", "ask": 0.73, "action": "filters", "cap": 0.86, "cost": 0.03}}},
+{"platform": "Polymarket", "market_id": "btc-updown-15m-1798393500", "minute": 10, "window_start_utc": "2026-12-27T17:45:00+00:00", "target_utc": "2026-12-27T18:00:00+00:00", "observed_utc": "2026-12-27T17:55:33.248724+00:00", "official_open": 49936.92958082856, "leader_direction": "UP", "status": "pending", "calls": {"M10-1": {"side": "UP", "ask": 0.71, "action": "filters", "cap": 0.86, "cost": 0.03}, "M10-2": {"side": "UP", "ask": 0.71, "action": "filters", "cap": 0.86, "cost": 0.03}, "M10-3": {"side": "UP", "ask": 0.71, "action": "filters", "cap": 0.86, "cost": 0.03}}}
 ]
