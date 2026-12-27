@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T12:11:05.507336+00:00",
+  "updated": "2026-12-27T13:28:01.136911+00:00",
   "issues": 0,
   "trades": [
     {
@@ -3591,6 +3591,30 @@
       "gfs": 100.0,
       "ecmwf": 94.1,
       "stress": 8.0,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-houston-on-december-29-2026",
+      "city": "Houston",
+      "station": "KHOU",
+      "day": "2026-12-29",
+      "kind": "High",
+      "outcome": "62°F to 63°F",
+      "side": "No",
+      "market": "8068350",
+      "condition": "0x02b69f3f338764399ea964d87d2b6d72df000b00000000000000000000000600",
+      "token": "1227290944528602164258923139604769968206018742584946785250235441960380794369",
+      "entered": "2026-12-27T13:28:01.136371+00:00",
+      "quote": "2026-12-27T13:27:59.060000+00:00",
+      "shares": 10,
+      "available": 51.91,
+      "price": 0.48,
+      "fee": 0.02496,
+      "cost": 4.82496,
+      "gfs": 77.4,
+      "ecmwf": 100.0,
+      "stress": 6.6,
       "status": "Open",
       "pnl": null
     }
