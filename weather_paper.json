@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T07:36:33.026177+00:00",
+  "updated": "2026-12-27T08:25:21.918597+00:00",
   "issues": 0,
   "trades": [
     {
@@ -1539,8 +1539,10 @@
       "gfs": 100.0,
       "ecmwf": 98.0,
       "stress": 16.097,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 3.37756,
+      "payout": 10.0,
+      "checked": "2026-12-27T08:25:17.296912+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-wuhan-on-december-27-2026",
@@ -3273,6 +3275,30 @@
       "gfs": 96.8,
       "ecmwf": 98.0,
       "stress": 10.2,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-madrid-on-december-29-2026",
+      "city": "Madrid",
+      "station": "LEMD",
+      "day": "2026-12-29",
+      "kind": "High",
+      "outcome": "16°C",
+      "side": "No",
+      "market": "8066334",
+      "condition": "0x02ebc623e7f62dd4396c390a6611b5e8e8000b00000000000000000000000800",
+      "token": "1321202271192662526178553603011691061517642847762664246743358570392753014785",
+      "entered": "2026-12-27T08:25:21.917888+00:00",
+      "quote": "2026-12-27T08:25:21.400000+00:00",
+      "shares": 10,
+      "available": 21.7,
+      "price": 0.62,
+      "fee": 0.02356,
+      "cost": 6.22356,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 31.9,
       "status": "Open",
       "pnl": null
     }
