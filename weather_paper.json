@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T18:06:59.033449+00:00",
+  "updated": "2026-12-27T19:17:48.794751+00:00",
   "issues": 0,
   "trades": [
     {
@@ -3827,6 +3827,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 6.296,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-chicago-on-december-29-2026",
+      "city": "Chicago",
+      "station": "KORD",
+      "day": "2026-12-29",
+      "kind": "High",
+      "outcome": "44°F to 45°F",
+      "side": "No",
+      "market": "8068328",
+      "condition": "0x028be8c3a24d1959057aba46548fee5f64000b00000000000000000000000600",
+      "token": "1151823918605091649014384497375526633639647918246686672618589808693115618817",
+      "entered": "2026-12-27T19:17:48.794057+00:00",
+      "quote": "2026-12-27T19:17:41.283000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.78,
+      "fee": 0.01716,
+      "cost": 7.81716,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 5.7,
       "status": "Open",
       "pnl": null
     }
