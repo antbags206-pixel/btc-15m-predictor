@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T11:16:36.362921+00:00",
+  "updated": "2026-12-27T12:11:05.507336+00:00",
   "issues": 0,
   "trades": [
     {
@@ -1491,8 +1491,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 30.8,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 3.27789,
+      "payout": 10.0,
+      "checked": "2026-12-27T12:10:59.559903+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-chicago-on-december-27-2026",
@@ -3565,6 +3567,30 @@
       "gfs": 100.0,
       "ecmwf": 49.0,
       "stress": 5.9,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-busan-on-december-29-2026",
+      "city": "Busan",
+      "station": "RKPK",
+      "day": "2026-12-29",
+      "kind": "High",
+      "outcome": "8°C",
+      "side": "No",
+      "market": "8066478",
+      "condition": "0x029a242d7b95c33bfeba5fcce5c5b12f9c000b00000000000000000000000800",
+      "token": "1176969834223509095083909308473050126209994677209479035912421644246611658753",
+      "entered": "2026-12-27T12:11:05.506430+00:00",
+      "quote": "2026-12-27T12:11:01.116000+00:00",
+      "shares": 10,
+      "available": 282.5,
+      "price": 0.86,
+      "fee": 0.01204,
+      "cost": 8.61204,
+      "gfs": 100.0,
+      "ecmwf": 94.1,
+      "stress": 8.0,
       "status": "Open",
       "pnl": null
     }
