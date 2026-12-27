@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T14:14:35.616731+00:00",
+  "updated": "2026-12-27T15:10:05.816259+00:00",
   "issues": 0,
   "trades": [
     {
@@ -3687,6 +3687,30 @@
       "gfs": 54.8,
       "ecmwf": 82.4,
       "stress": 5.4,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-guangzhou-on-december-29-2026",
+      "city": "Guangzhou",
+      "station": "ZGGG",
+      "day": "2026-12-29",
+      "kind": "High",
+      "outcome": "23°C or higher",
+      "side": "No",
+      "market": "8066600",
+      "condition": "0x020910c1876f7bede99a9cd2eab14c5d23000b00000000000000000000000a00",
+      "token": "920642966223814918308368459764193451622607964601361421358957486719149017601",
+      "entered": "2026-12-27T15:10:05.815500+00:00",
+      "quote": "2026-12-27T15:10:03.832000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.782,
+      "fee": 0.01705,
+      "cost": 7.83705,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 17.699,
       "status": "Open",
       "pnl": null
     }
