@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T15:10:05.816259+00:00",
+  "updated": "2026-12-27T16:10:43.677683+00:00",
   "issues": 0,
   "trades": [
     {
@@ -1245,8 +1245,10 @@
       "gfs": 71.0,
       "ecmwf": 100.0,
       "stress": 14.699,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 4.37536,
+      "payout": 10.0,
+      "checked": "2026-12-27T16:10:37.727982+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-london-on-december-27-2026",
@@ -1785,8 +1787,10 @@
       "gfs": 87.1,
       "ecmwf": 100.0,
       "stress": 11.499,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 4.37536,
+      "payout": 10.0,
+      "checked": "2026-12-27T16:10:38.114565+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-kuala-lumpur-on-december-27-2026",
@@ -2175,8 +2179,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 6.687,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.86206,
+      "payout": 10.0,
+      "checked": "2026-12-27T16:10:38.386776+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-wellington-on-december-28-2026",
@@ -3711,6 +3717,54 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 17.699,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-qingdao-on-december-29-2026",
+      "city": "Qingdao",
+      "station": "ZSQD",
+      "day": "2026-12-29",
+      "kind": "High",
+      "outcome": "8°C",
+      "side": "No",
+      "market": "8066616",
+      "condition": "0x0286abc02860f5c9b0d4dd3d24ea485c9a000b00000000000000000000000700",
+      "token": "1142568583034276298213486567341851028360816625073452391639516205477055694593",
+      "entered": "2026-12-27T16:10:43.673162+00:00",
+      "quote": "2026-12-27T16:10:42.529000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.7,
+      "fee": 0.021,
+      "cost": 7.021,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 19.996,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-dallas-on-december-29-2026",
+      "city": "Dallas",
+      "station": "KDAL",
+      "day": "2026-12-29",
+      "kind": "High",
+      "outcome": "56°F to 57°F",
+      "side": "Yes",
+      "market": "8068294",
+      "condition": "0x0291a3c7655138a89f5df64fccbc88611e000b00000000000000000000000500",
+      "token": "1161948881913266102212166231639493205641095177041112439107081957203423266048",
+      "entered": "2026-12-27T16:10:43.677171+00:00",
+      "quote": "2026-12-27T16:10:42.770000+00:00",
+      "shares": 10,
+      "available": 159.69,
+      "price": 0.1,
+      "fee": 0.009,
+      "cost": 1.009,
+      "gfs": 48.4,
+      "ecmwf": 47.1,
+      "stress": 6.0,
       "status": "Open",
       "pnl": null
     }
