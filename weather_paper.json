@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T03:26:06.002121+00:00",
+  "updated": "2026-12-27T04:29:59.643140+00:00",
   "issues": 0,
   "trades": [
     {
@@ -2023,8 +2023,10 @@
       "gfs": 67.7,
       "ecmwf": 96.1,
       "stress": 5.3,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -5.92419,
+      "payout": 0.0,
+      "checked": "2026-12-27T04:29:56.411954+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-sao-paulo-on-december-27-2026",
