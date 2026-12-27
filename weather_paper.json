@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T04:29:59.643140+00:00",
+  "updated": "2026-12-27T05:25:30.423182+00:00",
   "issues": 0,
   "trades": [
     {
@@ -1321,8 +1321,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.9,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.59436,
+      "payout": 10.0,
+      "checked": "2026-12-27T05:25:25.537220+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-chongqing-on-december-26-2026",
@@ -3105,6 +3107,30 @@
       "gfs": 96.8,
       "ecmwf": 100.0,
       "stress": 6.2,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/lowest-temperature-in-shanghai-on-december-28-2026",
+      "city": "Shanghai",
+      "station": "ZSPD",
+      "day": "2026-12-28",
+      "kind": "Low",
+      "outcome": "-2°C",
+      "side": "No",
+      "market": "8047434",
+      "condition": "0x02dc9b335aa894fe55f47f87bd8dfcfda9000b00000000000000000000000400",
+      "token": "1294403206606266756224296468382997446225659328324241255866899383403816158209",
+      "entered": "2026-12-27T05:25:30.422583+00:00",
+      "quote": "2026-12-27T05:25:30.145000+00:00",
+      "shares": 10,
+      "available": 10.63,
+      "price": 0.69,
+      "fee": 0.02139,
+      "cost": 6.92139,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 7.3,
       "status": "Open",
       "pnl": null
     }
