@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T03:30:04.485563+00:00",
+  "updated": "2026-12-28T04:43:31.700792+00:00",
   "issues": 0,
   "trades": [
     {
@@ -3995,6 +3995,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 6.1,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/lowest-temperature-in-austin-on-december-29-2026",
+      "city": "Austin",
+      "station": "KAUS",
+      "day": "2026-12-29",
+      "kind": "Low",
+      "outcome": "28°F to 29°F",
+      "side": "No",
+      "market": "8068379",
+      "condition": "0x02b80d968afeaa4de1b386509605887632000b00000000000000000000000200",
+      "token": "1229819338418123301304505907615740267940915745237760683395253862222933262849",
+      "entered": "2026-12-28T04:43:31.700221+00:00",
+      "quote": "2026-12-28T04:43:29.784000+00:00",
+      "shares": 10,
+      "available": 25.0,
+      "price": 0.81,
+      "fee": 0.01539,
+      "cost": 8.11539,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 18.8,
       "status": "Open",
       "pnl": null
     }
