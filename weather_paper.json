@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T16:28:57.603364+00:00",
+  "updated": "2026-12-28T17:26:21.290950+00:00",
   "issues": 0,
   "trades": [
     {
@@ -2809,8 +2809,10 @@
       "gfs": 77.4,
       "ecmwf": 76.5,
       "stress": 5.3,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -7.12059,
+      "payout": 0.0,
+      "checked": "2026-12-28T17:26:15.264369+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-amsterdam-on-december-28-2026",
@@ -4643,6 +4645,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 7.3,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/lowest-temperature-in-paris-on-december-30-2026",
+      "city": "Paris",
+      "station": "LFPB",
+      "day": "2026-12-30",
+      "kind": "Low",
+      "outcome": "8°C",
+      "side": "No",
+      "market": "8085777",
+      "condition": "0x02a38704ec6c634e4abe56d7f50ec7df36000b00000000000000000000000500",
+      "token": "1193553637220301852322779904731081381788472228749515014619037763523194127617",
+      "entered": "2026-12-28T17:26:21.290231+00:00",
+      "quote": "2026-12-28T17:26:16.992000+00:00",
+      "shares": 10,
+      "available": 740.1,
+      "price": 0.54,
+      "fee": 0.02484,
+      "cost": 5.42484,
+      "gfs": 71.0,
+      "ecmwf": 84.3,
+      "stress": 7.0,
       "status": "Open",
       "pnl": null
     }
