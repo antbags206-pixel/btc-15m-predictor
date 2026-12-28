@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T21:15:53.006895+00:00",
+  "updated": "2026-12-28T22:17:29.977263+00:00",
   "issues": 0,
   "trades": [
     {
@@ -2583,8 +2583,10 @@
       "gfs": 22.6,
       "ecmwf": 17.6,
       "stress": 8.608,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -0.90819,
+      "payout": 0.0,
+      "checked": "2026-12-28T22:17:26.363990+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-shanghai-on-december-28-2026",
@@ -3591,8 +3593,10 @@
       "gfs": 48.4,
       "ecmwf": 64.7,
       "stress": 5.996,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.12139,
+      "payout": 0.0,
+      "checked": "2026-12-28T22:17:26.812822+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-beijing-on-december-29-2026",
@@ -3881,8 +3885,10 @@
       "gfs": 100.0,
       "ecmwf": 39.2,
       "stress": 11.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -2.82016,
+      "payout": 0.0,
+      "checked": "2026-12-28T22:17:26.811316+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-panama-city-on-december-28-2026",
@@ -4865,6 +4871,54 @@
       "gfs": 100.0,
       "ecmwf": 60.8,
       "stress": 5.601,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-mexico-city-on-december-30-2026",
+      "city": "Mexico City",
+      "station": "MMMX",
+      "day": "2026-12-30",
+      "kind": "High",
+      "outcome": "22°C",
+      "side": "No",
+      "market": "8088289",
+      "condition": "0x02b298f1e36debe1d1eed423a7b723c9c5000b00000000000000000000000900",
+      "token": "1220180061440053392297671773501171855233630700453194362585639757008802416897",
+      "entered": "2026-12-28T22:17:29.976797+00:00",
+      "quote": "2026-12-28T22:17:29.863000+00:00",
+      "shares": 10,
+      "available": 108.5,
+      "price": 0.42,
+      "fee": 0.02436,
+      "cost": 4.22436,
+      "gfs": 100.0,
+      "ecmwf": 49.0,
+      "stress": 6.8,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-guangzhou-on-december-30-2026",
+      "city": "Guangzhou",
+      "station": "ZGGG",
+      "day": "2026-12-30",
+      "kind": "High",
+      "outcome": "24°C",
+      "side": "No",
+      "market": "8085830",
+      "condition": "0x02f3860edc5dfc3f262053c4b4b147d8ac000b00000000000000000000000800",
+      "token": "1334894768564770937311578326017928595970285895438964746159839655872914524161",
+      "entered": "2026-12-28T22:17:29.970832+00:00",
+      "quote": "2026-12-28T22:17:26.254000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.95,
+      "fee": 0.00475,
+      "cost": 9.50475,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 5.0,
       "status": "Open",
       "pnl": null
     }
