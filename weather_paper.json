@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:25:16.119994+00:00",
+  "updated": "2026-12-28T16:28:57.603364+00:00",
   "issues": 0,
   "trades": [
     {
@@ -2383,8 +2383,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 43.8,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 4.37536,
+      "payout": 10.0,
+      "checked": "2026-12-28T16:28:51.314903+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-nyc-on-december-27-2026",
@@ -2507,8 +2509,10 @@
       "gfs": 83.9,
       "ecmwf": 100.0,
       "stress": 16.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -5.42484,
+      "payout": 0.0,
+      "checked": "2026-12-28T16:28:51.472107+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-atlanta-on-december-28-2026",
@@ -2603,8 +2607,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 44.799,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 4.47525,
+      "payout": 10.0,
+      "checked": "2026-12-28T16:28:51.622190+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-helsinki-on-december-28-2026",
@@ -2675,8 +2681,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.49525,
+      "payout": 10.0,
+      "checked": "2026-12-28T16:28:51.627989+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-madrid-on-december-28-2026",
@@ -2775,8 +2783,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 15.1,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -7.12059,
+      "payout": 0.0,
+      "checked": "2026-12-28T16:28:51.778615+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-kuala-lumpur-on-december-28-2026",
@@ -3137,8 +3147,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 8.4,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.48725,
+      "payout": 10.0,
+      "checked": "2026-12-28T16:28:52.145493+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-tokyo-on-december-28-2026",
@@ -3161,8 +3173,10 @@
       "gfs": 93.5,
       "ecmwf": 100.0,
       "stress": 34.3,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -5.92419,
+      "payout": 0.0,
+      "checked": "2026-12-28T16:28:52.264348+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-nyc-on-december-28-2026",
@@ -3233,8 +3247,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 7.3,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 3.07861,
+      "payout": 10.0,
+      "checked": "2026-12-28T16:28:52.295475+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-munich-on-december-29-2026",
@@ -3641,8 +3657,10 @@
       "gfs": 100.0,
       "ecmwf": 49.0,
       "stress": 5.9,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.92379,
+      "payout": 0.0,
+      "checked": "2026-12-28T16:28:52.438056+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-busan-on-december-29-2026",
@@ -4601,6 +4619,30 @@
       "gfs": 29.0,
       "ecmwf": 35.3,
       "stress": 7.0,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-tel-aviv-on-december-30-2026",
+      "city": "Tel Aviv",
+      "station": "LLBG",
+      "day": "2026-12-30",
+      "kind": "High",
+      "outcome": "20°C",
+      "side": "No",
+      "market": "8085544",
+      "condition": "0x02395109f69ff0f3e018d13e1c84224562000b00000000000000000000000700",
+      "token": "1005895289925130476135207418377899570099048568841035413702143271594903996161",
+      "entered": "2026-12-28T16:28:57.602379+00:00",
+      "quote": "2026-12-28T16:28:43.749000+00:00",
+      "shares": 10,
+      "available": 38.0,
+      "price": 0.926,
+      "fee": 0.00685,
+      "cost": 9.26685,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 7.3,
       "status": "Open",
       "pnl": null
     }
