@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T18:20:30.401695+00:00",
+  "updated": "2026-12-28T19:28:27.818096+00:00",
   "issues": 0,
   "trades": [
     {
@@ -3101,8 +3101,10 @@
       "gfs": 64.5,
       "ecmwf": 100.0,
       "stress": 12.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -4.92499,
+      "payout": 0.0,
+      "checked": "2026-12-28T19:28:22.216469+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-austin-on-december-28-2026",
@@ -3419,8 +3421,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 11.942,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.18944,
+      "payout": 10.0,
+      "checked": "2026-12-28T19:28:22.392521+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-london-on-december-28-2026",
@@ -4789,6 +4793,30 @@
       "gfs": 64.5,
       "ecmwf": 96.1,
       "stress": 5.3,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-los-angeles-on-december-30-2026",
+      "city": "Los Angeles",
+      "station": "KLAX",
+      "day": "2026-12-30",
+      "kind": "High",
+      "outcome": "62°F to 63°F",
+      "side": "No",
+      "market": "8088262",
+      "condition": "0x0240f255c336549061b0b7feac7cdee873000b00000000000000000000000500",
+      "token": "1019376444081986474067135827579394470209938533584109062423700270917464622337",
+      "entered": "2026-12-28T19:28:27.817213+00:00",
+      "quote": "2026-12-28T19:28:14.069000+00:00",
+      "shares": 10,
+      "available": 60.0,
+      "price": 0.32,
+      "fee": 0.02176,
+      "cost": 3.22176,
+      "gfs": 64.5,
+      "ecmwf": 86.3,
+      "stress": 12.9,
       "status": "Open",
       "pnl": null
     }
