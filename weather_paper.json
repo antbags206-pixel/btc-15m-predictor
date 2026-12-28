@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T23:09:23.608301+00:00",
+  "updated": "2026-12-28T00:09:21.425321+00:00",
   "issues": 0,
   "trades": [
     {
@@ -1321,8 +1321,10 @@
       "gfs": 96.8,
       "ecmwf": 96.1,
       "stress": 6.2,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 2.87941,
+      "payout": 10.0,
+      "checked": "2026-12-28T00:09:14.003358+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-panama-city-on-december-26-2026",
@@ -1603,8 +1605,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 21.794,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 2.18284,
+      "payout": 10.0,
+      "checked": "2026-12-28T00:09:13.996028+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-austin-on-december-27-2026",
@@ -1881,8 +1885,10 @@
       "gfs": 77.4,
       "ecmwf": 72.5,
       "stress": 8.5,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -5.42484,
+      "payout": 0.0,
+      "checked": "2026-12-28T00:09:14.191467+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-toronto-on-december-27-2026",
@@ -2149,8 +2155,10 @@
       "gfs": 61.3,
       "ecmwf": 54.9,
       "stress": 6.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 5.17504,
+      "payout": 10.0,
+      "checked": "2026-12-28T00:09:14.555683+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-cape-town-on-december-27-2026",
@@ -2923,8 +2931,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 6.1,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 2.18284,
+      "payout": 10.0,
+      "checked": "2026-12-28T00:09:15.660236+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-buenos-aires-on-december-28-2026",
