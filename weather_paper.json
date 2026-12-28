@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T22:17:29.977263+00:00",
+  "updated": "2026-12-28T23:22:08.754802+00:00",
   "issues": 0,
   "trades": [
     {
@@ -2435,8 +2435,10 @@
       "gfs": 100.0,
       "ecmwf": 98.0,
       "stress": 6.2,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -7.41924,
+      "payout": 0.0,
+      "checked": "2026-12-28T23:22:05.130812+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-seattle-on-december-27-2026",
@@ -2635,8 +2637,10 @@
       "gfs": 35.5,
       "ecmwf": 45.1,
       "stress": 7.3,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 7.17984,
+      "payout": 10.0,
+      "checked": "2026-12-28T23:22:05.234532+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-paris-on-december-28-2026",
@@ -4919,6 +4923,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.0,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-atlanta-on-december-30-2026",
+      "city": "Atlanta",
+      "station": "KATL",
+      "day": "2026-12-30",
+      "kind": "High",
+      "outcome": "50°F to 51°F",
+      "side": "No",
+      "market": "8087157",
+      "condition": "0x02a159f99b584d21927098c4ff275e6219000b00000000000000000000000500",
+      "token": "1189709059407167388347839674586349964596076936874388459473491575703634707713",
+      "entered": "2026-12-28T23:22:08.754162+00:00",
+      "quote": "2026-12-28T23:22:03.381000+00:00",
+      "shares": 10,
+      "available": 10.0,
+      "price": 0.35,
+      "fee": 0.02275,
+      "cost": 3.52275,
+      "gfs": 77.4,
+      "ecmwf": 94.1,
+      "stress": 7.9,
       "status": "Open",
       "pnl": null
     }
