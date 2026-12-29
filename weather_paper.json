@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T21:20:29.622894+00:00",
+  "updated": "2026-12-29T22:14:44.557984+00:00",
   "issues": 0,
   "trades": [
     {
@@ -4033,8 +4033,10 @@
       "gfs": 100.0,
       "ecmwf": 39.2,
       "stress": 7.996,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.12139,
+      "payout": 0.0,
+      "checked": "2026-12-29T22:14:38.623906+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-nyc-on-december-29-2026",
@@ -5791,6 +5793,30 @@
       "gfs": 80.6,
       "ecmwf": 60.8,
       "stress": 5.5,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-toronto-on-december-31-2026",
+      "city": "Toronto",
+      "station": "CYYZ",
+      "day": "2026-12-31",
+      "kind": "High",
+      "outcome": "6°C",
+      "side": "No",
+      "market": "8110049",
+      "condition": "0x029acb7edce7b53da7f82055fdb7e1d1f8000b00000000000000000000000700",
+      "token": "1178124619868105807007630841657146049827739606263593832086419501054148216577",
+      "entered": "2026-12-29T22:14:44.557133+00:00",
+      "quote": "2026-12-29T22:14:37.441000+00:00",
+      "shares": 10,
+      "available": 537.2,
+      "price": 0.85,
+      "fee": 0.01275,
+      "cost": 8.51275,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 9.0,
       "status": "Open",
       "pnl": null
     }
