@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T23:22:08.754802+00:00",
+  "updated": "2026-12-29T00:24:12.186718+00:00",
   "issues": 0,
   "trades": [
     {
@@ -2285,8 +2285,10 @@
       "gfs": 96.8,
       "ecmwf": 98.0,
       "stress": 22.2,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 4.37536,
+      "payout": 10.0,
+      "checked": "2026-12-29T00:24:05.771680+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-denver-on-december-27-2026",
@@ -2335,8 +2337,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 8.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.18944,
+      "payout": 10.0,
+      "checked": "2026-12-29T00:24:05.793095+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-austin-on-december-28-2026",
@@ -2663,8 +2667,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 6.9,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.69349,
+      "payout": 10.0,
+      "checked": "2026-12-29T00:24:05.920871+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-busan-on-december-28-2026",
@@ -2713,8 +2719,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 12.9,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.48725,
+      "payout": 10.0,
+      "checked": "2026-12-29T00:24:05.934623+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-moscow-on-december-27-2026",
@@ -2841,8 +2849,10 @@
       "gfs": 41.9,
       "ecmwf": 35.3,
       "stress": 9.1,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -2.61924,
+      "payout": 0.0,
+      "checked": "2026-12-29T00:24:05.936045+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-chicago-on-december-28-2026",
@@ -3233,8 +3243,10 @@
       "gfs": 96.8,
       "ecmwf": 100.0,
       "stress": 6.2,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 2.38176,
+      "payout": 10.0,
+      "checked": "2026-12-29T00:24:06.365131+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-shanghai-on-december-28-2026",
