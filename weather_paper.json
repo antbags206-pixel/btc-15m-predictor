@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T20:22:53.760415+00:00",
+  "updated": "2026-12-29T21:20:29.622894+00:00",
   "issues": 0,
   "trades": [
     {
@@ -5767,6 +5767,30 @@
       "gfs": 83.9,
       "ecmwf": 86.3,
       "stress": 5.3,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-tokyo-on-december-31-2026",
+      "city": "Tokyo",
+      "station": "RJTT",
+      "day": "2026-12-31",
+      "kind": "High",
+      "outcome": "9°C",
+      "side": "No",
+      "market": "8107411",
+      "condition": "0x024dda204bf4de16c2897ba50a0a87ee53000b00000000000000000000000400",
+      "token": "1042178372575516598101177092208524879562778149769390606995651359501459653633",
+      "entered": "2026-12-29T21:20:29.622243+00:00",
+      "quote": "2026-12-29T21:20:23.230000+00:00",
+      "shares": 10,
+      "available": 81.0,
+      "price": 0.55,
+      "fee": 0.02475,
+      "cost": 5.52475,
+      "gfs": 80.6,
+      "ecmwf": 60.8,
+      "stress": 5.5,
       "status": "Open",
       "pnl": null
     }
