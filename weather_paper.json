@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T00:24:12.186718+00:00",
+  "updated": "2026-12-29T02:54:29.946747+00:00",
   "issues": 0,
   "trades": [
     {
@@ -2947,8 +2947,10 @@
       "gfs": 96.8,
       "ecmwf": 94.1,
       "stress": 5.6,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -2.016,
+      "payout": 0.0,
+      "checked": "2026-12-29T02:54:23.693391+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-toronto-on-december-28-2026",
@@ -3465,8 +3467,10 @@
       "gfs": 48.4,
       "ecmwf": 92.2,
       "stress": 11.2,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 6.27669,
+      "payout": 10.0,
+      "checked": "2026-12-29T02:54:24.167570+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-singapore-on-december-29-2026",
@@ -4959,6 +4963,30 @@
       "gfs": 77.4,
       "ecmwf": 94.1,
       "stress": 7.9,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/lowest-temperature-in-miami-on-december-30-2026",
+      "city": "Miami",
+      "station": "KMIA",
+      "day": "2026-12-30",
+      "kind": "Low",
+      "outcome": "56°F to 57°F",
+      "side": "No",
+      "market": "8087224",
+      "condition": "0x024e23fd95144a0f131a76e59215b2bd78000b00000000000000000000000600",
+      "token": "1042688165907769202740415271165950431384079153690091954693594089310061069825",
+      "entered": "2026-12-29T02:54:29.945951+00:00",
+      "quote": "2026-12-29T02:54:05.649000+00:00",
+      "shares": 10,
+      "available": 487.16,
+      "price": 0.69,
+      "fee": 0.02139,
+      "cost": 6.92139,
+      "gfs": 93.5,
+      "ecmwf": 90.2,
+      "stress": 9.2,
       "status": "Open",
       "pnl": null
     }
