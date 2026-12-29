@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T10:28:48.407559+00:00",
+  "updated": "2026-12-29T11:28:15.722929+00:00",
   "issues": 0,
   "trades": [
     {
@@ -3397,8 +3397,10 @@
       "gfs": 100.0,
       "ecmwf": 98.0,
       "stress": 11.1,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 2.87941,
+      "payout": 10.0,
+      "checked": "2026-12-29T11:28:11.558500+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-kuala-lumpur-on-december-29-2026",
