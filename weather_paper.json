@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T15:28:48.237681+00:00",
+  "updated": "2026-12-29T16:27:39.643423+00:00",
   "issues": 0,
   "trades": [
     {
@@ -3375,8 +3375,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 23.9,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 3.67669,
+      "payout": 10.0,
+      "checked": "2026-12-29T16:27:35.782339+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-wellington-on-december-29-2026",
@@ -3525,8 +3527,10 @@
       "gfs": 93.5,
       "ecmwf": 98.0,
       "stress": 15.1,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 3.27789,
+      "payout": 10.0,
+      "checked": "2026-12-29T16:27:35.796779+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-tokyo-on-december-29-2026",
@@ -5603,6 +5607,30 @@
       "gfs": 35.5,
       "ecmwf": 27.5,
       "stress": 5.0,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-wuhan-on-december-31-2026",
+      "city": "Wuhan",
+      "station": "ZHHH",
+      "day": "2026-12-31",
+      "kind": "High",
+      "outcome": "12°C",
+      "side": "No",
+      "market": "8107583",
+      "condition": "0x0263896e4e57d578b2f58a095b6348ada4000b00000000000000000000000500",
+      "token": "1080492069673728028897548237024224594039927302577402181685196937889061012737",
+      "entered": "2026-12-29T16:27:39.642782+00:00",
+      "quote": "2026-12-29T16:27:35.500000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.55,
+      "fee": 0.02475,
+      "cost": 5.52475,
+      "gfs": 93.5,
+      "ecmwf": 64.7,
+      "stress": 5.5,
       "status": "Open",
       "pnl": null
     }
