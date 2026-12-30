@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T04:33:10.813600+00:00",
+  "updated": "2026-12-30T05:31:40.899650+00:00",
   "issues": 0,
   "trades": [
     {
@@ -4141,8 +4141,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 6.1,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -7.81716,
+      "payout": 0.0,
+      "checked": "2026-12-30T05:31:33.562084+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-austin-on-december-29-2026",
@@ -4603,8 +4605,10 @@
       "gfs": 100.0,
       "ecmwf": 98.0,
       "stress": 5.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.28869,
+      "payout": 10.0,
+      "checked": "2026-12-30T05:31:34.178342+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-austin-on-december-30-2026",
@@ -5885,6 +5889,30 @@
       "gfs": 100.0,
       "ecmwf": 60.8,
       "stress": 5.601,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-panama-city-on-december-31-2026",
+      "city": "Panama City",
+      "station": "MPMG",
+      "day": "2026-12-31",
+      "kind": "High",
+      "outcome": "34°C",
+      "side": "No",
+      "market": "8110122",
+      "condition": "0x027841afc00b2a486891f8a32b122a73bc000b00000000000000000000000600",
+      "token": "1117100696667700118113642181503533618240403173072581426779358488697918981633",
+      "entered": "2026-12-30T05:31:40.898899+00:00",
+      "quote": "2026-12-30T05:31:23.313000+00:00",
+      "shares": 10,
+      "available": 16.25,
+      "price": 0.88,
+      "fee": 0.01056,
+      "cost": 8.81056,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 9.9,
       "status": "Open",
       "pnl": null
     }
