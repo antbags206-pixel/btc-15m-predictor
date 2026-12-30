@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:19:23.601845+00:00",
+  "updated": "2026-12-30T22:18:52.797582+00:00",
   "issues": 0,
   "trades": [
     {
@@ -4491,8 +4491,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.49525,
+      "payout": 10.0,
+      "checked": "2026-12-30T22:18:47.359087+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-taipei-on-december-29-2026",
@@ -4717,8 +4719,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.49525,
+      "payout": 10.0,
+      "checked": "2026-12-30T22:18:47.517587+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-helsinki-on-december-29-2026",
@@ -5479,8 +5483,10 @@
       "gfs": 83.9,
       "ecmwf": 49.0,
       "stress": 5.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.62304,
+      "payout": 0.0,
+      "checked": "2026-12-30T22:18:47.839652+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-houston-on-december-31-2026",
@@ -6585,6 +6591,54 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.7,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-buenos-aires-on-january-1-2027",
+      "city": "Buenos Aires",
+      "station": "SAEZ",
+      "day": "2027-01-01",
+      "kind": "High",
+      "outcome": "32°C",
+      "side": "No",
+      "market": "8137648",
+      "condition": "0x02f381e463e87a67c422136e0d31a8ea01000b00000000000000000000000800",
+      "token": "1334866016575809099213681494591420692515966135930908022194998294214028036097",
+      "entered": "2026-12-30T22:18:52.796955+00:00",
+      "quote": "2026-12-30T22:18:50.465000+00:00",
+      "shares": 10,
+      "available": 80.5,
+      "price": 0.64,
+      "fee": 0.02304,
+      "cost": 6.42304,
+      "gfs": 90.3,
+      "ecmwf": 100.0,
+      "stress": 14.2,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-san-francisco-on-january-1-2027",
+      "city": "San Francisco",
+      "station": "KSFO",
+      "day": "2027-01-01",
+      "kind": "High",
+      "outcome": "52°F to 53°F",
+      "side": "No",
+      "market": "8137700",
+      "condition": "0x02f9687de75e042e55e4995756e8bcab2d000b00000000000000000000000500",
+      "token": "1345291792275565538415461647787931756386031988919412130180478669888763725057",
+      "entered": "2026-12-30T22:18:52.791334+00:00",
+      "quote": "2026-12-30T22:18:37.318000+00:00",
+      "shares": 10,
+      "available": 45.0,
+      "price": 0.59,
+      "fee": 0.02419,
+      "cost": 5.92419,
+      "gfs": 64.5,
+      "ecmwf": 72.5,
+      "stress": 5.3,
       "status": "Open",
       "pnl": null
     }
