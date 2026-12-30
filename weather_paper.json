@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T18:17:06.332755+00:00",
+  "updated": "2026-12-30T19:30:08.566294+00:00",
   "issues": 0,
   "trades": [
     {
@@ -4915,8 +4915,10 @@
       "gfs": 67.7,
       "ecmwf": 58.8,
       "stress": 5.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 5.47525,
+      "payout": 10.0,
+      "checked": "2026-12-30T19:30:02.543532+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-tel-aviv-on-december-29-2026",
