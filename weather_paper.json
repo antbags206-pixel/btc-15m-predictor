@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T22:18:52.797582+00:00",
+  "updated": "2026-12-30T23:14:04.256945+00:00",
   "issues": 0,
   "trades": [
     {
@@ -4795,8 +4795,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 7.3,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.73315,
+      "payout": 10.0,
+      "checked": "2026-12-30T23:13:58.325282+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-paris-on-december-30-2026",
@@ -5289,8 +5291,10 @@
       "gfs": 51.6,
       "ecmwf": 62.7,
       "stress": 10.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.12139,
+      "payout": 0.0,
+      "checked": "2026-12-30T23:13:58.507843+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-tel-aviv-on-december-31-2026",
