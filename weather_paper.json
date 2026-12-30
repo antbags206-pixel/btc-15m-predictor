@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T23:09:47.247870+00:00",
+  "updated": "2026-12-30T00:11:08.907100+00:00",
   "issues": 0,
   "trades": [
     {
@@ -3325,8 +3325,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.49525,
+      "payout": 10.0,
+      "checked": "2026-12-30T00:11:04.544959+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-seoul-on-december-29-2026",
@@ -3453,8 +3455,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 31.9,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 3.77644,
+      "payout": 10.0,
+      "checked": "2026-12-30T00:11:04.531719+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-karachi-on-december-28-2026",
@@ -3581,8 +3585,10 @@
       "gfs": 87.1,
       "ecmwf": 56.9,
       "stress": 9.601,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -4.52475,
+      "payout": 0.0,
+      "checked": "2026-12-30T00:11:04.528719+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-atlanta-on-december-29-2026",
@@ -3629,8 +3635,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 7.3,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.73315,
+      "payout": 10.0,
+      "checked": "2026-12-30T00:11:04.538523+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-istanbul-on-december-28-2026",
@@ -4107,8 +4115,10 @@
       "gfs": 96.8,
       "ecmwf": 72.5,
       "stress": 6.104,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -2.92059,
+      "payout": 0.0,
+      "checked": "2026-12-30T00:11:04.780170+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-toronto-on-december-29-2026",
@@ -4787,8 +4797,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 20.8,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -7.91659,
+      "payout": 0.0,
+      "checked": "2026-12-30T00:11:05.403759+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-nyc-on-december-30-2026",
@@ -4835,8 +4847,10 @@
       "gfs": 54.8,
       "ecmwf": 64.7,
       "stress": 5.9,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 6.07621,
+      "payout": 10.0,
+      "checked": "2026-12-30T00:11:05.418838+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-karachi-on-december-30-2026",
