@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-30T01:44:20.181471+00:00",
-  "issues": 0,
+  "updated": "2026-12-30T03:29:18.166411+00:00",
+  "issues": 1,
   "trades": [
     {
       "event": "https://polymarket.com/event/highest-temperature-in-beijing-on-december-26-2026",
@@ -4947,8 +4947,10 @@
       "gfs": 100.0,
       "ecmwf": 66.7,
       "stress": 6.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 5.17504,
+      "payout": 10.0,
+      "checked": "2026-12-30T03:29:13.237637+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-seattle-on-december-29-2026",
@@ -5859,6 +5861,30 @@
       "gfs": 96.8,
       "ecmwf": 98.0,
       "stress": 6.7,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-cape-town-on-december-31-2026",
+      "city": "Cape Town",
+      "station": "FACT",
+      "day": "2026-12-31",
+      "kind": "High",
+      "outcome": "24°C",
+      "side": "No",
+      "market": "8107695",
+      "condition": "0x029bd1409fc4a01c505938eb388ab0570c000b00000000000000000000000700",
+      "token": "1179931199455789659729982060582974252064741259362187530769271633290448602881",
+      "entered": "2026-12-30T03:29:18.165414+00:00",
+      "quote": "2026-12-30T03:29:12.887000+00:00",
+      "shares": 10,
+      "available": 16.82,
+      "price": 0.53,
+      "fee": 0.02491,
+      "cost": 5.32491,
+      "gfs": 100.0,
+      "ecmwf": 60.8,
+      "stress": 5.601,
       "status": "Open",
       "pnl": null
     }
