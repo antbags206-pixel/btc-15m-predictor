@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T19:30:08.566294+00:00",
+  "updated": "2026-12-30T20:22:07.040038+00:00",
   "issues": 0,
   "trades": [
     {
@@ -6561,6 +6561,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.4,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-singapore-on-january-1-2027",
+      "city": "Singapore",
+      "station": "WSSS",
+      "day": "2027-01-01",
+      "kind": "High",
+      "outcome": "31°C",
+      "side": "No",
+      "market": "8134771",
+      "condition": "0x027098c2784161a03d316a38753cb22db6000b00000000000000000000000800",
+      "token": "1103566876760448742690139331917242597598190911489211304441186590918570936321",
+      "entered": "2026-12-30T20:22:07.039327+00:00",
+      "quote": "2026-12-30T20:21:25.100000+00:00",
+      "shares": 10,
+      "available": 10.0,
+      "price": 0.91,
+      "fee": 0.00819,
+      "cost": 9.10819,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 5.7,
       "status": "Open",
       "pnl": null
     }
