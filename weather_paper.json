@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T06:27:51.302411+00:00",
+  "updated": "2026-12-30T07:47:22.812951+00:00",
   "issues": 0,
   "trades": [
     {
@@ -3793,8 +3793,10 @@
       "gfs": 77.4,
       "ecmwf": 100.0,
       "stress": 6.6,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 5.17504,
+      "payout": 10.0,
+      "checked": "2026-12-30T07:47:18.854527+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-miami-on-december-29-2026",
@@ -3947,8 +3949,10 @@
       "gfs": 48.4,
       "ecmwf": 47.1,
       "stress": 6.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 8.991,
+      "payout": 10.0,
+      "checked": "2026-12-30T07:47:18.851001+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-moscow-on-december-28-2026",
@@ -4023,8 +4027,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 2.18284,
+      "payout": 10.0,
+      "checked": "2026-12-30T07:47:18.853077+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-moscow-on-december-29-2026",
@@ -4099,8 +4105,10 @@
       "gfs": 100.0,
       "ecmwf": 54.9,
       "stress": 5.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -4.92499,
+      "payout": 0.0,
+      "checked": "2026-12-30T07:47:18.856497+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-warsaw-on-december-29-2026",
@@ -4175,8 +4183,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 18.8,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -8.11539,
+      "payout": 0.0,
+      "checked": "2026-12-30T07:47:18.847672+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-munich-on-december-30-2026",
@@ -5969,6 +5979,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.198,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-paris-on-january-1-2027",
+      "city": "Paris",
+      "station": "LFPB",
+      "day": "2027-01-01",
+      "kind": "High",
+      "outcome": "10°C",
+      "side": "No",
+      "market": "8134573",
+      "condition": "0x02c773190153c961a974873fe5ac0c2bed000b00000000000000000000000700",
+      "token": "1257022638025758970749040126308831912908221927864828818505700216927619647233",
+      "entered": "2026-12-30T07:47:22.812386+00:00",
+      "quote": "2026-12-30T07:47:22.653000+00:00",
+      "shares": 10,
+      "available": 60.0,
+      "price": 0.57,
+      "fee": 0.02451,
+      "cost": 5.72451,
+      "gfs": 67.7,
+      "ecmwf": 92.2,
+      "stress": 10.499,
       "status": "Open",
       "pnl": null
     }
