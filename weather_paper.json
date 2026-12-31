@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T01:41:34.507426+00:00",
+  "updated": "2026-12-31T03:29:23.329487+00:00",
   "issues": 0,
   "trades": [
     {
@@ -5929,8 +5929,10 @@
       "gfs": 96.8,
       "ecmwf": 98.0,
       "stress": 6.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.991,
+      "payout": 10.0,
+      "checked": "2026-12-31T03:29:19.039468+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-cape-town-on-december-31-2026",
@@ -6697,6 +6699,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.7,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-nyc-on-january-1-2027",
+      "city": "NYC",
+      "station": "KLGA",
+      "day": "2027-01-01",
+      "kind": "High",
+      "outcome": "44°F to 45°F",
+      "side": "No",
+      "market": "8136665",
+      "condition": "0x02801d2d278699564c4b6c04f63da12a70000b00000000000000000000000500",
+      "token": "1130983489462373100028186886198642251621269764607482317547194963616996525313",
+      "entered": "2026-12-31T03:29:23.328628+00:00",
+      "quote": "2026-12-31T03:29:13.031000+00:00",
+      "shares": 10,
+      "available": 52.97,
+      "price": 0.46,
+      "fee": 0.02484,
+      "cost": 4.62484,
+      "gfs": 58.1,
+      "ecmwf": 98.0,
+      "stress": 8.6,
       "status": "Open",
       "pnl": null
     }
