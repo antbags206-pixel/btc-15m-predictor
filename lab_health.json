@@ -1214,7 +1214,7 @@
     "minute": 5,
     "attempts": 1,
     "started_utc": "2026-12-31T16:05:05.861432+00:00",
-    "finished_utc": "2026-12-31T16:05:06.048859+00:00",
+    "finished_utc": "2026-12-31T16:05:32.565034+00:00",
     "venues": {
       "Kalshi": "captured",
       "Polymarket": "captured"
