@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T15:27:13.366073+00:00",
+  "updated": "2026-12-31T16:27:06.782712+00:00",
   "issues": 0,
   "trades": [
     {
@@ -5619,8 +5619,10 @@
       "gfs": 96.8,
       "ecmwf": 98.0,
       "stress": 21.1,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -6.92139,
+      "payout": 0.0,
+      "checked": "2026-12-31T16:27:02.163689+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-chicago-on-december-31-2026",
@@ -5911,8 +5913,10 @@
       "gfs": 80.6,
       "ecmwf": 60.8,
       "stress": 5.5,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 4.47525,
+      "payout": 10.0,
+      "checked": "2026-12-31T16:27:02.447026+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-toronto-on-december-31-2026",
@@ -6321,8 +6325,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 10.1,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.01084,
+      "payout": 10.0,
+      "checked": "2026-12-31T16:27:02.575369+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-seattle-on-december-31-2026",
@@ -7283,6 +7289,54 @@
       "gfs": 96.8,
       "ecmwf": 84.3,
       "stress": 6.0,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-moscow-on-january-2-2027",
+      "city": "Moscow",
+      "station": "UUWW",
+      "day": "2027-01-02",
+      "kind": "High",
+      "outcome": "0°C",
+      "side": "No",
+      "market": "8153455",
+      "condition": "0x0281f86b415d91d9439b821e027c11a033000b00000000000000000000000600",
+      "token": "1134263493215033109419794808139219408080633675863159101116869803022061929985",
+      "entered": "2026-12-31T16:27:06.764571+00:00",
+      "quote": "2026-12-31T16:27:05.997000+00:00",
+      "shares": 10,
+      "available": 48.4,
+      "price": 0.43,
+      "fee": 0.02451,
+      "cost": 4.32451,
+      "gfs": 74.2,
+      "ecmwf": 64.7,
+      "stress": 11.6,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-dallas-on-january-2-2027",
+      "city": "Dallas",
+      "station": "KDAL",
+      "day": "2027-01-02",
+      "kind": "High",
+      "outcome": "74°F to 75°F",
+      "side": "No",
+      "market": "8154997",
+      "condition": "0x029e01d243733e932a5f753cfefe7703ad000b00000000000000000000000500",
+      "token": "1183800103839996744766949041817071576721725962559053452926225612037978850561",
+      "entered": "2026-12-31T16:27:06.782009+00:00",
+      "quote": "2026-12-31T16:27:06.563000+00:00",
+      "shares": 10,
+      "available": 79.0,
+      "price": 0.51,
+      "fee": 0.02499,
+      "cost": 5.12499,
+      "gfs": 100.0,
+      "ecmwf": 72.5,
+      "stress": 7.6,
       "status": "Open",
       "pnl": null
     }
