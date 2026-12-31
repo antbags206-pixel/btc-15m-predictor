@@ -1,7 +1,7 @@
 {
   "version": "weather-v1-d1-50-69",
   "started": "2026-12-31T00:19:34.481181+00:00",
-  "updated": "2026-12-31T11:25:05.629928+00:00",
+  "updated": "2026-12-31T12:22:24.763022+00:00",
   "issues": 0,
   "snapshots": {
     "KLGA|Low|2026-12-31": {
@@ -9740,6 +9740,37 @@
         "pnl": null,
         "cohort": "price_only",
         "snapshot": "2026-12-31T11:25:04.892260+00:00",
+        "bias_c": [
+          0,
+          0
+        ],
+        "prior_days": 0
+      },
+      {
+        "event": "https://polymarket.com/event/highest-temperature-in-busan-on-january-1-2027",
+        "city": "Busan",
+        "station": "RKPK",
+        "day": "2027-01-01",
+        "kind": "High",
+        "outcome": "5°C",
+        "side": "No",
+        "market": "8134923",
+        "condition": "0x0242c75cf9ba8beb5186a8cd68b6271af0000b00000000000000000000000700",
+        "token": "1022613557579512271443953993056457772649842702979562773392331374148544628481",
+        "entered": "2026-12-31T12:22:24.758672+00:00",
+        "quote": "2026-12-31T12:22:14.073000+00:00",
+        "shares": 10,
+        "available": 159.99,
+        "price": 0.66,
+        "fee": 0.02244,
+        "cost": 6.62244,
+        "gfs": 100.0,
+        "ecmwf": 100.0,
+        "stress": 17.597,
+        "status": "Open",
+        "pnl": null,
+        "cohort": "price_only",
+        "snapshot": "2026-12-31T00:19:34.390138+00:00",
         "bias_c": [
           0,
           0
