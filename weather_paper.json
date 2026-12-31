@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-31T21:15:33.421789+00:00",
-  "issues": 1,
+  "updated": "2026-12-31T22:16:11.178424+00:00",
+  "issues": 0,
   "trades": [
     {
       "event": "https://polymarket.com/event/highest-temperature-in-beijing-on-december-26-2026",
@@ -5899,8 +5899,10 @@
       "gfs": 83.9,
       "ecmwf": 86.3,
       "stress": 5.3,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 3.27789,
+      "payout": 10.0,
+      "checked": "2026-12-31T22:16:04.840853+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-tokyo-on-december-31-2026",
