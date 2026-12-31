@@ -100,3 +100,25 @@ class TestV3(unittest.TestCase):
         self.assertEqual(result[1]["Net $"],-7)
         self.assertEqual(result[1]["Max drawdown $"],8.5)
         self.assertEqual(result[1]["Loss streak"],1)
+
+
+class BenchmarkTest(unittest.TestCase):
+    def test_recheck(self):
+        from v3 import benchmark, benchmark_score
+        r = dict(platform="Kalshi", window_start_utc="w", checkpoint=13,
+                 features=dict(normalized_lead=-1, candle_age_min=0), cb_direction="DOWN",
+                 costs={"DOWN":dict(ask=.68, unit_cost=.7, shares=10)},
+                 market_probability=.3, status="completed", official_outcome="DOWN")
+        old = dict(r, checkpoint=10, features=dict(normalized_lead=-.5, candle_age_min=0))
+        for other in [dict(old, platform="Other"), dict(old, window_start_utc="x"),
+                      dict(old, checkpoint=13), dict(old, features=dict(normalized_lead=-2, candle_age_min=0)),
+                      dict(old, cb_direction="UP", features=dict(normalized_lead=.5, candle_age_min=0))]:
+            self.assertFalse(benchmark(r,[other])["watch"])
+        r["benchmark"] = benchmark(r,[old])
+        self.assertAlmostEqual(r["benchmark"]["strength"], .841345, places=5)
+        score = benchmark_score([r,dict(r,status="pending")])
+        self.assertEqual(score[0],1)
+        self.assertEqual(score[3:],(1,3))
+        self.assertAlmostEqual(score[2],.09)
+        self.assertIsNone(benchmark(dict(r,features=None),[]))
+        self.assertIsNone(benchmark(dict(r,costs={}),[old])["edge"])

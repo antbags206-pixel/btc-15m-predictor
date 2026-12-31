@@ -148,3 +148,53 @@ def trials(rows):
                        "ROI":f"{net/cost:.1%}" if cost else "—", "Fees $":round(fees,2),
                        "Max drawdown $":round(draw,2), "Loss streak":streak})
     return result
+
+
+def lead_probability(row):
+    f = row.get("features") or {}
+    z = f.get("normalized_lead")
+    if f.get("candle_age_min") != 0 or z is None or not math.isfinite(z) or z == 0:
+        return None
+    if row.get("cb_direction") != ("UP" if z > 0 else "DOWN"):
+        return None
+    # Driftless Gaussian proxy. Bound the tails to avoid displaying certainty.
+    return min(.99, max(.01, .5 * math.erfc(-z / math.sqrt(2))))
+
+
+def benchmark(row, rows):
+    p = lead_probability(row)
+    if p is None:
+        return None
+    side = row["cb_direction"]
+    prior = max((r for r in rows if r["platform"] == row["platform"]
+                 and r["window_start_utc"] == row["window_start_utc"]
+                 and r["checkpoint"] < row["checkpoint"] and lead_probability(r) is not None),
+                key=lambda r: r["checkpoint"], default=None)
+    strength = p if side == "UP" else 1-p
+    change = None
+    if prior:
+        old = lead_probability(prior)
+        change = round((p-old) if side == "UP" else (old-p), 10)
+    cost = (row.get("costs") or {}).get(side) or {}
+    edge = None
+    if cost.get("shares") == 10 and 0 < cost.get("ask", 0) <= cost.get("unit_cost", 0) < 1:
+        edge = round(strength-cost["unit_cost"], 10)
+    return dict(up=p, side=side, strength=strength, change=change, edge=edge,
+                prior_checkpoint=prior["checkpoint"] if prior else None,
+                watch=bool(prior and prior["cb_direction"] == side and change >= 0
+                           and edge is not None and edge >= .05))
+
+
+def benchmark_score(rows):
+    matched = [r for r in rows if r.get("benchmark") and r["status"] == "completed"
+               and r.get("official_outcome") in ("UP", "DOWN")
+               and 0 < (r.get("market_probability") or 0) < 1]
+    if not matched:
+        return None
+    def brier(fn):
+        return statistics.mean((fn(r)-(r["official_outcome"] == "UP"))**2 for r in matched)
+    watches = [r for r in matched if r["benchmark"]["watch"]]
+    net = sum(10*((r["official_outcome"] == r["cb_direction"])
+                  - r["costs"][r["cb_direction"]]["unit_cost"]) for r in watches)
+    return (len(matched), brier(lambda r:r["benchmark"]["up"]),
+            brier(lambda r:r["market_probability"]), len(watches), round(net, 2))
