@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T10:27:38.793138+00:00",
+  "updated": "2026-12-31T11:25:05.308924+00:00",
   "issues": 0,
   "trades": [
     {
@@ -7085,6 +7085,30 @@
       "gfs": 64.5,
       "ecmwf": 90.2,
       "stress": 5.3,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-busan-on-january-2-2027",
+      "city": "Busan",
+      "station": "RKPK",
+      "day": "2027-01-02",
+      "kind": "High",
+      "outcome": "4°C",
+      "side": "No",
+      "market": "8153476",
+      "condition": "0x028165f58397f637e740a3dd3e39921eb7000b00000000000000000000000500",
+      "token": "1133252663949327317401819255222048583956390612576097214614979084470334784769",
+      "entered": "2026-12-31T11:25:05.308019+00:00",
+      "quote": "2026-12-31T11:25:02.493000+00:00",
+      "shares": 10,
+      "available": 202.0,
+      "price": 0.51,
+      "fee": 0.02499,
+      "cost": 5.12499,
+      "gfs": 61.3,
+      "ecmwf": 56.9,
+      "stress": 5.6,
       "status": "Open",
       "pnl": null
     }
