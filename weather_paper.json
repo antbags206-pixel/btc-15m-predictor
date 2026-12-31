@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T23:14:04.256945+00:00",
+  "updated": "2026-12-31T00:10:46.177416+00:00",
   "issues": 0,
   "trades": [
     {
@@ -4209,8 +4209,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 7.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.89181,
+      "payout": 10.0,
+      "checked": "2026-12-31T00:10:42.150146+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-wellington-on-december-30-2026",
@@ -4619,8 +4621,10 @@
       "gfs": 61.3,
       "ecmwf": 98.0,
       "stress": 5.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.62304,
+      "payout": 0.0,
+      "checked": "2026-12-31T00:10:42.152136+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-panama-city-on-december-29-2026",
@@ -4821,8 +4825,10 @@
       "gfs": 71.0,
       "ecmwf": 84.3,
       "stress": 7.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -5.42484,
+      "payout": 0.0,
+      "checked": "2026-12-31T00:10:42.265219+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-milan-on-december-29-2026",
@@ -6643,6 +6649,30 @@
       "gfs": 64.5,
       "ecmwf": 72.5,
       "stress": 5.3,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-sao-paulo-on-january-1-2027",
+      "city": "Sao Paulo",
+      "station": "SBGR",
+      "day": "2027-01-01",
+      "kind": "High",
+      "outcome": "31°C",
+      "side": "No",
+      "market": "8137637",
+      "condition": "0x0279d607d31960f19c6538aa31d0dcdb88000b00000000000000000000000800",
+      "token": "1119891376673890859548611889604712802670330751904922727297409668999028934657",
+      "entered": "2026-12-31T00:10:46.145442+00:00",
+      "quote": "2026-12-31T00:10:42.189000+00:00",
+      "shares": 10,
+      "available": 303.8,
+      "price": 0.72,
+      "fee": 0.02016,
+      "cost": 7.22016,
+      "gfs": 96.8,
+      "ecmwf": 90.2,
+      "stress": 10.2,
       "status": "Open",
       "pnl": null
     }
