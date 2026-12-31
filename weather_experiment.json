@@ -1,0 +1,21 @@
+{
+  "version": "weather-v1-d1-50-69",
+  "started": null,
+  "updated": null,
+  "issues": 0,
+  "snapshots": {},
+  "trades": {
+    "price_only": [],
+    "calibrated": []
+  },
+  "seen": {
+    "price_only": {
+      "compared": [],
+      "eligible": []
+    },
+    "calibrated": {
+      "compared": [],
+      "eligible": []
+    }
+  }
+}

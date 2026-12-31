@@ -82,6 +82,7 @@ def inspect_market(picks):
 def render_weather():
     st.subheader("Weather markets")
     weather_results.render()
+    weather_results.render_experiment()
     st.caption("Polymarket · Research only · Refreshes every 5 minutes while open")
     try:
         with st.spinner("Reading active weather markets…"):

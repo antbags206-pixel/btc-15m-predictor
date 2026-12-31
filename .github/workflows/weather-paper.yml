@@ -8,6 +8,8 @@ on:
     paths:
       - weather_paper.py
       - weather_scan.py
+      - weather_experiment.py
+      - test_weather_experiment.py
       - .github/workflows/weather-paper.yml
 permissions:
   contents: write
@@ -28,10 +30,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install requests
-      - run: python -m unittest test_weather_scan test_weather_paper
+      - run: python -m unittest test_weather_scan test_weather_paper test_weather_experiment
       - name: Simulate entries and check settlements
         id: paper
-        run: python weather_paper.py
+        run: python weather_experiment.py
       - name: Save only weather results
         if: always() && (steps.paper.outcome == 'success' || steps.paper.outcome == 'failure')
         shell: bash
@@ -39,7 +41,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add weather_paper.json
+          git add weather_paper.json weather_experiment.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Record weather paper results"
           for attempt in 1 2 3; do
