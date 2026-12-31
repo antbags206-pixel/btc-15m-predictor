@@ -669,5 +669,16 @@
       "Kalshi": "Quote or capture unavailable: Active Kalshi window unavailable",
       "Polymarket": "captured"
     }
+  },
+  {
+    "checkpoint_utc": "2026-12-31T09:35:00+00:00",
+    "minute": 5,
+    "attempts": 13,
+    "started_utc": "2026-12-31T09:35:05.920190+00:00",
+    "finished_utc": "2026-12-31T09:35:57.000197+00:00",
+    "venues": {
+      "Kalshi": "Quote or capture unavailable: Active Kalshi window unavailable",
+      "Polymarket": "captured"
+    }
   }
 ]
