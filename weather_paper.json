@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T00:19:34.476145+00:00",
+  "updated": "2026-12-31T01:41:34.507426+00:00",
   "issues": 0,
   "trades": [
     {
@@ -6673,6 +6673,30 @@
       "gfs": 96.8,
       "ecmwf": 90.2,
       "stress": 10.2,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-lucknow-on-january-1-2027",
+      "city": "Lucknow",
+      "station": "VILK",
+      "day": "2027-01-01",
+      "kind": "High",
+      "outcome": "18°C",
+      "side": "No",
+      "market": "8134630",
+      "condition": "0x02d9da831a60845c1c4530ba8a831f8af0000b00000000000000000000000300",
+      "token": "1289539625457880302672280518537221472886866310234162083667679544203295064833",
+      "entered": "2026-12-31T01:41:34.506670+00:00",
+      "quote": "2026-12-31T01:41:33.481000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.942,
+      "fee": 0.00546,
+      "cost": 9.42546,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 5.7,
       "status": "Open",
       "pnl": null
     }

@@ -1,7 +1,7 @@
 {
   "version": "weather-v1-d1-50-69",
   "started": "2026-12-31T00:19:34.481181+00:00",
-  "updated": "2026-12-31T00:19:34.759341+00:00",
+  "updated": "2026-12-31T01:41:34.947989+00:00",
   "issues": 0,
   "snapshots": {
     "KLGA|Low|2026-12-31": {
@@ -7021,6 +7021,99 @@
           0
         ],
         "prior_days": 0
+      },
+      {
+        "event": "https://polymarket.com/event/highest-temperature-in-seattle-on-december-31-2026",
+        "city": "Seattle",
+        "station": "KSEA",
+        "day": "2026-12-31",
+        "kind": "High",
+        "outcome": "48°F to 49°F",
+        "side": "No",
+        "market": "8110059",
+        "condition": "0x028ce42950166ec77e833242e391472b1b000b00000000000000000000000600",
+        "token": "1153558998194599808588109198719394781823801737788271404678312408961278543361",
+        "entered": "2026-12-31T01:41:34.922146+00:00",
+        "quote": "2026-12-31T01:41:16.899000+00:00",
+        "shares": 10,
+        "available": 25.0,
+        "price": 0.63,
+        "fee": 0.02331,
+        "cost": 6.32331,
+        "gfs": 100.0,
+        "ecmwf": 90.2,
+        "stress": 11.3,
+        "status": "Open",
+        "pnl": null,
+        "cohort": "price_only",
+        "snapshot": "2026-12-31T00:19:34.390138+00:00",
+        "bias_c": [
+          0,
+          0
+        ],
+        "prior_days": 0
+      },
+      {
+        "event": "https://polymarket.com/event/highest-temperature-in-wellington-on-january-1-2027",
+        "city": "Wellington",
+        "station": "NZWN",
+        "day": "2027-01-01",
+        "kind": "High",
+        "outcome": "22°C",
+        "side": "No",
+        "market": "8134618",
+        "condition": "0x02e7272b733e471ceebb1cdc0b526ec999000b00000000000000000000000600",
+        "token": "1313037708652104213081822171152774735667314263038588087210286015332862658049",
+        "entered": "2026-12-31T01:41:34.943039+00:00",
+        "quote": "2026-12-31T01:41:33.327000+00:00",
+        "shares": 10,
+        "available": 120.0,
+        "price": 0.69,
+        "fee": 0.02139,
+        "cost": 6.92139,
+        "gfs": 100.0,
+        "ecmwf": 100.0,
+        "stress": 9.2,
+        "status": "Open",
+        "pnl": null,
+        "cohort": "price_only",
+        "snapshot": "2026-12-31T00:19:34.390138+00:00",
+        "bias_c": [
+          0,
+          0
+        ],
+        "prior_days": 0
+      },
+      {
+        "event": "https://polymarket.com/event/highest-temperature-in-guangzhou-on-january-1-2027",
+        "city": "Guangzhou",
+        "station": "ZGGG",
+        "day": "2027-01-01",
+        "kind": "High",
+        "outcome": "18°C",
+        "side": "No",
+        "market": "8134988",
+        "condition": "0x02a2dc5650af227f94e501ccf8cafc309a000b00000000000000000000000600",
+        "token": "1192375632909367931731087360019450512864303454211225700706757167886660273665",
+        "entered": "2026-12-31T01:41:34.913215+00:00",
+        "quote": "2026-12-31T01:41:34.581000+00:00",
+        "shares": 10,
+        "available": 230.0,
+        "price": 0.69,
+        "fee": 0.02139,
+        "cost": 6.92139,
+        "gfs": 100.0,
+        "ecmwf": 100.0,
+        "stress": 9.2,
+        "status": "Open",
+        "pnl": null,
+        "cohort": "price_only",
+        "snapshot": "2026-12-31T00:19:34.390138+00:00",
+        "bias_c": [
+          0,
+          0
+        ],
+        "prior_days": 0
       }
     ],
     "calibrated": []
@@ -7082,7 +7175,9 @@
         "https://polymarket.com/event/lowest-temperature-in-helsinki-on-january-1-2027",
         "https://polymarket.com/event/lowest-temperature-in-london-on-january-1-2027",
         "https://polymarket.com/event/lowest-temperature-in-los-angeles-on-december-31-2026",
+        "https://polymarket.com/event/lowest-temperature-in-mexico-city-on-december-31-2026",
         "https://polymarket.com/event/lowest-temperature-in-miami-on-december-31-2026",
+        "https://polymarket.com/event/lowest-temperature-in-milan-on-january-1-2027",
         "https://polymarket.com/event/lowest-temperature-in-moscow-on-january-1-2027",
         "https://polymarket.com/event/lowest-temperature-in-nyc-on-december-31-2026",
         "https://polymarket.com/event/lowest-temperature-in-sao-paulo-on-december-31-2026",
@@ -7095,9 +7190,13 @@
       "eligible": [
         "https://polymarket.com/event/highest-temperature-in-atlanta-on-december-31-2026",
         "https://polymarket.com/event/highest-temperature-in-beijing-on-january-1-2027",
+        "https://polymarket.com/event/highest-temperature-in-busan-on-january-1-2027",
+        "https://polymarket.com/event/highest-temperature-in-guangzhou-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-houston-on-december-31-2026",
         "https://polymarket.com/event/highest-temperature-in-manila-on-january-1-2027",
-        "https://polymarket.com/event/highest-temperature-in-paris-on-january-1-2027"
+        "https://polymarket.com/event/highest-temperature-in-paris-on-january-1-2027",
+        "https://polymarket.com/event/highest-temperature-in-seattle-on-december-31-2026",
+        "https://polymarket.com/event/highest-temperature-in-wellington-on-january-1-2027"
       ]
     },
     "calibrated": {
