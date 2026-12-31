@@ -353,7 +353,7 @@ def main():
             )
 
 
-bitcoin, indicator_v2, weather, lab = st.tabs(["₿ Bitcoin", "BTC V2", "Weather", "Strategy Lab"], key="dashboard", on_change="rerun")
+bitcoin, indicator_v2, live_tape, weather, lab = st.tabs(["₿ Bitcoin", "BTC V2", "Live tape", "Weather", "Strategy Lab"], key="dashboard", on_change="rerun")
 if bitcoin.open:
     with bitcoin:
         main()
@@ -361,6 +361,10 @@ if indicator_v2.open:
     with indicator_v2:
         from v2_ui import render_v2
         render_v2()
+if live_tape.open:
+    with live_tape:
+        from live_tape_ui import render_live_tape
+        render_live_tape()
 if weather.open:
     with weather:
         from weather_tab import render_weather
