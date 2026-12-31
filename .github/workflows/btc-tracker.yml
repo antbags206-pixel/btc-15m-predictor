@@ -218,6 +218,8 @@ jobs:
             git add predictions.csv
             if [ -f lab_paper.json ]; then git add lab_paper.json; fi
             if [ -f lab_health.json ]; then git add lab_health.json; fi
+            if [ -d v2_history ]; then git add v2_history/; fi
+            if [ -f v2_models.json ]; then git add v2_models.json; fi
             if [ -f exchange_snapshots.csv ]; then git add exchange_snapshots.csv; fi
             if [ -f quarter_hour_research.csv ]; then git add quarter_hour_research.csv; fi
             if [ -f platform_settlement_research.csv ]; then git add platform_settlement_research.csv; fi
@@ -256,9 +258,13 @@ jobs:
           slot=$first_slot
           while (( slot < first_slot + PASSES )); do
             git pull --ff-only origin main
+            # V2 fixed :05/:10 elapsed checkpoints run alongside (not after) the
+            # existing Lab collection, with a hard timeout and separate files.
+            timeout 35 python v2_tracker.py capture & v2_pid=$!
             # Capture at the beginning of the slot, before slow settlement/API work.
             # Retry only within the real capture minute; preserve the exact closed-bar cutoff.
             timeout 75 python lab_paper.py capture || echo "::warning::Paper lab capture failed"
+            wait "$v2_pid" || echo "::warning::V2 capture failed"
             save_history
             python "$RUNNER_TEMP/tracker.py"
             research exchange_collector
@@ -266,6 +272,28 @@ jobs:
             research platform_settlement_collector platform_settlement
             timeout 45 python lab_paper.py settle || echo "::warning::Paper lab settlement failed"
             save_history
+            # If this was the :10 elapsed pass, use idle time before the next
+            # 5-minute pass to sample the :13 elapsed (2m remaining) checkpoint.
+            # Skip rather than backfill when delayed; never cross into next slot.
+            if (( PASSES > 1 && slot % 3 == 2 )); then
+              extra=$(( slot * 300 + 180 ))
+              now=$(date +%s)
+              if (( now < extra + 25 )); then
+                if (( now < extra + 5 )); then sleep "$(( extra + 5 - now ))"; fi
+                timeout 35 python v2_tracker.py capture || echo "::warning::V2 2m capture failed"
+                save_history
+              else
+                echo "::warning::V2 2m checkpoint missed; never backfilled"
+              fi
+            fi
+            # Settlement has lower priority than new live observations.
+            # Leave a budget for the next existing five-minute pass.
+            now=$(date +%s)
+            next_slot=$(( slot * 300 + 300 ))
+            if (( next_slot - now > 40 )); then
+              timeout 28 python v2_tracker.py settle || echo "::warning::V2 settlement skipped"
+              save_history
+            fi
 
             now=$(date +%s)
             slot=$(( now / 300 + 1 ))
