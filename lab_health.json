@@ -119,5 +119,16 @@
       "Kalshi": "captured",
       "Polymarket": "captured"
     }
+  },
+  {
+    "checkpoint_utc": "2026-12-31T02:35:00+00:00",
+    "minute": 5,
+    "attempts": 1,
+    "started_utc": "2026-12-31T02:35:06.190571+00:00",
+    "finished_utc": "2026-12-31T02:35:06.522223+00:00",
+    "venues": {
+      "Kalshi": "captured",
+      "Polymarket": "captured"
+    }
   }
 ]
