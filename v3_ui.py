@@ -15,92 +15,139 @@ def pacific(t):
     return t.astimezone(ZoneInfo("America/Los_Angeles")).strftime("%b %d · %I:%M:%S %p %Z")
 
 
+from concurrent.futures import ThreadPoolExecutor
+from v2_data import coinbase_book, kraken_book, venue_snapshot, coinbase_trades
+from research_signal import get_json
+from v3 import trials
+
+
+@st.cache_data(ttl=6, show_spinner=False)
+def ticker(venue, window):
+    jobs = {"cb":coinbase_book, "kr":kraken_book, "flow":coinbase_trades,
+            "venue":lambda get,clock:venue_snapshot(venue,window,get,clock)}
+    result = {}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pending = {k:pool.submit(fn,get_json,now) for k,fn in jobs.items()}
+        for k,job in pending.items():
+            try:
+                result[k] = job.result()
+            except Exception:
+                continue
+    return result
+
+
+def display_tick(data, stamp, window, venue):
+    if floor_window(stamp) != window:
+        st.info("Window changed · refreshing")
+        return
+    def recent(t):
+        return t and 0 <= (stamp-dt(t)).total_seconds() < 20
+    def book(k):
+        b = data.get(k,{})
+        if recent(b.get("received")) and (not b.get("exchange_time") or recent(b["exchange_time"])):
+            return b["mid"]
+    cb, kr = book("cb"), book("kr")
+    snap = data.get("venue",{})
+    ref = snap.get("reference") if recent(snap.get("observed")) else None
+    secs = int((window+timedelta(minutes=15)-stamp).total_seconds())
+    st.caption(f"{venue} · BTC 15 MIN  /  {secs//60:02}:{secs%60:02} left  /  {pacific(stamp)}")
+    spot = cb or kr
+    if not spot or not ref:
+        st.info("Waiting for a fresh market reference or exchange price")
+        if spot:
+            st.write(f"BTC proxy ${spot:,.2f}")
+        return
+    delta = spot-ref
+    side = "UP" if delta>0 else "DOWN" if delta<0 else "TIED"
+    color = {"UP":"green","DOWN":"red","TIED":"gray"}[side]
+    st.markdown(f"## :{color}[{side}]  ·  ${abs(delta):,.2f} " + ("above" if delta>0 else "below" if delta<0 else "at target"))
+    st.markdown(f"**${spot:,.2f}** {'Coinbase' if cb else 'Kraken'}  ·  Beat **${ref:,.2f}**")
+    quote = snap["quotes"].get(side)
+    ask = "Ask unavailable"
+    if quote and recent(quote["received"]) and (not quote.get("exchange_time") or recent(quote["exchange_time"])):
+        ask = f"{side} ask {quote['ask']*100:.1f}¢"
+    agree = "One feed" if not cb or not kr else "Feeds agree" if (cb-ref)*(kr-ref)>0 else "Feeds split or tied"
+    flow = data.get("flow",{})
+    pressure = "Flow unavailable"
+    if recent(flow.get("last")):
+        pressure = f"Buy pressure {flow['pressure']:+.0%}"
+    st.caption(f"{ask} · {agree} · {pressure}")
+    st.caption("Leader by exchange midpoint · Simple forecast assumes this side holds. No model confidence implied.")
+
+
 @st.fragment(run_every="10s")
 def render_v3():
-    st.subheader("BTC V3 · Selective entries")
-    st.caption("Paper only · 10 contracts held to official settlement · No orders sent")
-    venue = st.radio("Venue", VENUES, horizontal=True, key="v3venue")
+    venue = st.radio("Venue", VENUES, horizontal=True, key="v3venue", label_visibility="collapsed")
+    start = now()
+    window = floor_window(start)
+    with st.container(border=True):
+        display_tick(ticker(venue,window),now(),window,venue)
     try:
         rows, models = load_rows(), load_models()
     except (ValueError, KeyError, OSError, TypeError):
-        st.warning("SKIP · History or model unavailable")
+        st.warning("Paper decisions paused · History unavailable")
         return
     current = now()
     window = floor_window(current)
     minute = current.minute % 15
-    recent = [r for r in rows if r["window_start_utc"] == window.isoformat()]
-    live = next((r for r in recent if r["platform"] == venue and r["checkpoint"] == minute and r.get("v3")), None)
+    history = sorted([r for r in rows if r["platform"]==venue and r.get("v3")],
+                     key=lambda r:r["observed_utc"])
+    live = history[-1] if history and fresh(history[-1], current) else None
     preview = False
-    if not live and minute in (10, 13) and current.second < 25:
+    if not live and minute in (10,13) and current.second<25:
+        prior = [r for r in rows if r["window_start_utc"]==window.isoformat() and r["checkpoint"]<minute]
         try:
-            samples = live_preview(window.isoformat(), minute, models,
-                                   [r for r in recent if r["checkpoint"] < minute])
-            live = next((r for r in samples if r["platform"] == venue and r.get("v3")), None)
+            live = next((r for r in live_preview(window.isoformat(),minute,models,prior)
+                         if r["platform"]==venue and r.get("v3")),None)
             preview = True
         except Exception:
-            st.caption("Preview unavailable. Saved results are unaffected.")
+            st.caption("Live preview unavailable")
     stamp = now()
-    upcoming = next(window+timedelta(minutes=i) for i in (10,13,25,28,40)
-                    if window+timedelta(minutes=i) > stamp)
-    with st.container(border=True):
-        st.caption(f"{venue} · Checked {pacific(stamp)}")
-        if fresh(live, stamp):
-            v = live["v3"]
-            if v["entry"]:
-                st.success(f'{v["side"]} · PAPER ENTRY · {live["minutes_remaining"]} min checkpoint')
-            else:
-                st.info("SKIP · " + " · ".join(v["reasons"]))
-            a,b,c = st.columns(3)
-            a.metric("Leader", v["side"])
-            b.metric("Ask", f'{live["quotes"][v["side"]]["ask"]*100:.1f}¢')
-            c.metric("Net edge", f'{v["edge"]*100:+.1f}¢' if "edge" in v else "—")
-            st.caption(" · ".join([f'Coinbase {live["cb_direction"]}', f'Kraken {live["kr_direction"]}',
-                        f'Lead {v["strength"]:.1f}σ',
-                        f'Leader estimate {v["confidence"]:.1%}' if "confidence" in v else "No validated estimate",
-                        f'All-in {v["unit"]*100:.1f}¢' if "unit" in v else "Unpriced"]))
-            st.caption(("Unsaved preview" if preview else "Recorded") + " · " + pacific(dt(live["observed_utc"])) +
-                       " · Valid for at most 20 seconds from quote receipt")
+    upcoming = next(window+timedelta(minutes=i) for i in (10,13,25,28,40) if window+timedelta(minutes=i)>stamp)
+    st.markdown("**Paper decisions** · 5 and 2 min left")
+    if fresh(live,stamp):
+        v = live["v3"]
+        if v["entry"]:
+            st.success(f"Paper entry · {v['side']} · Net edge {v['edge']*100:.1f}¢")
         else:
-            st.info("SKIP · No fresh checkpoint quote")
-        st.caption("Next checkpoint " + pacific(upcoming) + " · Live panel watches both horizons")
-    left = st.radio("Review results by minutes remaining", (5,2), horizontal=True, key="v3left")
-    checkpoint = 15-left
-    subset = [r for r in rows if r["platform"] == venue and r["checkpoint"] == checkpoint]
-    model = models.get(key(venue, checkpoint))
-    if not model:
-        n = sum(eligible(r) for r in subset)
-        st.caption(f"Model warmup · {n}/{MIN_WINDOWS} eligible V2 windows · Filters tracked without entries")
-        st.progress(min(n/MIN_WINDOWS, 1.0))
-    elif not model["enabled"]:
-        st.warning("Model disabled · " + model["reason"])
+            st.info("SKIP · " + " · ".join(v["reasons"]))
+        st.caption(("Preview only" if preview else "Saved") + " · " + pacific(dt(live["observed_utc"])))
     else:
-        st.caption("Frozen V2 probability model · Forward V3 filters")
-    history = sorted((r for r in subset if r.get("v3",{}).get("version")==1),key=lambda r:r["observed_utc"])
-    settled = [r for r in history if r["status"]=="completed" and r.get("official_outcome") in ("UP","DOWN")]
-    entries = [r for r in settled if r["v3"]["entry"]]
-    n = len({r["window_start_utc"] for r in entries})
-    st.markdown(f"**{venue} · {left} min left**")
-    st.caption(f"{len(history)} saved checkpoints · {len(settled)} settled · {n} distinct settled paper windows")
-    st.progress(min(1., n/300))
-    st.caption("Research goal · 300 distinct entries over multiple weeks per test. No automatic switch to real money.")
-    summary = report(history)
-    st.dataframe(summary[:3], hide_index=True)
-    st.caption("Filters only excludes the model gate. Results include estimated fees and slippage. Groups overlap and should never be added.")
-    with st.expander("Entry prices and reversal warnings"):
-        st.caption("All eligible priced leaders, including skips. Warnings flag conflicting signals or a weakening lead when a prior observation exists.")
-        if summary[3:]:
-            st.dataframe(summary[3:], hide_index=True)
-        else:
-            st.write("Waiting for priced settlements.")
-    with st.expander("Rules and recent decisions", expanded=True):
-        st.write("Follow the leader at 5 or 2 minutes left. Require a closed lead of at least 2× recent one-minute volatility, a supportive 20-minute average, five-minute momentum, matching exchange direction, both books and trade flow. Skip observed flips or shrinking leads.")
-        st.write("Maximum ask 86¢ · Minimum model confidence 70% · Minimum edge 5¢ after costs. Previews never count toward the ledger.")
-        if not history:
-            st.caption("Waiting for the first scheduled V3 capture.")
-        else:
-            st.dataframe([{"Pacific":pacific(dt(r["observed_utc"])),
-                           "Decision":v["side"] if v["entry"] else "SKIP",
-                           "Reason":" · ".join(v["reasons"]) or "Passed",
-                           "Ask":v.get("ask"),"Cost":v.get("unit"),"Edge":v.get("edge"),
-                           "Result":r.get("official_outcome") or r["status"]}
-                          for r in history[-20:][::-1] for v in [r["v3"]]],hide_index=True)
+        st.caption("Waiting for next check · " + pacific(upcoming))
+    if history:
+        latest = history[-1]
+        v = latest["v3"]
+        st.write("Last saved · " + (v["side"] if v["entry"] else "SKIP") + " · " + pacific(dt(latest["observed_utc"])))
+        st.caption(" · ".join(v["reasons"]) or "Passed all checks")
+    left = st.radio("History · time left", (5,2),format_func=lambda x:f"{x} min",horizontal=True,key="v3left")
+    minute = 15-left
+    subset = [r for r in rows if r["platform"]==venue and r["checkpoint"]==minute]
+    settled = [r for r in subset if r["status"]=="completed" and r.get("official_outcome") in ("UP","DOWN")
+               and r.get("cb_direction") in ("UP","DOWN")]
+    if settled:
+        hits = sum(r["cb_direction"]==r["official_outcome"] for r in settled)
+        st.write(f"Historical leader · **{hits/len(settled):.1%}** correct ({hits}/{len(settled)})")
+        st.caption("All settled Coinbase leads at this checkpoint. Historical frequency only.")
+    model = models.get(key(venue,minute))
+    n = sum(eligible(r) for r in subset)
+    if not model:
+        st.progress(min(n/MIN_WINDOWS,1.),text=f"Model warmup · {n}/{MIN_WINDOWS} eligible windows")
+    elif not model["enabled"]:
+        st.warning(model["reason"])
+    else:
+        st.caption("Validated model · Paper only")
+    saved = [r for r in history if r["checkpoint"]==minute]
+    with st.expander("Recent decisions"):
+        count = len({r["window_start_utc"] for r in saved if r["v3"]["entry"] and r["status"]=="completed"})
+        st.caption(f"{count} of 300 distinct settled strict paper windows · Research goal")
+        for r in saved[-10:][::-1]:
+            v = r["v3"]
+            st.write(f"{pacific(dt(r['observed_utc']))} · Leader {v.get('side','—')} · {r.get('official_outcome') or r['status']}")
+            st.caption("SKIP · "+" · ".join(v["reasons"]) if not v["entry"] else "Paper "+v["side"])
+    with st.expander("Forward tests · both horizons"):
+        st.caption("New V3.1 observations only. A and B combine both checkpoints. C and D follow priced leaders. Each simulation holds 10 contracts to settlement. Fees and slippage included. Overlapping results cannot be added.")
+        st.dataframe(trials(history),hide_index=True)
+        st.caption("B requires exchange agreement, no observed flip, ask ≤86¢ and 4/6 points. Trend counts twice, momentum, flow and both books once each. Lead cutoffs use one-minute volatility. B/C/D are comparisons only.")
+    with st.expander("Price ranges and reversal warnings"):
+        st.dataframe(report(saved),hide_index=True)
+        st.caption("V3 history at the selected horizon. Strict entries require a validated model, 70% confidence, 5¢ net edge and all filters. No real orders.")

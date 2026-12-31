@@ -203,10 +203,7 @@ class V2Tests(unittest.TestCase):
         st=MagicMock()
         st.fragment.side_effect=lambda *a,**k:lambda fn:fn
         st.cache_data.side_effect=lambda *a,**k:lambda fn:fn
-        tabs=[MagicMock() for _ in range(6)]
-        for item in tabs: item.open=False
-        tabs[1].open=True
-        st.tabs.return_value=tabs
+        st.selectbox.return_value="BTC V2"
         st.radio.side_effect=["Kalshi",10]
         st.columns.side_effect=lambda n:tuple(MagicMock() for _ in range(n))
         rows=[]
@@ -215,7 +212,7 @@ class V2Tests(unittest.TestCase):
             sys.modules.pop("v2_ui",None)
             try: runpy.run_path("app.py",run_name="__main__")
             finally: sys.modules.pop("v2_ui",None)
-        self.assertIn("BTC V2",st.tabs.call_args.args[0])
+        self.assertIn("BTC V2",st.selectbox.call_args.args[1])
         self.assertTrue(any("Warmup" in str(c) for c in st.info.call_args_list))
         self.assertTrue(any("Market UP ask proxy" in str(c) for c in st.columns.return_value.metric.call_args_list)
                         or st.columns.call_count>0)

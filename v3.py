@@ -65,6 +65,13 @@ def assess(row, raw, checkpoint, previous):
         if edge < .05:
             reasons.append("Net edge below 5¢")
     out["entry"] = not reasons
+    # Freeze comparison arms before settlement. These never authorize an entry.
+    score = (2 * int(trend > 0) + int(sign*f["momentum5"] > 0)
+             + int(sign*f["trade_pressure"] > 0) + int(sign*f["cb_depth"] > 0)
+             + int(sign*f["kr_depth"] > 0))
+    out["trial31"] = dict(score=score, relaxed=(score >= 4 and row["kr_direction"] == side
+                           and "Lead flipped" not in warnings and cost["ask"] <= .86),
+                           fee=cost.get("fee_total", 0))
     return out
 
 
@@ -106,3 +113,38 @@ def report(rows):
                      "Net":f"${net:+.2f}" if items else "—",
                      "ROI":f"{net/cost:+.1%}" if cost else "—"})
     return data
+
+
+def trials(rows):
+    groups = {name: [] for name in ("A · Strict", "B · 1σ", "B · 1.5σ", "B · 2σ",
+                                    "C · 5m leader", "D · 2m leader")}
+    for r in sorted(rows, key=lambda x:x["target_utc"]):
+        v = r.get("v3", {})
+        trial = v.get("trial31")
+        if not trial or r["status"] != "completed" or r.get("official_outcome") not in ("UP","DOWN"):
+            continue
+        item = ((int(v["side"] == r["official_outcome"])-v["unit"])*v["shares"],
+                v["unit"]*v["shares"], trial["fee"])
+        groups["C · 5m leader" if r["checkpoint"]==10 else "D · 2m leader"].append(item)
+        if v["entry"]:
+            groups["A · Strict"].append(item)
+        for level in (1,1.5,2):
+            if trial["relaxed"] and v["strength"] >= level:
+                groups[f"B · {level}σ"].append(item)
+    result = []
+    for name, items in groups.items():
+        net = cost = fees = peak = draw = losses = streak = wins = 0
+        for pnl, paid, fee in items:
+            net += pnl
+            cost += paid
+            fees += fee
+            peak = max(peak, net)
+            draw = max(draw, peak-net)
+            wins += pnl > 0
+            losses = losses+1 if pnl < 0 else 0
+            streak = max(streak, losses)
+        result.append({"Test":name, "N":len(items), "Net $":round(net,2),
+                       "Win":f"{wins/len(items):.0%}" if items else "—",
+                       "ROI":f"{net/cost:.1%}" if cost else "—", "Fees $":round(fees,2),
+                       "Max drawdown $":round(draw,2), "Loss streak":streak})
+    return result
