@@ -88,3 +88,15 @@ class TestV3(unittest.TestCase):
         self.assertTrue(rows[0]["v3"]["candidate"])
         self.assertTrue(rows[2]["v3"]["prior"])
         self.assertFalse(any(r["v3"]["entry"] for r in rows))
+
+    def test_comparison_arms(self):
+        from v3 import trials
+        self.r["probability"]=None
+        self.r["v3"]=self.call()
+        self.r.update(status="completed",official_outcome="UP",checkpoint=10)
+        other=dict(self.r,checkpoint=13,official_outcome="DOWN")
+        result=trials([self.r,other])
+        self.assertEqual([r["N"] for r in result],[0,2,2,2,1,1])
+        self.assertEqual(result[1]["Net $"],-7)
+        self.assertEqual(result[1]["Max drawdown $"],8.5)
+        self.assertEqual(result[1]["Loss streak"],1)

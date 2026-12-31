@@ -353,27 +353,31 @@ def main():
             )
 
 
-bitcoin, indicator_v2, indicator_v3, live_tape, weather, lab = st.tabs(["₿ Bitcoin", "BTC V2", "BTC V3", "Live tape", "Weather", "Strategy Lab"], key="dashboard", on_change="rerun")
-if bitcoin.open:
-    with bitcoin:
-        main()
-if indicator_v2.open:
-    with indicator_v2:
-        from v2_ui import render_v2
-        render_v2()
-if indicator_v3.open:
-    with indicator_v3:
-        from v3_ui import render_v3
-        render_v3()
-if live_tape.open:
-    with live_tape:
-        from live_tape_ui import render_live_tape
-        render_live_tape()
-if weather.open:
-    with weather:
-        from weather_tab import render_weather
-        render_weather()
-if lab.open:
-    with lab:
-        from lab_ui import render_lab
-        render_lab()
+st.markdown("""<style>
+.block-container {padding-top:3.7rem;max-width:48rem}
+@media(max-width:600px){
+.block-container {padding-inline:1rem}
+[data-testid="stMetricValue"] {font-size:1.35rem}
+h1,h2,h3 {overflow-wrap:anywhere}
+}
+</style>""",unsafe_allow_html=True)
+page = st.selectbox("Dashboard", ["BTC V3 · Live", "Weather", "Strategy Lab",
+                                 "Live tape", "BTC V2", "Bitcoin · Original"],
+                    label_visibility="collapsed", key="dashboard31")
+if page == "BTC V3 · Live":
+    from v3_ui import render_v3
+    render_v3()
+elif page == "BTC V2":
+    from v2_ui import render_v2
+    render_v2()
+elif page == "Live tape":
+    from live_tape_ui import render_live_tape
+    render_live_tape()
+elif page == "Weather":
+    from weather_tab import render_weather
+    render_weather()
+elif page == "Strategy Lab":
+    from lab_ui import render_lab
+    render_lab()
+else:
+    main()
