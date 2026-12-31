@@ -154,8 +154,8 @@ def checkpoint_coverage(rows, venue, current):
 
 def atomic_write(path,value,lines=False):
     tmp = path.with_suffix('.tmp')
-    data = ('[\\n'+',\\n'.join(json.dumps(r,allow_nan=False) for r in value)+'\\n]\\n'
-            if lines else json.dumps(value,indent=2,allow_nan=False)+'\\n')
+    data = ('[\n'+',\n'.join(json.dumps(r,allow_nan=False) for r in value)+'\n]\n'
+            if lines else json.dumps(value,indent=2,allow_nan=False)+'\n')
     tmp.write_text(data)
     os.replace(tmp,path)
 

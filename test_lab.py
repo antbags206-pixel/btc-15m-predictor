@@ -135,3 +135,13 @@ class TestLab(unittest.TestCase):
         result=capture_checkpoint(self.rows,self.report,clock,wait,lambda *args:self.raw,snap)
         self.assertFalse(self.rows)
         self.assertIn('Outside quote checkpoint',result['venues']['Kalshi'])
+
+    def test_atomic_json_roundtrip(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as directory:
+            for lines in (True, False):
+                path = Path(directory) / 'sample.json'
+                data = [{'sample': 'one'}, {'sample': 'two'}]
+                atomic_write(path, data, lines=lines)
+                self.assertEqual(json.loads(path.read_text()), data)
+                self.assertTrue(path.read_text().endswith(chr(10)))
