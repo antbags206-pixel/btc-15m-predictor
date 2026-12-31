@@ -1,7 +1,7 @@
 {
   "version": "weather-v1-d1-50-69",
   "started": "2026-12-31T00:19:34.481181+00:00",
-  "updated": "2026-12-31T09:28:46.356879+00:00",
+  "updated": "2026-12-31T10:27:39.135641+00:00",
   "issues": 0,
   "snapshots": {
     "KLGA|Low|2026-12-31": {
@@ -9487,6 +9487,37 @@
           0
         ],
         "prior_days": 0
+      },
+      {
+        "event": "https://polymarket.com/event/lowest-temperature-in-miami-on-january-1-2027",
+        "city": "Miami",
+        "station": "KMIA",
+        "day": "2027-01-01",
+        "kind": "Low",
+        "outcome": "58°F to 59°F",
+        "side": "No",
+        "market": "8136576",
+        "condition": "0x02e1b303344535b91857ee77aaa4577989000b00000000000000000000000400",
+        "token": "1303401785722295213228592202347986591626785564397229879907051184133448401921",
+        "entered": "2026-12-31T10:27:39.131077+00:00",
+        "quote": "2026-12-31T10:27:38.832000+00:00",
+        "shares": 10,
+        "available": 235.3,
+        "price": 0.52,
+        "fee": 0.02496,
+        "cost": 5.22496,
+        "gfs": 100.0,
+        "ecmwf": 60.8,
+        "stress": 8.5,
+        "status": "Open",
+        "pnl": null,
+        "cohort": "price_only",
+        "snapshot": "2026-12-31T05:33:30.071717+00:00",
+        "bias_c": [
+          0,
+          0
+        ],
+        "prior_days": 0
       }
     ],
     "calibrated": []
@@ -9599,7 +9630,8 @@
         "https://polymarket.com/event/highest-temperature-in-paris-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-sao-paulo-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-seattle-on-december-31-2026",
-        "https://polymarket.com/event/highest-temperature-in-wellington-on-january-1-2027"
+        "https://polymarket.com/event/highest-temperature-in-wellington-on-january-1-2027",
+        "https://polymarket.com/event/lowest-temperature-in-miami-on-january-1-2027"
       ]
     },
     "calibrated": {
