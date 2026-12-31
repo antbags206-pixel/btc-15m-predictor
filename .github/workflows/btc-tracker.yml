@@ -217,6 +217,7 @@ jobs:
           save_history() (
             git add predictions.csv
             if [ -f lab_paper.json ]; then git add lab_paper.json; fi
+            if [ -f lab_health.json ]; then git add lab_health.json; fi
             if [ -f exchange_snapshots.csv ]; then git add exchange_snapshots.csv; fi
             if [ -f quarter_hour_research.csv ]; then git add quarter_hour_research.csv; fi
             if [ -f platform_settlement_research.csv ]; then git add platform_settlement_research.csv; fi
@@ -255,11 +256,15 @@ jobs:
           slot=$first_slot
           while (( slot < first_slot + PASSES )); do
             git pull --ff-only origin main
+            # Capture at the beginning of the slot, before slow settlement/API work.
+            # Retry only within the real capture minute; preserve the exact closed-bar cutoff.
+            timeout 75 python lab_paper.py capture || echo "::warning::Paper lab capture failed"
+            save_history
             python "$RUNNER_TEMP/tracker.py"
             research exchange_collector
             research quarter_hour_collector
             research platform_settlement_collector platform_settlement
-            timeout 40 python lab_paper.py || echo "::warning::Paper lab skipped"
+            timeout 45 python lab_paper.py settle || echo "::warning::Paper lab settlement failed"
             save_history
 
             now=$(date +%s)
