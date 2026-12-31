@@ -238,7 +238,7 @@ def main():
             "Forecast": [None] * len(past) + [0] + future,
         }, index=pd.RangeIndex(-len(past), len(future) + 1, name="Minutes"))
         st.line_chart(chart, height=230, color=["#39A3ED", "#F59E0B"])
-        st.caption("USD from spot · 0 min is now · Experimental Coinbase forecast")
+        st.caption("USD from spot · 0 min is now · Legacy momentum benchmark only · See BTC V3 for paper decisions")
 
         with st.expander("Market indicators and minute-by-minute forecast"):
             # MARKET INDICATORS
@@ -353,7 +353,7 @@ def main():
             )
 
 
-bitcoin, indicator_v2, live_tape, weather, lab = st.tabs(["₿ Bitcoin", "BTC V2", "Live tape", "Weather", "Strategy Lab"], key="dashboard", on_change="rerun")
+bitcoin, indicator_v2, indicator_v3, live_tape, weather, lab = st.tabs(["₿ Bitcoin", "BTC V2", "BTC V3", "Live tape", "Weather", "Strategy Lab"], key="dashboard", on_change="rerun")
 if bitcoin.open:
     with bitcoin:
         main()
@@ -361,6 +361,10 @@ if indicator_v2.open:
     with indicator_v2:
         from v2_ui import render_v2
         render_v2()
+if indicator_v3.open:
+    with indicator_v3:
+        from v3_ui import render_v3
+        render_v3()
 if live_tape.open:
     with live_tape:
         from live_tape_ui import render_live_tape
