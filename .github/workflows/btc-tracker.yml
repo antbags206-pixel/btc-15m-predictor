@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: btc-prediction-tracker
@@ -16,7 +17,7 @@ concurrency:
 jobs:
   track:
     if: github.ref == 'refs/heads/main'
-    timeout-minutes: 58
+    timeout-minutes: 96
     runs-on: ubuntu-latest
 
     steps:
@@ -208,7 +209,8 @@ jobs:
         shell: bash
         env:
           # Keep manual runs and private-repository runs to a single pass.
-          PASSES: ${{ github.event_name == 'schedule' && github.event.repository.private == false && '11' || '1' }}
+          GH_TOKEN: ${{ github.token }}
+          PASSES: ${{ github.event_name == 'schedule' && github.event.repository.private == false && '18' || '1' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -252,7 +254,20 @@ jobs:
             fi
           }
 
-          # GitHub can delay cron starts. Cover up to 50 minutes per start.
+          # Keep the single writer alive through delayed cron starts. After
+          # 11 slots, hand off only when another scheduled run is waiting.
+          successor_waiting() {
+            local ready
+            if ! ready=$(timeout 10 gh api \
+              "repos/$GITHUB_REPOSITORY/actions/workflows/btc-tracker.yml/runs?branch=main&event=schedule&per_page=20" \
+              --jq "any(.workflow_runs[]; .id > $GITHUB_RUN_ID and (.status == \"pending\" or .status == \"queued\"))"); then
+              echo "::warning::Cannot verify successor. Continuing within the slot limit."
+              return 1
+            fi
+            [[ "$ready" == true ]]
+          }
+
+          # A maximum of 18 slots leaves room for setup and finalization.
           # Save immediately on every pass and skip missed slots, never backfill.
           first_slot=$(( $(date +%s) / 300 ))
           slot=$first_slot
@@ -296,9 +311,16 @@ jobs:
             fi
 
             now=$(date +%s)
-            slot=$(( now / 300 + 1 ))
-            if (( slot >= first_slot + PASSES )); then break; fi
-            sleep "$(( slot * 300 + 5 - now ))"
+            if (( slot + 1 >= first_slot + PASSES )); then break; fi
+            # If a slow pass crossed a boundary, sample the current live slot.
+            if (( now < next_slot )); then
+              if (( slot >= first_slot + 10 && next_slot - now > 60 )) && successor_waiting; then
+                echo "Scheduled successor waiting. Releasing tracker concurrency group."
+                break
+              fi
+              now=$(date +%s)
+              if (( now < next_slot + 5 )); then sleep "$(( next_slot + 5 - now ))"; fi
+            fi
             slot=$(( $(date +%s) / 300 ))
           done
 
