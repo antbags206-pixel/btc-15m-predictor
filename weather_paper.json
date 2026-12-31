@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T03:29:23.329487+00:00",
+  "updated": "2026-12-31T04:33:48.566445+00:00",
   "issues": 0,
   "trades": [
     {
@@ -6723,6 +6723,30 @@
       "gfs": 58.1,
       "ecmwf": 98.0,
       "stress": 8.6,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-istanbul-on-january-1-2027",
+      "city": "Istanbul",
+      "station": "LTFM",
+      "day": "2027-01-01",
+      "kind": "High",
+      "outcome": "16°C",
+      "side": "No",
+      "market": "8134914",
+      "condition": "0x0247957066b7f799c07f0e2abb45c35370000b00000000000000000000000900",
+      "token": "1031103229303030041526818714008442481462313038385286576461427655959816177921",
+      "entered": "2026-12-31T04:33:48.565739+00:00",
+      "quote": "2026-12-31T04:33:14.768000+00:00",
+      "shares": 10,
+      "available": 45.7,
+      "price": 0.95,
+      "fee": 0.00475,
+      "cost": 9.50475,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 5.0,
       "status": "Open",
       "pnl": null
     }
