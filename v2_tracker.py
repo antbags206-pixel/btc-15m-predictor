@@ -135,6 +135,11 @@ def capture(rows,models,clock=now,collector=gather):
                 # A research failure must never suppress the existing V2 capture.
                 print(f"::warning::V3 assessment skipped: {exc}")
                 row["v3"] = dict(version=1, entry=False, candidate=False, reasons=["Assessment unavailable"])
+            try:
+                from v3 import benchmark
+                row["benchmark"] = benchmark(row, rows)
+            except Exception as exc:
+                print(f"::warning::Lead benchmark skipped: {exc}")
         rows.append(row)
         print(f"V2 {venue} {15-minute}m left: {row['signal']}; source errors: {row['source_errors']}")
     return {window.date().isoformat()}

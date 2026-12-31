@@ -151,3 +151,23 @@ def render_v3():
     with st.expander("Price ranges and reversal warnings"):
         st.dataframe(report(saved),hide_index=True)
         st.caption("V3 history at the selected horizon. Strict entries require a validated model, 70% confidence, 5¢ net edge and all filters. No real orders.")
+    with st.expander("Lead estimate · research only"):
+        from v3 import benchmark_score
+        latest = next((r for r in reversed(saved) if r.get("benchmark")), None)
+        if latest:
+            b = latest["benchmark"]
+            st.caption(f"Last saved · {pacific(dt(latest['observed_utc']))} · {left} min left")
+            st.write(f"**{b['side']} {b['strength']:.1%}** · Uncalibrated")
+            if b["change"] is not None:
+                st.caption(f"{b['change']*100:+.1f} points for this side since {15-b['prior_checkpoint']} min left")
+            st.caption("No eligible quote" if b["edge"] is None else
+                       f"Estimate minus cost · {b['edge']*100:+.1f}¢ per contract")
+        else:
+            st.caption("Waiting for the first fresh checkpoint")
+        st.caption("Assumes normal price moves using Coinbase volatility and time left. Independent of strict entries.")
+        score = benchmark_score(saved)
+        if score:
+            n, model, market, count, net = score
+            st.write(f"Brier score · {n} settled · Lower is better")
+            st.write(f"Lead {model:.4f} · Market {market:.4f}")
+            st.caption(f"{count} simulations · ${net:,.2f} net · 10 contracts each including fees and slippage. Requires same leader, steady or rising estimate and ≥5¢ estimated edge.")
