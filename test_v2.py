@@ -203,7 +203,7 @@ class V2Tests(unittest.TestCase):
         st=MagicMock()
         st.fragment.side_effect=lambda *a,**k:lambda fn:fn
         st.cache_data.side_effect=lambda *a,**k:lambda fn:fn
-        tabs=[MagicMock() for _ in range(4)]
+        tabs=[MagicMock() for _ in range(5)]
         for item in tabs: item.open=False
         tabs[1].open=True
         st.tabs.return_value=tabs
