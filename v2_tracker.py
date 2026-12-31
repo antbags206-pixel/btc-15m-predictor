@@ -127,6 +127,14 @@ def capture(rows,models,clock=now,collector=gather):
         row.setdefault("leader_direction","UNAVAILABLE")
         row.update(decide(row,models.get(key(venue,minute))))
         row["reversal"]=marker(rows,row)
+        if minute in (10, 13):
+            try:
+                from v3 import assess
+                row["v3"] = assess(row, data.get("candles", {}).get("raw", []), checkpoint, rows)
+            except Exception as exc:
+                # A research failure must never suppress the existing V2 capture.
+                print(f"::warning::V3 assessment skipped: {exc}")
+                row["v3"] = dict(version=1, entry=False, candidate=False, reasons=["Assessment unavailable"])
         rows.append(row)
         print(f"V2 {venue} {15-minute}m left: {row['signal']}; source errors: {row['source_errors']}")
     return {window.date().isoformat()}

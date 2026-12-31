@@ -203,7 +203,7 @@ class V2Tests(unittest.TestCase):
         st=MagicMock()
         st.fragment.side_effect=lambda *a,**k:lambda fn:fn
         st.cache_data.side_effect=lambda *a,**k:lambda fn:fn
-        tabs=[MagicMock() for _ in range(5)]
+        tabs=[MagicMock() for _ in range(6)]
         for item in tabs: item.open=False
         tabs[1].open=True
         st.tabs.return_value=tabs
@@ -219,3 +219,4 @@ class V2Tests(unittest.TestCase):
         self.assertTrue(any("Warmup" in str(c) for c in st.info.call_args_list))
         self.assertTrue(any("Market UP ask proxy" in str(c) for c in st.columns.return_value.metric.call_args_list)
                         or st.columns.call_count>0)
+
