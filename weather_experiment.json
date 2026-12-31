@@ -1,7 +1,7 @@
 {
   "version": "weather-v1-d1-50-69",
   "started": "2026-12-31T00:19:34.481181+00:00",
-  "updated": "2026-12-31T12:22:24.763022+00:00",
+  "updated": "2026-12-31T13:40:32.414144+00:00",
   "issues": 0,
   "snapshots": {
     "KLGA|Low|2026-12-31": {
@@ -9776,6 +9776,37 @@
           0
         ],
         "prior_days": 0
+      },
+      {
+        "event": "https://polymarket.com/event/highest-temperature-in-dallas-on-january-1-2027",
+        "city": "Dallas",
+        "station": "KDAL",
+        "day": "2027-01-01",
+        "kind": "High",
+        "outcome": "74°F to 75°F",
+        "side": "No",
+        "market": "8136676",
+        "condition": "0x0286a79592c74c1ff8fe0e330f15c96921000b00000000000000000000000500",
+        "token": "1142539827976384469831513919347125613055665385099343714303466723278231438593",
+        "entered": "2026-12-31T13:40:32.408725+00:00",
+        "quote": "2026-12-31T13:40:15.293000+00:00",
+        "shares": 10,
+        "available": 150.1,
+        "price": 0.55,
+        "fee": 0.02475,
+        "cost": 5.52475,
+        "gfs": 90.3,
+        "ecmwf": 88.2,
+        "stress": 5.5,
+        "status": "Open",
+        "pnl": null,
+        "cohort": "price_only",
+        "snapshot": "2026-12-31T06:33:23.228418+00:00",
+        "bias_c": [
+          0,
+          0
+        ],
+        "prior_days": 0
       }
     ],
     "calibrated": []
@@ -9880,6 +9911,7 @@
         "https://polymarket.com/event/highest-temperature-in-beijing-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-buenos-aires-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-busan-on-january-1-2027",
+        "https://polymarket.com/event/highest-temperature-in-dallas-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-guangzhou-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-houston-on-december-31-2026",
         "https://polymarket.com/event/highest-temperature-in-houston-on-january-1-2027",

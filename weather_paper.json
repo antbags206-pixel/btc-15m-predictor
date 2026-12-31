@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T12:22:24.414225+00:00",
+  "updated": "2026-12-31T13:40:32.074291+00:00",
   "issues": 0,
   "trades": [
     {
@@ -7255,6 +7255,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.0,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-miami-on-january-2-2027",
+      "city": "Miami",
+      "station": "KMIA",
+      "day": "2027-01-02",
+      "kind": "High",
+      "outcome": "74°F to 75°F",
+      "side": "No",
+      "market": "8155020",
+      "condition": "0x02bd37e3f3a5915e906ad9f670b122be3d000b00000000000000000000000600",
+      "token": "1238945534025611877295414704401515918281264951756839596135940404447908201985",
+      "entered": "2026-12-31T13:40:32.073565+00:00",
+      "quote": "2026-12-31T13:39:52.739000+00:00",
+      "shares": 10,
+      "available": 10.0,
+      "price": 0.31,
+      "fee": 0.02139,
+      "cost": 3.12139,
+      "gfs": 96.8,
+      "ecmwf": 84.3,
+      "stress": 6.0,
       "status": "Open",
       "pnl": null
     }
