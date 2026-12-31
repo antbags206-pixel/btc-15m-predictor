@@ -2,7 +2,7 @@ import json
 from datetime import timedelta
 import pandas as pd
 import streamlit as st
-from lab_paper import REPORT, LEDGER, scores, limit, dt, now
+from lab_paper import REPORT, LEDGER, HEALTH, scores, limit, dt, now, checkpoint_coverage
 
 def render_lab():
     report = json.loads(REPORT.read_text())
@@ -11,14 +11,31 @@ def render_lab():
     st.caption('BTC · 15-minute windows · Paper only · No orders')
     venue = st.radio('Venue',['Kalshi','Polymarket'],horizontal=True)
     data = sorted([r for r in rows if r['platform']==venue],key=lambda r:r['observed_utc'])
+    current = now()
+    recorded,expected = checkpoint_coverage(rows,venue,current)
+    st.caption(f'Checkpoint coverage (last 24h): {recorded}/{expected} elapsed checkpoints')
+    health = json.loads(HEALTH.read_text()) if HEALTH.exists() else []
+    if health:
+        latest = health[-1]
+        st.caption(f"Latest attempt: {dt(latest['checkpoint_utc']):%b %d %H:%M UTC} · "
+                   f"{latest['venues'].get(venue,'not attempted')} · retry rounds {latest['attempts']}")
+    if not data or current-dt(data[-1]['observed_utc'])>timedelta(minutes=25):
+        st.warning('Strategy Lab capture is behind. Missing checkpoints are never backfilled.')
+    if health:
+        with st.expander('Capture diagnostics'):
+            st.caption('Unattempted slots (scheduler unavailable) count as missed in coverage; '
+                       'attempted slots list the actual result. Diagnostic rows are not paper trades.')
+            st.dataframe(pd.DataFrame([{'UTC':r['checkpoint_utc'],'Result':r['venues'].get(venue),
+                'Attempts':r['attempts'],'Finished':r['finished_utc']}
+                for r in reversed(health[-30:])]),hide_index=True)
     st.markdown('#### Latest checkpoint')
     if not data:
         st.info('Waiting for the first valid market snapshot. Missing checkpoints are never backfilled.')
     else:
         last = data[-1]
         stamp = dt(last['observed_utc'])
-        fresh = now()<min(dt(last['target_utc']),stamp+timedelta(seconds=60))
-        st.caption(f"{stamp:%b %d, %H:%M:%S} UTC · {15-last['minute']} min left at capture · {last['status']}")
+        fresh = stamp<=current<min(dt(last['target_utc']),stamp+timedelta(seconds=60))
+        st.caption(f"{stamp:%b %d, %H:%M:%S} UTC · {(dt(last['target_utc'])-stamp).total_seconds()/60:.1f} min left at capture · {last['status']}")
         if not fresh:
             st.info('Past observation only. No current signal.')
         for key,c in last['calls'].items():
