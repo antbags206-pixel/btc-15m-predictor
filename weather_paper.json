@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T22:16:11.178424+00:00",
+  "updated": "2026-12-31T23:14:09.956393+00:00",
   "issues": 0,
   "trades": [
     {
@@ -5347,8 +5347,10 @@
       "gfs": 96.8,
       "ecmwf": 56.9,
       "stress": 7.798,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -3.92379,
+      "payout": 0.0,
+      "checked": "2026-12-31T23:14:03.809341+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-denver-on-december-30-2026",
@@ -6001,8 +6003,10 @@
       "gfs": 100.0,
       "ecmwf": 60.8,
       "stress": 5.601,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -5.32491,
+      "payout": 0.0,
+      "checked": "2026-12-31T23:14:04.197700+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-panama-city-on-december-31-2026",
