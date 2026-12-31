@@ -26,7 +26,7 @@ def utc():
     return datetime.now(timezone.utc)
 
 
-def fill(row, zone, fetch=wx.get, clock=utc):
+def fill(row, zone, fetch=wx.get, clock=utc, price_band=None):
     def book(url, **params):
         data = fetch(url, **params)
         if not 0 < float(data["min_order_size"]) <= SIZE:
@@ -38,6 +38,7 @@ def fill(row, zone, fetch=wx.get, clock=utc):
     age = (now - datetime.fromisoformat(row["Updated"])).total_seconds()
     if (
         available < SIZE
+        or (price_band is not None and not price_band[0] <= price < price_band[1])
         or not 0 <= age <= 900
         or now.astimezone(ZoneInfo(zone)).date().isoformat() >= row["Day"]
     ):
@@ -129,7 +130,7 @@ def candidates(scored, trades):
             yield row
 
 
-def scan():
+def raw_scan():
     rows = wx.discover()
     ids = {r["Station"] for r in rows if r["Station"]}
     loc = wx.stations()
@@ -140,7 +141,12 @@ def scan():
     print(
         f"{len(rows)} markets. Paired forecasts at {len(a.keys() & b.keys())}/{len(ids)} stations."
     )
-    return wx.analyze(rows, a, b, utc()), a
+    return rows, a, b, utc()
+
+
+def scan():
+    rows, a, b, stamp = raw_scan()
+    return wx.analyze(rows, a, b, stamp), a
 
 
 def run(path=FILE, scanner=scan, fetch=wx.get, clock=utc):
