@@ -131,6 +131,8 @@ def capture(rows,models,clock=now,collector=gather):
             try:
                 from v3 import assess
                 row["v3"] = assess(row, data.get("candles", {}).get("raw", []), checkpoint, rows)
+                if minute == 10 and row["v3"].get("trial31"):
+                    row["v3"]["forward_5m"] = True
             except Exception as exc:
                 # A research failure must never suppress the existing V2 capture.
                 print(f"::warning::V3 assessment skipped: {exc}")

@@ -75,6 +75,43 @@ def display_tick(data, stamp, window, venue):
     st.caption("Leader by exchange midpoint · Simple forecast assumes this side holds. No model confidence implied.")
 
 
+def five_minute_panel(history, stamp):
+    checks = [r for r in history if r["checkpoint"] == 10]
+    forward = [r for r in checks if r["v3"].get("forward_5m")]
+    with st.container(border=True):
+        st.markdown("**Experimental forecast · 5 min left**")
+        current = floor_window(stamp)
+        due = current + timedelta(minutes=10)
+        last = checks[-1] if checks else None
+        if last and dt(last["window_start_utc"]) == current and stamp < dt(last["target_utc"]):
+            v = last["v3"]
+            if v.get("trial31") and last["status"] == "pending":
+                st.subheader(f"{v['side']} · locked at {100*v['ask']:.1f}¢ ask")
+                st.caption(f"Recorded {pacific(dt(last['observed_utc']))} · Ends {pacific(dt(last['target_utc']))}")
+            else:
+                st.caption("No eligible priced call this window.")
+        elif stamp < due:
+            st.caption(f"Next checkpoint · {pacific(due)}")
+        else:
+            st.caption("No saved call available yet for this window.")
+        st.caption("Follows the Coinbase leader at the checkpoint. Ask is the recorded price in cents per contract, not confidence. Separate from strict V3.")
+        score = report(forward)[0]
+        n = score["Settled"]
+        st.write(f"New paper test · {n} settled · {score['Win rate']} correct")
+        if n:
+            st.write(f"Net {score['Net']} · ROI {score['ROI']}")
+        st.caption("10 contracts per priced call including estimated fees and slippage. Earlier results excluded.")
+        if forward:
+            with st.expander("Last 10 test calls"):
+                for row in reversed(forward[-10:]):
+                    v = row["v3"]
+                    outcome = row.get("official_outcome")
+                    result = row["status"]
+                    if result == "completed" and outcome in ("UP","DOWN"):
+                        result = "Correct" if outcome == v["side"] else "Incorrect"
+                    st.write(f"{pacific(dt(row['observed_utc']))} · {v['side']} · {result}")
+
+
 @st.fragment(run_every="10s")
 def render_v3():
     venue = st.radio("Venue", VENUES, horizontal=True, key="v3venue", label_visibility="collapsed")
@@ -92,6 +129,7 @@ def render_v3():
     minute = current.minute % 15
     history = sorted([r for r in rows if r["platform"]==venue and r.get("v3")],
                      key=lambda r:r["observed_utc"])
+    five_minute_panel(history, current)
     live = history[-1] if history and fresh(history[-1], current) else None
     preview = False
     if not live and minute in (10,13) and current.second<25:
@@ -104,7 +142,7 @@ def render_v3():
             st.caption("Live preview unavailable")
     stamp = now()
     upcoming = next(window+timedelta(minutes=i) for i in (10,13,25,28,40) if window+timedelta(minutes=i)>stamp)
-    st.markdown("**Paper decisions** · 5 and 2 min left")
+    st.markdown("**Strict V3 paper decisions** · 5 and 2 min left")
     if fresh(live,stamp):
         v = live["v3"]
         if v["entry"]:
