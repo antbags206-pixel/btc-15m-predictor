@@ -77,7 +77,7 @@ jobs:
               "predicted_direction",
               "actual_direction",
               "direction_correct",
-              "status"
+              "status", "price_utc", "price_horizon_min", "check_delay_sec"
           ]
 
           rows = []
@@ -143,13 +143,10 @@ jobs:
                   continue
 
               target = datetime.fromisoformat(pending["target_utc"])
-              candle_start = (
-                  target.replace(second=0, microsecond=0)
-                  if target.second > 0 or target.microsecond > 0
-                  else target - timedelta(minutes=1)
-              ).replace(second=0, microsecond=0)
-
-              if datetime.now(timezone.utc) < candle_start + timedelta(minutes=2):
+              # Use only a fully closed minute ending at or before the target.
+              price_time = target.replace(second=0, microsecond=0)
+              candle_start = price_time - timedelta(minutes=1)
+              if datetime.now(timezone.utc) < target:
                   continue
 
               try:
@@ -166,6 +163,8 @@ jobs:
                       continue
 
                   actual = float(matching[0][4])
+                  if not math.isfinite(actual) or actual <= 0:
+                      continue
                   start_price = float(pending["starting_price"])
                   prediction = float(pending["predicted_price"])
                   checked = datetime.now(timezone.utc)
@@ -178,6 +177,11 @@ jobs:
                   pending.update({
                       "actual_price": str(round(actual, 2)),
                       "checked_utc": checked.isoformat(),
+                      "price_utc": price_time.isoformat(),
+                      "price_horizon_min": str(round(
+                          (price_time - datetime.fromisoformat(pending["created_utc"])).total_seconds()/60, 4
+                      )),
+                      "check_delay_sec": str(round((checked-target).total_seconds(), 2)),
                       "elapsed_minutes": str(round(
                           (checked - datetime.fromisoformat(pending["created_utc"])).total_seconds() / 60, 2
                       )),
