@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T16:26:41.525434+00:00",
+  "updated": "2027-01-01T17:21:27.254655+00:00",
   "issues": 0,
   "trades": [
     {
@@ -6155,8 +6155,10 @@
       "gfs": 100.0,
       "ecmwf": 96.1,
       "stress": 23.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 3.47725,
+      "payout": 10.0,
+      "checked": "2027-01-01T17:21:18.196327+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-wuhan-on-january-1-2027",
@@ -6179,8 +6181,10 @@
       "gfs": 67.7,
       "ecmwf": 80.4,
       "stress": 17.3,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -4.72491,
+      "payout": 0.0,
+      "checked": "2027-01-01T17:21:18.111829+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-wellington-on-january-1-2027",
@@ -6253,8 +6257,10 @@
       "gfs": 96.8,
       "ecmwf": 100.0,
       "stress": 12.6,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -8.41344,
+      "payout": 0.0,
+      "checked": "2027-01-01T17:21:18.295643+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-atlanta-on-january-1-2027",
@@ -6351,8 +6357,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 10.9,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.09021,
+      "payout": 10.0,
+      "checked": "2027-01-01T17:21:18.316417+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-beijing-on-december-31-2026",
@@ -6627,8 +6635,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 11.0,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.48725,
+      "payout": 10.0,
+      "checked": "2027-01-01T17:21:18.504909+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-chicago-on-january-1-2027",
@@ -8265,6 +8275,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.0,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/lowest-temperature-in-miami-on-january-3-2027",
+      "city": "Miami",
+      "station": "KMIA",
+      "day": "2027-01-03",
+      "kind": "Low",
+      "outcome": "56°F to 57°F",
+      "side": "No",
+      "market": "8170058",
+      "condition": "0x029fc71c6da3452c926d7cd9f2b7abf73e000b00000000000000000000000600",
+      "token": "1186928594414019148653505535499727661807918835258545791322864734577465755137",
+      "entered": "2027-01-01T17:21:27.253942+00:00",
+      "quote": "2027-01-01T17:21:24.880000+00:00",
+      "shares": 10,
+      "available": 250.0,
+      "price": 0.67,
+      "fee": 0.02211,
+      "cost": 6.72211,
+      "gfs": 100.0,
+      "ecmwf": 94.1,
+      "stress": 15.1,
       "status": "Open",
       "pnl": null
     }
