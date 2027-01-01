@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T17:21:27.254655+00:00",
+  "updated": "2027-01-01T18:10:36.021502+00:00",
   "issues": 0,
   "trades": [
     {
@@ -8299,6 +8299,30 @@
       "gfs": 100.0,
       "ecmwf": 94.1,
       "stress": 15.1,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-manila-on-january-3-2027",
+      "city": "Manila",
+      "station": "RPLL",
+      "day": "2027-01-03",
+      "kind": "High",
+      "outcome": "33°C",
+      "side": "No",
+      "market": "8168859",
+      "condition": "0x026dba8d4535a8d6a869c75cf71f18aacd000b00000000000000000000000700",
+      "token": "1098499560688982155311540012374553616335089412474239596726391375360608438017",
+      "entered": "2027-01-01T18:10:36.001313+00:00",
+      "quote": "2027-01-01T18:10:23.806000+00:00",
+      "shares": 10,
+      "available": 30.0,
+      "price": 0.949,
+      "fee": 0.00484,
+      "cost": 9.49484,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 5.002,
       "status": "Open",
       "pnl": null
     }
