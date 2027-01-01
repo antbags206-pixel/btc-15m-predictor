@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T15:28:16.686666+00:00",
+  "updated": "2027-01-01T16:26:41.525434+00:00",
   "issues": 0,
   "trades": [
     {
@@ -6549,8 +6549,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 24.701,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -4.62484,
+      "payout": 0.0,
+      "checked": "2027-01-01T16:26:38.189501+00:00"
     },
     {
       "event": "https://polymarket.com/event/lowest-temperature-in-seoul-on-december-31-2026",
@@ -6699,8 +6701,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -9.10819,
+      "payout": 0.0,
+      "checked": "2027-01-01T16:26:38.296128+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-buenos-aires-on-january-1-2027",
@@ -8237,6 +8241,30 @@
       "gfs": 61.3,
       "ecmwf": 43.1,
       "stress": 5.5,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-lucknow-on-january-3-2027",
+      "city": "Lucknow",
+      "station": "VILK",
+      "day": "2027-01-03",
+      "kind": "High",
+      "outcome": "19°C",
+      "side": "No",
+      "market": "8168525",
+      "condition": "0x02ae0d825d1d4d9d01b8fff133dd3a8ea1000b00000000000000000000000300",
+      "token": "1212150323739644409999568935438593366937999426070650044874749867194402734849",
+      "entered": "2027-01-01T16:26:41.524828+00:00",
+      "quote": "2027-01-01T16:26:18.090000+00:00",
+      "shares": 10,
+      "available": 65.0,
+      "price": 0.93,
+      "fee": 0.00651,
+      "cost": 9.30651,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 5.0,
       "status": "Open",
       "pnl": null
     }
