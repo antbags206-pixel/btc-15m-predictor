@@ -134,6 +134,11 @@ def show_tracker(history, now):
     done = history[history.status == "completed"].dropna(
         subset=["model_error", "baseline_error", "actual_price"]
     )
+    if "price_utc" in done and done.price_utc.notna().any():
+        prior = done.price_utc.isna().sum()
+        done = done[done.price_utc.notna()]
+        st.caption(f"Last closed Coinbase minute at or before target · {prior} older results excluded from this score.")
+        st.caption(f"Average price horizon {done.price_horizon_min.mean():.2f} min · Checked {done.check_delay_sec.mean():.0f}s after target on average")
     if done.empty:
         st.caption("Waiting for the first completed forecast.")
     else:
@@ -328,6 +333,13 @@ def main():
                            "They do not measure Kalshi or Polymarket settlements.")
 
             ledger = history_df.iloc[::-1].copy()
+            if "price_utc" in ledger:
+                ledger["Price (PT)"] = pd.to_datetime(
+                    ledger.price_utc, utc=True, format="mixed"
+                ).dt.tz_convert("America/Los_Angeles").dt.strftime("%I:%M %p").fillna("—")
+                ledger["Delay (s)"] = ledger.check_delay_sec
+            else:
+                ledger["Price (PT)"] = ledger["Delay (s)"] = "—"
             ledger["Target (Pacific)"] = pd.to_datetime(
                 ledger.target_utc, utc=True, format="mixed"
             ).dt.tz_convert("America/Los_Angeles").dt.strftime("%b %d · %I:%M %p")
@@ -344,7 +356,7 @@ def main():
             })
             st.dataframe(
                 ledger[["Target (Pacific)", "Call", "Direction", "Start ($)",
-                        "Forecast ($)", "Actual ($)"]],
+                        "Forecast ($)", "Actual ($)", "Price (PT)", "Delay (s)"]],
                 hide_index=True
             )
             st.download_button(
