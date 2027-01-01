@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T13:38:28.881458+00:00",
+  "updated": "2027-01-01T15:28:16.686666+00:00",
   "issues": 0,
   "trades": [
     {
@@ -6475,8 +6475,10 @@
       "gfs": 80.6,
       "ecmwf": 96.1,
       "stress": 9.2,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 2.87941,
+      "payout": 10.0,
+      "checked": "2027-01-01T15:28:11.209207+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-los-angeles-on-january-1-2027",
@@ -6597,8 +6599,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 14.1,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 2.38176,
+      "payout": 10.0,
+      "checked": "2027-01-01T15:28:11.362874+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-guangzhou-on-january-1-2027",
@@ -6669,8 +6673,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.4,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.18944,
+      "payout": 10.0,
+      "checked": "2027-01-01T15:28:11.366789+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-singapore-on-january-1-2027",
@@ -6981,8 +6987,10 @@
       "gfs": 54.8,
       "ecmwf": 58.8,
       "stress": 5.6,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 5.07501,
+      "payout": 10.0,
+      "checked": "2027-01-01T15:28:11.677535+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-beijing-on-january-2-2027",
@@ -8181,6 +8189,54 @@
       "gfs": 83.9,
       "ecmwf": 60.8,
       "stress": 11.914,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-los-angeles-on-january-3-2027",
+      "city": "Los Angeles",
+      "station": "KLAX",
+      "day": "2027-01-03",
+      "kind": "High",
+      "outcome": "60°F to 61°F",
+      "side": "No",
+      "market": "8171100",
+      "condition": "0x027d623fdf15b9a7c34cf9a35b1e0deb4a000b00000000000000000000000500",
+      "token": "1126159673376034601303161708229400821737429443627994248732543102770380539137",
+      "entered": "2027-01-01T15:28:16.677487+00:00",
+      "quote": "2027-01-01T15:28:12.794000+00:00",
+      "shares": 10,
+      "available": 365.0,
+      "price": 0.4,
+      "fee": 0.024,
+      "cost": 4.024,
+      "gfs": 54.8,
+      "ecmwf": 74.5,
+      "stress": 8.098,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-qingdao-on-january-2-2027",
+      "city": "Qingdao",
+      "station": "ZSQD",
+      "day": "2027-01-02",
+      "kind": "High",
+      "outcome": "3°C",
+      "side": "No",
+      "market": "8153553",
+      "condition": "0x029998b30a505672e2777f93884666a363000b00000000000000000000000500",
+      "token": "1176007190438963090479455804664601332128679491577157150132812196714670720257",
+      "entered": "2027-01-01T15:28:16.686113+00:00",
+      "quote": "2027-01-01T15:28:14.800000+00:00",
+      "shares": 10,
+      "available": 59.4,
+      "price": 0.33,
+      "fee": 0.02211,
+      "cost": 3.32211,
+      "gfs": 61.3,
+      "ecmwf": 43.1,
+      "stress": 5.5,
       "status": "Open",
       "pnl": null
     }
