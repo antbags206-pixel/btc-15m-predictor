@@ -373,10 +373,13 @@ st.markdown("""<style>
 h1,h2,h3 {overflow-wrap:anywhere}
 }
 </style>""",unsafe_allow_html=True)
-page = st.selectbox("Dashboard", ["BTC V3 · Live", "Weather", "Strategy Lab",
+page = st.selectbox("Dashboard", ["BTC · Live prediction", "BTC V3 · Research", "Weather", "Strategy Lab",
                                  "Live tape", "BTC V2", "Bitcoin · Original"],
-                    label_visibility="collapsed", key="dashboard31")
-if page == "BTC V3 · Live":
+                    label_visibility="collapsed", key="dashboard_live32")
+if page == "BTC · Live prediction":
+    from btc_live import render_live
+    render_live()
+elif page == "BTC V3 · Research":
     from v3_ui import render_v3
     render_v3()
 elif page == "BTC V2":
