@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T18:10:36.021502+00:00",
+  "updated": "2027-01-01T19:25:30.531850+00:00",
   "issues": 0,
   "trades": [
     {
@@ -6809,8 +6809,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.7,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.57454,
+      "payout": 10.0,
+      "checked": "2027-01-01T19:25:24.218833+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-nyc-on-january-1-2027",
@@ -8323,6 +8325,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.002,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-paris-on-january-2-2027",
+      "city": "Paris",
+      "station": "LFPB",
+      "day": "2027-01-02",
+      "kind": "High",
+      "outcome": "8°C",
+      "side": "No",
+      "market": "8153131",
+      "condition": "0x02aaf62613d910b99f6fee623a8efa8316000b00000000000000000000000800",
+      "token": "1206688554348370983311010741933871576463280273913899421509163681010478483457",
+      "entered": "2027-01-01T19:25:30.529748+00:00",
+      "quote": "2027-01-01T19:25:26.421000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.88,
+      "fee": 0.01056,
+      "cost": 8.81056,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 5.4,
       "status": "Open",
       "pnl": null
     }
