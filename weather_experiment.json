@@ -1,7 +1,7 @@
 {
   "version": "weather-v1-d1-50-69",
   "started": "2026-12-31T00:19:34.481181+00:00",
-  "updated": "2027-01-01T11:23:34.257281+00:00",
+  "updated": "2027-01-01T12:21:13.478472+00:00",
   "issues": 0,
   "snapshots": {
     "KLGA|Low|2026-12-31": {
@@ -14612,15 +14612,17 @@
         "gfs": 100.0,
         "ecmwf": 100.0,
         "stress": 9.2,
-        "status": "Open",
-        "pnl": null,
+        "status": "Won",
+        "pnl": 3.07861,
         "cohort": "price_only",
         "snapshot": "2026-12-31T00:19:34.390138+00:00",
         "bias_c": [
           0,
           0
         ],
-        "prior_days": 0
+        "prior_days": 0,
+        "payout": 10.0,
+        "checked": "2027-01-01T12:21:13.096940+00:00"
       },
       {
         "event": "https://polymarket.com/event/highest-temperature-in-guangzhou-on-january-1-2027",

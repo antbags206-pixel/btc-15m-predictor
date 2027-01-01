@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T11:23:32.091670+00:00",
+  "updated": "2027-01-01T12:21:07.723996+00:00",
   "issues": 0,
   "trades": [
     {
@@ -6203,8 +6203,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 13.9,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 1.38796,
+      "payout": 10.0,
+      "checked": "2027-01-01T12:21:04.081923+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-dallas-on-january-1-2027",
@@ -8107,6 +8109,30 @@
       "gfs": 32.3,
       "ecmwf": 33.3,
       "stress": 6.1,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-chengdu-on-january-2-2027",
+      "city": "Chengdu",
+      "station": "ZUUU",
+      "day": "2027-01-02",
+      "kind": "High",
+      "outcome": "14°C",
+      "side": "No",
+      "market": "8153435",
+      "condition": "0x024547e4572f84db7450383d36ace88994000b00000000000000000000000800",
+      "token": "1027034324676421082934793792893578587465713158705246175414822217144579655681",
+      "entered": "2027-01-01T12:21:07.723254+00:00",
+      "quote": "2027-01-01T12:21:03.161000+00:00",
+      "shares": 10,
+      "available": 13.2,
+      "price": 0.918,
+      "fee": 0.00753,
+      "cost": 9.18753,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 8.108,
       "status": "Open",
       "pnl": null
     }
