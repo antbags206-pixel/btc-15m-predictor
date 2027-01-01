@@ -1,16 +1,5 @@
 [
   {
-    "checkpoint_utc": "2026-12-31T21:10:00+00:00",
-    "minute": 10,
-    "attempts": 1,
-    "started_utc": "2026-12-31T21:10:05.791060+00:00",
-    "finished_utc": "2026-12-31T21:10:06.038873+00:00",
-    "venues": {
-      "Kalshi": "captured",
-      "Polymarket": "captured"
-    }
-  },
-  {
     "checkpoint_utc": "2026-12-31T21:20:00+00:00",
     "minute": 5,
     "attempts": 1,
@@ -2106,6 +2095,17 @@
     "attempts": 1,
     "started_utc": "2027-01-01T21:05:05.652135+00:00",
     "finished_utc": "2027-01-01T21:05:05.855610+00:00",
+    "venues": {
+      "Kalshi": "captured",
+      "Polymarket": "captured"
+    }
+  },
+  {
+    "checkpoint_utc": "2027-01-01T21:10:00+00:00",
+    "minute": 10,
+    "attempts": 1,
+    "started_utc": "2027-01-01T21:10:06.389405+00:00",
+    "finished_utc": "2027-01-01T21:10:06.588412+00:00",
     "venues": {
       "Kalshi": "captured",
       "Polymarket": "captured"
