@@ -1,7 +1,7 @@
 {
   "version": "weather-v1-d1-50-69",
   "started": "2026-12-31T00:19:34.481181+00:00",
-  "updated": "2027-01-01T00:09:55.182193+00:00",
+  "updated": "2027-01-01T01:49:18.228896+00:00",
   "issues": 0,
   "snapshots": {
     "KLGA|Low|2026-12-31": {
@@ -14563,6 +14563,37 @@
           0
         ],
         "prior_days": 0
+      },
+      {
+        "event": "https://polymarket.com/event/highest-temperature-in-istanbul-on-january-2-2027",
+        "city": "Istanbul",
+        "station": "LTFM",
+        "day": "2027-01-02",
+        "kind": "High",
+        "outcome": "17°C",
+        "side": "No",
+        "market": "8153467",
+        "condition": "0x027ec0d62b0d06e40b29a3c4bff5ade9be000b00000000000000000000000700",
+        "token": "1128579336589567265398669015199518880568811708179081153131057637508186638081",
+        "entered": "2027-01-01T01:49:18.218743+00:00",
+        "quote": "2027-01-01T01:48:41.482000+00:00",
+        "shares": 10,
+        "available": 135.0,
+        "price": 0.63,
+        "fee": 0.02331,
+        "cost": 6.32331,
+        "gfs": 100.0,
+        "ecmwf": 100.0,
+        "stress": 5.4,
+        "status": "Open",
+        "pnl": null,
+        "cohort": "price_only",
+        "snapshot": "2026-12-31T21:15:33.148261+00:00",
+        "bias_c": [
+          0,
+          0
+        ],
+        "prior_days": 0
       }
     ],
     "calibrated": []
@@ -14685,9 +14716,12 @@
         "https://polymarket.com/event/lowest-temperature-in-nyc-on-december-31-2026",
         "https://polymarket.com/event/lowest-temperature-in-nyc-on-january-1-2027",
         "https://polymarket.com/event/lowest-temperature-in-paris-on-january-1-2027",
+        "https://polymarket.com/event/lowest-temperature-in-paris-on-january-2-2027",
         "https://polymarket.com/event/lowest-temperature-in-sao-paulo-on-december-31-2026",
         "https://polymarket.com/event/lowest-temperature-in-seoul-on-january-1-2027",
+        "https://polymarket.com/event/lowest-temperature-in-seoul-on-january-2-2027",
         "https://polymarket.com/event/lowest-temperature-in-shanghai-on-january-1-2027",
+        "https://polymarket.com/event/lowest-temperature-in-shanghai-on-january-2-2027",
         "https://polymarket.com/event/lowest-temperature-in-shenzhen-on-january-1-2027",
         "https://polymarket.com/event/lowest-temperature-in-tokyo-on-january-1-2027",
         "https://polymarket.com/event/lowest-temperature-in-warsaw-on-january-1-2027",
@@ -14704,6 +14738,7 @@
         "https://polymarket.com/event/highest-temperature-in-guangzhou-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-houston-on-december-31-2026",
         "https://polymarket.com/event/highest-temperature-in-houston-on-january-1-2027",
+        "https://polymarket.com/event/highest-temperature-in-istanbul-on-january-2-2027",
         "https://polymarket.com/event/highest-temperature-in-jeddah-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-kuala-lumpur-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-kuala-lumpur-on-january-2-2027",

@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T00:09:54.497277+00:00",
+  "updated": "2027-01-01T01:49:17.500574+00:00",
   "issues": 0,
   "trades": [
     {
@@ -6085,8 +6085,10 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.198,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 0.51507,
+      "payout": 10.0,
+      "checked": "2027-01-01T01:49:12.429793+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-paris-on-january-1-2027",
