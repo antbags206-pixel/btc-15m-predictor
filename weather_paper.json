@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T10:13:03.839687+00:00",
+  "updated": "2027-01-02T11:10:15.743940+00:00",
   "issues": 0,
   "trades": [
     {
@@ -9275,6 +9275,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 5.0,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-seoul-on-january-4-2027",
+      "city": "Seoul (Incheon)",
+      "station": "RKSI",
+      "day": "2027-01-04",
+      "kind": "High",
+      "outcome": "1°C",
+      "side": "No",
+      "market": "8191414",
+      "condition": "0x021eb9097e20ef1306ba198b9ca248845d000b00000000000000000000000700",
+      "token": "958908188106457529609811260777138545138035751466656358927219558474384934657",
+      "entered": "2027-01-02T11:10:15.743209+00:00",
+      "quote": "2027-01-02T11:10:15.143000+00:00",
+      "shares": 10,
+      "available": 206.5,
+      "price": 0.62,
+      "fee": 0.02356,
+      "cost": 6.22356,
+      "gfs": 90.3,
+      "ecmwf": 82.4,
+      "stress": 6.4,
       "status": "Open",
       "pnl": null
     }
