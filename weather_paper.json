@@ -1,6 +1,6 @@
 {
-  "updated": "2027-01-02T03:21:10.194668+00:00",
-  "issues": 0,
+  "updated": "2027-01-02T04:25:44.124243+00:00",
+  "issues": 1,
   "trades": [
     {
       "event": "https://polymarket.com/event/highest-temperature-in-beijing-on-december-26-2026",
@@ -6743,8 +6743,10 @@
       "gfs": 90.3,
       "ecmwf": 100.0,
       "stress": 14.2,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -6.42304,
+      "payout": 0.0,
+      "checked": "2027-01-02T04:25:36.906228+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-san-francisco-on-january-1-2027",
@@ -6791,8 +6793,10 @@
       "gfs": 96.8,
       "ecmwf": 90.2,
       "stress": 10.2,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -7.22016,
+      "payout": 0.0,
+      "checked": "2027-01-02T04:25:36.931117+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-lucknow-on-january-1-2027",

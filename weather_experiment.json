@@ -1,8 +1,8 @@
 {
   "version": "weather-v1-d1-50-69",
   "started": "2026-12-31T00:19:34.481181+00:00",
-  "updated": "2027-01-02T03:21:11.308039+00:00",
-  "issues": 0,
+  "updated": "2027-01-02T04:25:45.525409+00:00",
+  "issues": 1,
   "snapshots": {
     "KLGA|Low|2026-12-31": {
       "station": "KLGA",
@@ -15454,15 +15454,17 @@
         "gfs": 80.6,
         "ecmwf": 98.0,
         "stress": 5.5,
-        "status": "Open",
-        "pnl": null,
+        "status": "Won",
+        "pnl": 3.77644,
         "cohort": "price_only",
         "snapshot": "2026-12-31T03:29:23.009560+00:00",
         "bias_c": [
           0,
           0
         ],
-        "prior_days": 0
+        "prior_days": 0,
+        "payout": 10.0,
+        "checked": "2027-01-02T04:25:44.690517+00:00"
       },
       {
         "event": "https://polymarket.com/event/highest-temperature-in-houston-on-january-1-2027",
@@ -15644,15 +15646,17 @@
         "gfs": 93.5,
         "ecmwf": 90.2,
         "stress": 7.4,
-        "status": "Open",
-        "pnl": null,
+        "status": "Won",
+        "pnl": 3.67669,
         "cohort": "price_only",
         "snapshot": "2026-12-31T03:29:23.009560+00:00",
         "bias_c": [
           0,
           0
         ],
-        "prior_days": 0
+        "prior_days": 0,
+        "payout": 10.0,
+        "checked": "2027-01-02T04:25:44.700012+00:00"
       },
       {
         "event": "https://polymarket.com/event/lowest-temperature-in-miami-on-january-1-2027",
@@ -16679,6 +16683,7 @@
         "https://polymarket.com/event/highest-temperature-in-wellington-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-wellington-on-january-2-2027",
         "https://polymarket.com/event/highest-temperature-in-wellington-on-january-3-2027",
+        "https://polymarket.com/event/lowest-temperature-in-los-angeles-on-january-2-2027",
         "https://polymarket.com/event/lowest-temperature-in-miami-on-january-1-2027",
         "https://polymarket.com/event/lowest-temperature-in-tokyo-on-january-3-2027"
       ]
