@@ -1,7 +1,7 @@
 {
   "version": "weather-v1-d1-50-69",
   "started": "2026-12-31T00:19:34.481181+00:00",
-  "updated": "2027-01-02T13:27:27.192097+00:00",
+  "updated": "2027-01-02T14:15:44.013857+00:00",
   "issues": 0,
   "snapshots": {
     "KLGA|Low|2026-12-31": {
@@ -16707,6 +16707,68 @@
           0
         ],
         "prior_days": 1
+      },
+      {
+        "event": "https://polymarket.com/event/highest-temperature-in-singapore-on-january-3-2027",
+        "city": "Singapore",
+        "station": "WSSS",
+        "day": "2027-01-03",
+        "kind": "High",
+        "outcome": "33°C",
+        "side": "No",
+        "market": "8168631",
+        "condition": "0x026a53ee0b281ed4cf4777df49871680cb000b00000000000000000000000700",
+        "token": "1092490748622071712225813386559449476239985356996009524887268078557304194817",
+        "entered": "2027-01-02T14:15:44.004040+00:00",
+        "quote": "2027-01-02T14:15:43.143000+00:00",
+        "shares": 10,
+        "available": 30.0,
+        "price": 0.68,
+        "fee": 0.02176,
+        "cost": 6.82176,
+        "gfs": 100.0,
+        "ecmwf": 100.0,
+        "stress": 29.8,
+        "status": "Open",
+        "pnl": null,
+        "cohort": "price_only",
+        "snapshot": "2027-01-01T16:26:41.287219+00:00",
+        "bias_c": [
+          0,
+          0
+        ],
+        "prior_days": 0
+      },
+      {
+        "event": "https://polymarket.com/event/highest-temperature-in-ankara-on-january-3-2027",
+        "city": "Ankara",
+        "station": "LTAC",
+        "day": "2027-01-03",
+        "kind": "High",
+        "outcome": "11°C",
+        "side": "No",
+        "market": "8168508",
+        "condition": "0x02fe2baa4d7cb675646ad6cc717045bcd2000b00000000000000000000000800",
+        "token": "1353706218064438105675475627025320425060519489669028038419238158014649206785",
+        "entered": "2027-01-02T14:15:44.006361+00:00",
+        "quote": "2027-01-02T14:15:43.777000+00:00",
+        "shares": 10,
+        "available": 30.0,
+        "price": 0.65,
+        "fee": 0.02275,
+        "cost": 6.52275,
+        "gfs": 100.0,
+        "ecmwf": 100.0,
+        "stress": 5.4,
+        "status": "Open",
+        "pnl": null,
+        "cohort": "price_only",
+        "snapshot": "2027-01-01T21:14:43.737174+00:00",
+        "bias_c": [
+          0,
+          0
+        ],
+        "prior_days": 0
       }
     ],
     "calibrated": []
@@ -16937,6 +16999,7 @@
         "https://polymarket.com/event/lowest-temperature-in-wellington-on-january-4-2027"
       ],
       "eligible": [
+        "https://polymarket.com/event/highest-temperature-in-ankara-on-january-3-2027",
         "https://polymarket.com/event/highest-temperature-in-atlanta-on-december-31-2026",
         "https://polymarket.com/event/highest-temperature-in-atlanta-on-january-1-2027",
         "https://polymarket.com/event/highest-temperature-in-atlanta-on-january-2-2027",
@@ -16976,6 +17039,7 @@
         "https://polymarket.com/event/highest-temperature-in-seattle-on-january-3-2027",
         "https://polymarket.com/event/highest-temperature-in-shanghai-on-january-3-2027",
         "https://polymarket.com/event/highest-temperature-in-singapore-on-january-2-2027",
+        "https://polymarket.com/event/highest-temperature-in-singapore-on-january-3-2027",
         "https://polymarket.com/event/highest-temperature-in-tel-aviv-on-january-3-2027",
         "https://polymarket.com/event/highest-temperature-in-tokyo-on-january-2-2027",
         "https://polymarket.com/event/highest-temperature-in-wellington-on-january-1-2027",
