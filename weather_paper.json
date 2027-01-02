@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T23:11:38.863007+00:00",
+  "updated": "2027-01-02T00:09:23.220100+00:00",
   "issues": 0,
   "trades": [
     {
@@ -6081,8 +6081,10 @@
       "gfs": 100.0,
       "ecmwf": 98.0,
       "stress": 36.1,
-      "status": "Open",
-      "pnl": null
+      "status": "Won",
+      "pnl": 5.17504,
+      "payout": 10.0,
+      "checked": "2027-01-02T00:09:18.969581+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-london-on-december-31-2026",
@@ -6131,8 +6133,10 @@
       "gfs": 67.7,
       "ecmwf": 92.2,
       "stress": 10.499,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -5.72451,
+      "payout": 0.0,
+      "checked": "2027-01-02T00:09:18.970819+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-kuala-lumpur-on-january-1-2027",
@@ -8543,6 +8547,54 @@
       "gfs": 80.6,
       "ecmwf": 100.0,
       "stress": 7.395,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-istanbul-on-january-3-2027",
+      "city": "Istanbul",
+      "station": "LTFM",
+      "day": "2027-01-03",
+      "kind": "High",
+      "outcome": "18°C",
+      "side": "No",
+      "market": "8168761",
+      "condition": "0x02bacd0c7842ff518378687b6cb6db5c4e000b00000000000000000000000800",
+      "token": "1234674445400800439726075690377970094178562985484377885613687185183499880449",
+      "entered": "2027-01-02T00:09:23.219565+00:00",
+      "quote": "2027-01-02T00:09:17.356000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.8,
+      "fee": 0.016,
+      "cost": 8.016,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 19.888,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-toronto-on-january-2-2027",
+      "city": "Toronto",
+      "station": "CYYZ",
+      "day": "2027-01-02",
+      "kind": "High",
+      "outcome": "3°C",
+      "side": "No",
+      "market": "8156064",
+      "condition": "0x024f7ccd0d1b769ed6ff1f4ea64fa221e2000b00000000000000000000000700",
+      "token": "1045067960000451497770687552240578547588576821227129590307986186923164043009",
+      "entered": "2027-01-02T00:09:23.209996+00:00",
+      "quote": "2027-01-02T00:09:22.619000+00:00",
+      "shares": 10,
+      "available": 20.0,
+      "price": 0.86,
+      "fee": 0.01204,
+      "cost": 8.61204,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 7.393,
       "status": "Open",
       "pnl": null
     }
