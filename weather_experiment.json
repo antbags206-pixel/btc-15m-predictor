@@ -1,8 +1,8 @@
 {
   "version": "weather-v1-d1-50-69",
   "started": "2026-12-31T00:19:34.481181+00:00",
-  "updated": "2027-01-02T11:10:18.638448+00:00",
-  "issues": 0,
+  "updated": "2027-01-02T12:08:19.349123+00:00",
+  "issues": 1,
   "snapshots": {
     "KLGA|Low|2026-12-31": {
       "station": "KLGA",
@@ -15926,15 +15926,17 @@
         "gfs": 100.0,
         "ecmwf": 100.0,
         "stress": 22.9,
-        "status": "Open",
-        "pnl": null,
+        "status": "Lost",
+        "pnl": -6.42304,
         "cohort": "price_only",
         "snapshot": "2026-12-31T11:25:04.892260+00:00",
         "bias_c": [
           0,
           0
         ],
-        "prior_days": 0
+        "prior_days": 0,
+        "payout": 0.0,
+        "checked": "2027-01-02T12:08:18.953227+00:00"
       },
       {
         "event": "https://polymarket.com/event/highest-temperature-in-busan-on-january-1-2027",

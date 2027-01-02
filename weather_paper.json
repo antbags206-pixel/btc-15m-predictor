@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T11:10:15.743940+00:00",
+  "updated": "2027-01-02T12:08:18.764120+00:00",
   "issues": 0,
   "trades": [
     {
@@ -6913,8 +6913,10 @@
       "gfs": 100.0,
       "ecmwf": 98.0,
       "stress": 31.5,
-      "status": "Open",
-      "pnl": null
+      "status": "Lost",
+      "pnl": -6.52275,
+      "payout": 0.0,
+      "checked": "2027-01-02T12:08:15.028251+00:00"
     },
     {
       "event": "https://polymarket.com/event/highest-temperature-in-tokyo-on-january-2-2027",
@@ -9299,6 +9301,30 @@
       "gfs": 90.3,
       "ecmwf": 82.4,
       "stress": 6.4,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-manila-on-january-4-2027",
+      "city": "Manila",
+      "station": "RPLL",
+      "day": "2027-01-04",
+      "kind": "High",
+      "outcome": "33°C",
+      "side": "No",
+      "market": "8191890",
+      "condition": "0x021167705c12b79683a127bbd712c94525000b00000000000000000000000700",
+      "token": "935376006351942077761439723269074145952220252326239016790248186866110039809",
+      "entered": "2027-01-02T12:08:18.763373+00:00",
+      "quote": "2027-01-02T12:08:16.995000+00:00",
+      "shares": 10,
+      "available": 340.0,
+      "price": 0.9,
+      "fee": 0.009,
+      "cost": 9.009,
+      "gfs": 100.0,
+      "ecmwf": 100.0,
+      "stress": 6.7,
       "status": "Open",
       "pnl": null
     }
