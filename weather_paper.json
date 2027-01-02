@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T12:08:18.764120+00:00",
+  "updated": "2027-01-02T13:27:25.189445+00:00",
   "issues": 0,
   "trades": [
     {
@@ -9325,6 +9325,30 @@
       "gfs": 100.0,
       "ecmwf": 100.0,
       "stress": 6.7,
+      "status": "Open",
+      "pnl": null
+    },
+    {
+      "event": "https://polymarket.com/event/highest-temperature-in-amsterdam-on-january-4-2027",
+      "city": "Amsterdam",
+      "station": "EHAM",
+      "day": "2027-01-04",
+      "kind": "High",
+      "outcome": "5°C",
+      "side": "No",
+      "market": "8191784",
+      "condition": "0x0223eaffc69f51fc8f7dbdbd69278fb0c6000b00000000000000000000000500",
+      "token": "968087248782699647478927716919822149827430115051570735184256276730283558145",
+      "entered": "2027-01-02T13:27:25.188703+00:00",
+      "quote": "2027-01-02T13:27:19.366000+00:00",
+      "shares": 10,
+      "available": 60.0,
+      "price": 0.65,
+      "fee": 0.02275,
+      "cost": 6.52275,
+      "gfs": 80.6,
+      "ecmwf": 76.5,
+      "stress": 5.7,
       "status": "Open",
       "pnl": null
     }
